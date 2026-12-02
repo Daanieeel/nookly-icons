@@ -7,7 +7,7 @@ on:
 
 permissions:
   contents: read
-  id-token: write # npm provenance
+  id-token: write # trusted publishing (OIDC), no npm token stored
 
 jobs:
   publish:
@@ -17,7 +17,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24 # npm 11.5+ is needed for trusted publishing
           registry-url: https://registry.npmjs.org
       - run: bun install --frozen-lockfile
       - name: Tag must match package.json version
@@ -30,6 +30,4 @@ jobs:
       - run: bun run typecheck
       - run: bun run test
       - run: bun run build
-      - run: npm publish ./dist --access public --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - run: npm publish ./dist --access public
