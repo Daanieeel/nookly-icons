@@ -25,6 +25,7 @@ const manifest = {
   sideEffects: ["*.css"],
   exports: {
     ".": { types: "./index.d.ts", default: "./index.js" },
+    "./icons/*": { types: "./icons/*.d.ts", default: "./icons/*.js" },
     "./motion.css": "./motion.css",
   },
   peerDependencies: source.peerDependencies,
