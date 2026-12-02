@@ -5,9 +5,45 @@
     "": {
       "name": "nookly-icons",
     },
+    "duotone-icons": {
+      "name": "@nookly/duotone-icons",
+      "version": "0.1.0",
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@types/react": "^19.3.3",
+        "@types/react-dom": "^19.1.6",
+        "jsdom": "^31.0.1",
+        "react": "^19.3.0",
+        "react-dom": "^19.3.0",
+        "typescript": "^5.8.3",
+        "vitest": "^5.1.2",
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0",
+      },
+    },
     "glass-icons": {
       "name": "@nookly/glass-icons",
       "version": "0.2.0",
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@types/react": "^19.3.3",
+        "@types/react-dom": "^19.1.6",
+        "jsdom": "^31.0.1",
+        "react": "^19.3.0",
+        "react-dom": "^19.3.0",
+        "typescript": "^5.8.3",
+        "vitest": "^5.1.2",
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0",
+      },
+    },
+    "pebble-icons": {
+      "name": "@nookly/pebble-icons",
+      "version": "0.1.0",
       "devDependencies": {
         "@testing-library/dom": "^10.4.2",
         "@testing-library/react": "^16.3.3",
@@ -39,7 +75,11 @@
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
 
+    "@nookly/duotone-icons": ["@nookly/duotone-icons@workspace:duotone-icons"],
+
     "@nookly/glass-icons": ["@nookly/glass-icons@workspace:glass-icons"],
+
+    "@nookly/pebble-icons": ["@nookly/pebble-icons@workspace:pebble-icons"],
 
     "@oxc-project/types": ["@oxc-project/types@0.160.0", "", {}, "sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA=="],
 

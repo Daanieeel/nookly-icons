@@ -1,0 +1,44 @@
+{
+  "name": "@nookly/pebble-icons",
+  "version": "0.1.0",
+  "description": "Soft solid icons for React, drawn as SVG.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Daanieeel/nookly-icons.git",
+    "directory": "pebble-icons"
+  },
+  "homepage": "https://github.com/Daanieeel/nookly-icons/tree/main/pebble-icons#readme",
+  "bugs": {
+    "url": "https://github.com/Daanieeel/nookly-icons/issues"
+  },
+  "keywords": [
+    "pebble",
+    "icons",
+    "react",
+    "svg"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.1.6",
+    "jsdom": "^31.0.1",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "typescript": "^5.8.3",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  }
+}

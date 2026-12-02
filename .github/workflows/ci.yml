@@ -8,10 +8,14 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pack: [glass-icons, pebble-icons, duotone-icons]
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
-      - run: bun run --cwd glass-icons typecheck
-      - run: bun run --cwd glass-icons test
-      - run: bun run --cwd glass-icons build
+      - run: bun run --cwd ${{ matrix.pack }} typecheck
+      - run: bun run --cwd ${{ matrix.pack }} test
+      - run: bun run --cwd ${{ matrix.pack }} build

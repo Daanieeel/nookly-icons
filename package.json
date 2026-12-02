@@ -2,6 +2,8 @@
   "name": "nookly-icons",
   "private": true,
   "workspaces": [
-    "glass-icons"
+    "glass-icons",
+    "pebble-icons",
+    "duotone-icons"
   ]
 }
