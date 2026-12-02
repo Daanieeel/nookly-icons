@@ -1,8 +1,15 @@
 {
   "name": "@d_danieeel/glass-icons",
   "version": "0.1.0",
-  "private": true,
   "description": "Soft glass gummy icons for React, drawn as SVG.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Daanieeel/glass-icons.git"
+  },
+  "homepage": "https://github.com/Daanieeel/glass-icons#readme",
+  "bugs": {
+    "url": "https://github.com/Daanieeel/glass-icons/issues"
+  },
   "keywords": [
     "glass",
     "icons",
