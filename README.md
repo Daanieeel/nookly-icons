@@ -1,14 +1,14 @@
-# @d_danieeel/glass-icons
+# @daniel.dp/glass-icons
 
 Soft glass gummy icons for React: a solid shape with a pane of frosted glass over it. Plain SVG,
 no dependencies, and no stylesheet unless the icons should move.
 
 ```bash
-npm install @d_danieeel/glass-icons
+npm install @daniel.dp/glass-icons
 ```
 
 ```tsx
-import { CalendarIcon, FolderIcon, GlassIconProvider } from "@d_danieeel/glass-icons";
+import { CalendarIcon, FolderIcon, GlassIconProvider } from "@daniel.dp/glass-icons";
 
 <CalendarIcon size={20} />
 <CalendarIcon size={64} theme="dark" tone="color" title="Calendar" />
@@ -48,7 +48,7 @@ bell swings, the bars of the chart spring up. Import the stylesheet once and tur
 the icons, for a whole app on `<html>`:
 
 ```tsx
-import "@d_danieeel/glass-icons/motion.css";
+import "@daniel.dp/glass-icons/motion.css";
 
 <nav data-glass-motion="">
   <button>
