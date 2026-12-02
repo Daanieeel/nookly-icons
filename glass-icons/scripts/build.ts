@@ -35,4 +35,5 @@ await Bun.write(join(dist, "package.json"), `${JSON.stringify(manifest, null, 2)
 
 cpSync(join(root, "src", "motion.css"), join(dist, "motion.css"));
 cpSync(join(root, "README.md"), join(dist, "README.md"));
-cpSync(join(root, "LICENSE"), join(dist, "LICENSE"));
+// The licence lives once at the monorepo root.
+cpSync(join(root, "..", "LICENSE"), join(dist, "LICENSE"));
