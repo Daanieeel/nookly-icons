@@ -25,6 +25,7 @@ const manifest = {
   sideEffects: false,
   exports: {
     ".": { types: "./index.d.ts", default: "./index.js" },
+    "./icons/*": { types: "./icons/*.d.ts", default: "./icons/*.js" },
   },
   peerDependencies: source.peerDependencies,
   publishConfig: { access: "public" },

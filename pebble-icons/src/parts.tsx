@@ -4,7 +4,7 @@
 /// The area masks work on, wide enough for shapes that reach past the grid.
 export const AREA = { x: -5, y: -5, width: 34, height: 34 };
 
-export type Part =
+export type Part = (
   | {
       kind: "rect";
       x: number;
@@ -17,7 +17,12 @@ export type Part =
   | { kind: "circle"; cx: number; cy: number; r: number; transform?: string }
   | { kind: "path"; d: string; transform?: string }
   /// A stroked path with round ends.
-  | { kind: "line"; d: string; width: number; transform?: string };
+  | { kind: "line"; d: string; width: number; transform?: string }
+) & {
+  /// A sheet of a stack, drawn behind the front shape. How see through it was is not kept, only
+  /// that it is a sheet of its own, so a gap is cut between sheets.
+  opacity?: number;
+};
 
 export const rect = (
   x: number,
@@ -44,6 +49,9 @@ export const line = (d: string, width: number, transform?: string): Part => ({
   width,
   transform,
 });
+
+/// The same part as a sheet of its own.
+export const sheer = (opacity: number, part: Part): Part => ({ ...part, opacity });
 
 export interface Paint {
   fill?: string;

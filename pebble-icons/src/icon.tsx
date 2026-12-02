@@ -15,7 +15,8 @@ export interface Sign {
 /// An icon's drawing on the 24 grid.
 export interface Drawing {
   name: string;
-  /// A solid shape behind the front one.
+  /// A solid shape behind the front one. Parts that are `sheer` are sheets of a stack, each
+  /// with a gap to the ones in front of it.
   back?: Part[];
   front: Part[];
   /// Cut out of the front shape, so what is behind it shows.
@@ -56,25 +57,34 @@ function Picture({ drawing, ...props }: PebbleIconProps & { drawing: Drawing }) 
   // React's ids carry punctuation that `url(#…)` can't hold.
   const id = `pebble-${useId().replace(/[^\w-]/g, "")}`;
   const { back = [], front, hole = [], mark = [], over, overWidth = 1.9, badge } = drawing;
-  const behind = `${id}-behind`;
   const holes = `${id}-hole`;
   const marks = `${id}-mark`;
   const clear = `${id}-clear`;
   const sign = `${id}-sign`;
+  // A back shape is one shape, however many parts it has, unless the parts are sheets of a stack.
+  const stack = back.some((part) => part.opacity !== undefined);
+  const sheets = stack ? back.map((part) => [part]) : back.length > 0 ? [back] : [];
+  // What lies in front of each sheet, which it is cut away from.
+  const inFront = sheets.map((_, at) => [...sheets.slice(at + 1).flat(), ...front]);
 
   const picture = (
     <>
       <defs>
-        {back.length > 0 && <Cut id={behind} parts={front} around={GAP * 2} />}
+        {inFront.map((parts, at) => (
+          // A drawing never changes, so a sheet's place in it is its identity.
+          // oxlint-disable-next-line react/no-array-index-key
+          <Cut key={at} id={`${id}-behind-${at}`} parts={parts} around={GAP * 2} />
+        ))}
         {hole.length > 0 && <Cut id={holes} parts={hole} />}
         {mark.length > 0 && <Cut id={marks} parts={mark} />}
       </defs>
       <g mask={by(marks, mark.length > 0)}>
-        {back.length > 0 && (
-          <g mask={by(behind, true)}>
-            <Parts parts={back} paint={INK} />
+        {sheets.map((sheet, at) => (
+          // oxlint-disable-next-line react/no-array-index-key
+          <g key={at} mask={by(`${id}-behind-${at}`, true)}>
+            <Parts parts={sheet} paint={INK} />
           </g>
-        )}
+        ))}
         <g mask={by(holes, hole.length > 0)}>
           <Parts parts={front} paint={INK} />
         </g>

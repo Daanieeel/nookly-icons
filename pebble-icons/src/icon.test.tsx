@@ -3,9 +3,21 @@ import { afterEach, describe, expect, it } from "vitest";
 import { createPebbleIcon } from "./icon.tsx";
 import * as library from "./index.ts";
 import { rect } from "./parts.tsx";
-import { CalendarPlusIcon, HomeIcon, SearchIcon, type PebbleIcon } from "./index.ts";
+import { CalendarPlusIcon, HomeIcon, SearchIcon, StackIcon, type PebbleIcon } from "./index.ts";
 
 afterEach(cleanup);
+
+const FAMILIES = [
+  "arrows",
+  "calendar",
+  "core",
+  "devices",
+  "documents",
+  "editor",
+  "interface",
+  "symbols",
+  "world",
+];
 
 const ICONS = Object.entries(library).filter((entry): entry is [string, PebbleIcon] =>
   entry[0].endsWith("Icon"),
@@ -20,8 +32,16 @@ function svgOf(node: React.ReactElement): SVGSVGElement {
 
 describe("the set", () => {
   it("has the drawings it advertises", () => {
-    expect(ICONS).toHaveLength(58);
+    expect(ICONS).toHaveLength(309);
     expect(ICONS.map(([name]) => name)).toEqual(expect.arrayContaining(["HomeIcon", "TagIcon"]));
+  });
+
+  it("has every family at its own path as well", async () => {
+    for (const family of FAMILIES) {
+      const icons = Object.keys(await import(`./icons/${family}.ts`));
+      expect(icons.length).toBeGreaterThan(0);
+      for (const name of icons) expect(library).toHaveProperty(name);
+    }
   });
 
   it.each(ICONS)("%s draws something on the 24 grid", (_name, Icon) => {
@@ -77,7 +97,7 @@ describe("an icon", () => {
   it("cuts a gap between its layers and cuts its marks through", () => {
     const svg = svgOf(<CalendarPlusIcon />);
     for (const part of ["behind", "mark"]) {
-      expect(svg.querySelector(`mask[id$="-${part}"]`)).not.toBeNull();
+      expect(svg.querySelector(`mask[id*="-${part}"]`)).not.toBeNull();
     }
   });
 
@@ -89,7 +109,12 @@ describe("an icon", () => {
     });
     const svg = svgOf(<Badged />);
     for (const part of ["clear", "sign"]) {
-      expect(svg.querySelector(`mask[id$="-${part}"]`)).not.toBeNull();
+      expect(svg.querySelector(`mask[id*="-${part}"]`)).not.toBeNull();
     }
+  });
+
+  it("cuts a gap between the sheets of a stack", () => {
+    const svg = svgOf(<StackIcon />);
+    expect(svg.querySelectorAll('mask[id*="-behind-"]').length).toBeGreaterThan(1);
   });
 });
