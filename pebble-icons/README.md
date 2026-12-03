@@ -3,8 +3,6 @@
 Soft solid icons for React: smooth, rounded shapes in one colour, with the layers of an icon
 cut apart by a thin gap. Plain SVG, no dependencies and no stylesheet.
 
-![Pebble icons, a selection on a light and a dark surface](https://raw.githubusercontent.com/Daanieeel/nookly-icons/main/pebble-icons/assets/preview.png)
-
 ![The same icons in motion, on a light and a dark surface](https://raw.githubusercontent.com/Daanieeel/nookly-icons/main/pebble-icons/assets/motion.gif)
 
 ```bash

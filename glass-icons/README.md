@@ -3,6 +3,8 @@
 Soft glass gummy icons for React: a solid shape with a pane of frosted glass over it. Plain SVG,
 no dependencies, and no stylesheet unless the icons should move.
 
+![Glass icons in motion, on a light and a dark surface](https://raw.githubusercontent.com/Daanieeel/nookly-icons/main/glass-icons/assets/motion.gif)
+
 ```bash
 npm install @nookly/glass-icons
 ```
