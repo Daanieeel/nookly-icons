@@ -1,6 +1,6 @@
 {
   "name": "@nookly/pebble-icons",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Soft solid icons for React, drawn as SVG.",
   "repository": {
     "type": "git",
