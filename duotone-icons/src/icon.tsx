@@ -15,7 +15,8 @@ export interface Sign {
 /// An icon's drawing on the 24 grid.
 export interface Drawing {
   name: string;
-  /// A shape behind the front one.
+  /// A shape behind the front one. Parts that are `sheer` are sheets of a stack, each stopping
+  /// at the outline of the ones in front of it.
   back?: Part[];
   front: Part[];
   /// A hole in the front shape, outlined, so what is behind it shows.
@@ -38,36 +39,77 @@ const SOFTNESS = 0.82;
 /// The badge keeps clear of a wider circle, which leaves a gap around it.
 const BADGE = { cx: 17.6, cy: 17.6, r: 5.6, clear: 8.4 };
 
-const SHAPE = {
-  fill: "currentColor",
-  fillOpacity: TINT,
-  stroke: "currentColor",
-  strokeWidth: OUTLINE,
-};
+const OUTLINED = { fill: "none", stroke: "currentColor", strokeWidth: OUTLINE };
 const SOLID = { fill: "currentColor" };
-const RING = { fill: "none", stroke: "currentColor", strokeWidth: OUTLINE };
 const HIDE = { fill: "#000", stroke: "#000", strokeWidth: OUTLINE };
 
 const by = (id: string, used: boolean) => (used ? `url(#${id})` : undefined);
+
+/// A layer is one shape, however many parts it has: the parts are tinted together, so where two
+/// overlap the tint is no stronger, and an outline stops where it runs into another part, so
+/// only the outline of the whole shape is drawn. A line is only ever a stroke, and a shape's
+/// outline stops where a line runs into it, so a shaft flows into its arrowhead.
+function Layer({ id, parts }: { id: string; parts: readonly Part[] }) {
+  const shapes = parts.filter((part) => part.kind !== "line");
+  const lines = parts.filter((part) => part.kind === "line");
+  const joined = shapes.length + lines.length > 1;
+  return (
+    <>
+      {joined && (
+        <defs>
+          {shapes.map((_, at) => (
+            // A drawing never changes, so a part's place in it is its identity.
+            // oxlint-disable-next-line react/no-array-index-key
+            <mask key={at} id={`${id}-${at}`} maskUnits="userSpaceOnUse" {...AREA}>
+              <rect {...AREA} fill="#fff" />
+              <Parts
+                parts={[...shapes.filter((_, other) => other !== at), ...lines]}
+                paint={{ fill: "#000" }}
+              />
+            </mask>
+          ))}
+        </defs>
+      )}
+      <g opacity={TINT}>
+        <Parts parts={shapes} paint={{ fill: "currentColor" }} />
+      </g>
+      {shapes.map((part, at) => (
+        // oxlint-disable-next-line react/no-array-index-key
+        <g key={at} mask={by(`${id}-${at}`, joined)}>
+          <Parts parts={[part]} paint={OUTLINED} />
+        </g>
+      ))}
+      <Parts parts={lines} paint={OUTLINED} />
+    </>
+  );
+}
 
 function Picture({ drawing, ...props }: DuotoneIconProps & { drawing: Drawing }) {
   // React's ids carry punctuation that `url(#…)` can't hold.
   const id = `duotone-${useId().replace(/[^\w-]/g, "")}`;
   const { back = [], front, hole = [], mark = [], over, overWidth = 1.9, badge } = drawing;
-  const behind = `${id}-behind`;
   const holes = `${id}-hole`;
   const clear = `${id}-clear`;
+  // A hole is outlined, but a line cut through the shape, such as the gap round a strike, only
+  // parts what lies on either side of it.
+  const outlined = hole.filter((part) => part.kind !== "line");
+  // A back shape is one shape, however many parts it has, unless the parts are sheets of a stack.
+  const stack = back.some((part) => part.opacity !== undefined);
+  const sheets = stack ? back.map((part) => [part]) : back.length > 0 ? [back] : [];
+  // What lies in front of each sheet, where it stops.
+  const inFront = sheets.map((_, at) => [...sheets.slice(at + 1).flat(), ...front]);
 
   const picture = (
     <>
       <defs>
-        {back.length > 0 && (
-          // What lies behind the front shape stops at its outline.
-          <mask id={behind} maskUnits="userSpaceOnUse" {...AREA}>
+        {inFront.map((parts, at) => (
+          // A drawing never changes, so a sheet's place in it is its identity.
+          // oxlint-disable-next-line react/no-array-index-key
+          <mask key={at} id={`${id}-behind-${at}`} maskUnits="userSpaceOnUse" {...AREA}>
             <rect {...AREA} fill="#fff" />
-            <Parts parts={front} paint={HIDE} grow={OUTLINE} />
+            <Parts parts={parts} paint={HIDE} grow={OUTLINE} />
           </mask>
-        )}
+        ))}
         {hole.length > 0 && (
           <mask id={holes} maskUnits="userSpaceOnUse" {...AREA}>
             <rect {...AREA} fill="#fff" />
@@ -75,15 +117,16 @@ function Picture({ drawing, ...props }: DuotoneIconProps & { drawing: Drawing })
           </mask>
         )}
       </defs>
-      {back.length > 0 && (
-        <g mask={by(behind, true)}>
-          <Parts parts={back} paint={SHAPE} />
+      {sheets.map((sheet, at) => (
+        // oxlint-disable-next-line react/no-array-index-key
+        <g key={at} mask={by(`${id}-behind-${at}`, true)}>
+          <Layer id={`${id}-sheet-${at}`} parts={sheet} />
         </g>
-      )}
+      ))}
       <g mask={by(holes, hole.length > 0)}>
-        <Parts parts={front} paint={SHAPE} />
+        <Layer id={`${id}-front`} parts={front} />
       </g>
-      {hole.length > 0 && <Parts parts={hole} paint={RING} />}
+      {outlined.length > 0 && <Parts parts={outlined} paint={OUTLINED} />}
       {mark.length > 0 && <Parts parts={mark} paint={SOLID} />}
       {over && (
         <path
