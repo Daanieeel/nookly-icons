@@ -21,12 +21,14 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./icons/*": "./src/icons/*.ts"
+    "./icons/*": "./src/icons/*.ts",
+    "./motion.css": "./src/motion.css"
   },
   "scripts": {
     "build": "bun scripts/build.ts",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "motion": "bun scripts/motion.ts"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",

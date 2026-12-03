@@ -1,7 +1,7 @@
 /// Screens, devices and the hardware around them.
 
 import { createDuotoneIcon } from "../icon.tsx";
-import { circle, line, path, rect } from "../parts.tsx";
+import { circle, line, moving, path, rect } from "../parts.tsx";
 
 export const AppWindowIcon = /* @__PURE__ */ createDuotoneIcon({
   name: "app-window",
@@ -9,9 +9,15 @@ export const AppWindowIcon = /* @__PURE__ */ createDuotoneIcon({
     rect(1.8, 3.2, 20.4, 17.6, 4.4),
   ],
   mark: [
-    rect(3.6, 8.6, 16.8, 1.9, 0.9),
-    circle(6.2, 6.2, 1.1),
-    circle(9.8, 6.2, 1.1),
+    ...moving("bar", [
+      rect(3.6, 8.6, 16.8, 1.9, 0.9),
+    ]),
+    ...moving("dot-1", [
+      circle(6.2, 6.2, 1.1),
+    ]),
+    ...moving("dot-2", [
+      circle(9.8, 6.2, 1.1),
+    ]),
   ],
 });
 
@@ -24,7 +30,9 @@ export const CameraIcon = /* @__PURE__ */ createDuotoneIcon({
     rect(1.6, 5.8, 20.8, 15.8, 4.6),
   ],
   hole: [
-    circle(12, 13.6, 4),
+    ...moving("lens", [
+      circle(12, 13.6, 4),
+    ]),
   ],
 });
 
@@ -106,8 +114,12 @@ export const FloppyIcon = /* @__PURE__ */ createDuotoneIcon({
     path("M3.56 20.46C2.45 19.35 2.6 17.68 2.6 16.24C2.6 14.83 2.6 13.41 2.6 12C2.6 10.59 2.6 9.17 2.6 7.76C2.6 6.31 2.45 4.61 3.59 3.51C5.25 1.91 8.81 2.6 10.92 2.6C12.85 2.6 15.63 2.11 17.13 3.53C18.37 4.71 20.32 6.19 21.06 7.73C21.81 9.29 21.4 11.77 21.4 13.48C21.4 15.58 22.09 19.12 20.26 20.62C19.12 21.56 17.54 21.4 16.16 21.4C14.63 21.4 13.09 21.4 11.56 21.4C10.24 21.4 8.92 21.4 7.6 21.4C6.21 21.4 4.64 21.51 3.56 20.46Z"),
   ],
   mark: [
-    rect(6.8, 2.6, 8.4, 5.8, 1.4),
-    circle(12, 15, 3.2),
+    ...moving("label", [
+      rect(6.8, 2.6, 8.4, 5.8, 1.4),
+    ]),
+    ...moving("disk", [
+      circle(12, 15, 3.2),
+    ]),
   ],
 });
 
@@ -117,11 +129,21 @@ export const KeyboardIcon = /* @__PURE__ */ createDuotoneIcon({
     rect(1.2, 4.4, 21.6, 15.2, 4),
   ],
   mark: [
-    circle(5.4, 9.4, 1.35),
-    circle(9.8, 9.4, 1.35),
-    circle(14.2, 9.4, 1.35),
-    circle(18.6, 9.4, 1.35),
-    line("M7.8 15.2h8.4", 2.3),
+    ...moving("key-1", [
+      circle(5.4, 9.4, 1.35),
+    ]),
+    ...moving("key-2", [
+      circle(9.8, 9.4, 1.35),
+    ]),
+    ...moving("key-3", [
+      circle(14.2, 9.4, 1.35),
+    ]),
+    ...moving("key-4", [
+      circle(18.6, 9.4, 1.35),
+    ]),
+    ...moving("space", [
+      line("M7.8 15.2h8.4", 2.3),
+    ]),
   ],
 });
 
@@ -142,10 +164,14 @@ export const LaptopOffIcon = /* @__PURE__ */ createDuotoneIcon({
   ],
   front: [
     rect(3.8, 3.6, 16.4, 12.6, 3.2),
-    line("M3.4 3.4l17.2 17.2", 2.8),
+    ...moving("strike", [
+      line("M3.4 3.4l17.2 17.2", 2.8),
+    ]),
   ],
   hole: [
-    line("M6.2 2.2l17.4 17.4M.4 4.8l17.4 17.4", 1.5),
+    ...moving("strike", [
+      line("M6.2 2.2l17.4 17.4M.4 4.8l17.4 17.4", 1.5),
+    ]),
   ],
 });
 
@@ -187,8 +213,12 @@ export const PhotoIcon = /* @__PURE__ */ createDuotoneIcon({
     rect(2.2, 2.8, 19.6, 18.4, 4.6),
   ],
   mark: [
-    circle(8.2, 8.6, 2),
-    path("M12.12 18.4C10.91 18.4 9.69 18.4 8.48 18.4C7.84 18.4 6.65 18.62 6.19 18.1C5.97 17.84 5.9 17.47 6.03 17.15C6.39 16.3 7.53 15.46 8.16 14.78C8.83 14.06 9.72 12.65 10.69 12.35C12.09 11.91 12.52 14.29 13.8 14.01C14.85 13.77 15.21 12.1 16.4 12.1C17.21 12.1 19.11 14.05 19.4 14.8C19.58 15.27 19.4 16.17 19.4 16.68C19.4 17.19 19.52 17.84 19.06 18.2C18.53 18.63 17.33 18.4 16.68 18.4C15.16 18.4 13.64 18.4 12.12 18.4Z"),
+    ...moving("sun", [
+      circle(8.2, 8.6, 2),
+    ]),
+    ...moving("hills", [
+      path("M12.12 18.4C10.91 18.4 9.69 18.4 8.48 18.4C7.84 18.4 6.65 18.62 6.19 18.1C5.97 17.84 5.9 17.47 6.03 17.15C6.39 16.3 7.53 15.46 8.16 14.78C8.83 14.06 9.72 12.65 10.69 12.35C12.09 11.91 12.52 14.29 13.8 14.01C14.85 13.77 15.21 12.1 16.4 12.1C17.21 12.1 19.11 14.05 19.4 14.8C19.58 15.27 19.4 16.17 19.4 16.68C19.4 17.19 19.52 17.84 19.06 18.2C18.53 18.63 17.33 18.4 16.68 18.4C15.16 18.4 13.64 18.4 12.12 18.4Z"),
+    ]),
   ],
 });
 
@@ -209,8 +239,12 @@ export const ServerIcon = /* @__PURE__ */ createDuotoneIcon({
     rect(2.2, 12.8, 19.6, 8.8, 3),
   ],
   mark: [
-    circle(6.8, 6.8, 1.5),
-    circle(6.8, 17.2, 1.5),
+    ...moving("light-1", [
+      circle(6.8, 6.8, 1.5),
+    ]),
+    ...moving("light-2", [
+      circle(6.8, 17.2, 1.5),
+    ]),
   ],
 });
 
@@ -227,10 +261,16 @@ export const TabletIcon = /* @__PURE__ */ createDuotoneIcon({
 export const TerminalIcon = /* @__PURE__ */ createDuotoneIcon({
   name: "terminal",
   front: [
-    rect(1.8, 3.2, 20.4, 17.6, 4.4),
+    ...moving("window", [
+      rect(1.8, 3.2, 20.4, 17.6, 4.4),
+    ]),
   ],
   mark: [
-    line("M6.2 8.4l3.6 3.6-3.6 3.6", 2.4),
-    line("M12.6 16h5", 2.4),
+    ...moving("prompt", [
+      line("M6.2 8.4l3.6 3.6-3.6 3.6", 2.4),
+    ]),
+    ...moving("cursor", [
+      line("M12.6 16h5", 2.4),
+    ]),
   ],
 });

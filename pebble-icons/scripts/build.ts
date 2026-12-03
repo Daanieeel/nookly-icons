@@ -22,16 +22,18 @@ const manifest = {
   bugs: source.bugs,
   license: source.license,
   type: source.type,
-  sideEffects: false,
+  sideEffects: ["*.css"],
   exports: {
     ".": { types: "./index.d.ts", default: "./index.js" },
     "./icons/*": { types: "./icons/*.d.ts", default: "./icons/*.js" },
+    "./motion.css": "./motion.css",
   },
   peerDependencies: source.peerDependencies,
   publishConfig: { access: "public" },
 };
 await Bun.write(join(dist, "package.json"), `${JSON.stringify(manifest, null, 2)}\n`);
 
+cpSync(join(root, "src", "motion.css"), join(dist, "motion.css"));
 cpSync(join(root, "README.md"), join(dist, "README.md"));
 // The licence lives once at the monorepo root.
 cpSync(join(root, "..", "LICENSE"), join(dist, "LICENSE"));

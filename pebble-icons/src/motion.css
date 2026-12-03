@@ -1,0 +1,6205 @@
+/* Small cartoon motions, one per icon: parts squash, stretch, hop or swing while the pointer
+   is on the icon or on the button around it. Turn them on with `data-pebble-motion` on any
+   element around the icons, and mark a group that is no button with `data-pebble-group`.
+
+   Written by `bun run motion` from the tables in `motion/`. Don't edit it by hand.
+
+   A rule names the part that moves. `--pebble-play` is what it performs on the way in.
+   `--pebble-on` is 1 while hovered: a part that stays in its new pose reads it, and eases back
+   once the pointer leaves. */
+
+/* How much every bounce is exaggerated: the wind up, the squash and stretch and the overshoot.
+   0 moves stiffly, 1 is the full cartoon, more is wilder. Set it here for every icon, or on
+   any element for the icons inside it. */
+:where(:root) {
+  --pebble-spring: 0.75;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-pebble-motion] {
+    [data-move] {
+      --pebble-on: 0;
+      transform-origin: 12px 12px;
+      transition: transform 0.28s cubic-bezier(0.3, calc(1 + var(--pebble-spring) * 0.6), 0.5, 1);
+    }
+
+    /* A button of its own inside what is hovered waits for the pointer itself. */
+    :is(
+        button,
+        a[href],
+        summary,
+        [role="button"],
+        [role="menuitem"],
+        [role="menuitemcheckbox"],
+        [role="menuitemradio"],
+        [role="option"],
+        [role="tab"],
+        [role="treeitem"],
+        [data-slot="badge"],
+        [data-pebble-group],
+        [data-pebble-icon]
+      ):hover
+      [data-move]:not(
+        :is(
+            button,
+            a[href],
+            summary,
+            [role="button"],
+            [role="menuitem"],
+            [role="menuitemcheckbox"],
+            [role="menuitemradio"],
+            [role="option"],
+            [role="tab"],
+            [role="treeitem"],
+            [data-slot="badge"],
+            [data-pebble-group]
+          ):hover
+          :is(
+            button,
+            a[href],
+            summary,
+            [role="button"],
+            [role="menuitem"],
+            [role="menuitemcheckbox"],
+            [role="menuitemradio"],
+            [role="option"],
+            [role="tab"],
+            [role="treeitem"]
+          ):not(:hover)
+          *
+      ) {
+      --pebble-on: 1;
+      transition: none;
+      animation: var(--pebble-play, none);
+
+      /* A shape that changes its own size, not just how it is placed. */
+      > rect {
+        transition: none;
+        animation: var(--pebble-shape, none);
+      }
+    }
+
+    [data-pebble-icon] [data-move="badge"] {
+      transform-origin: 17.6px 17.6px;
+      --pebble-play: pebble-badge 0.55s ease-in-out 0.12s;
+    }
+
+    [data-pebble-icon] [data-move="strike"] {
+      --pebble-play: pebble-draw 0.32s ease-in-out 0.08s both;
+    }
+
+    .pebble-dashboard__tile-a > rect {
+      y: calc(2px + var(--pebble-on) * 0px);
+      height: calc(12px + var(--pebble-on) * -5.2px);
+      transition:
+        y 0.3s ease-out,
+        height 0.3s ease-out;
+      --pebble-shape: pebble-tile-a 0.6s ease-in-out;
+    }
+
+    .pebble-dashboard__tile-b > rect {
+      y: calc(15.4px + var(--pebble-on) * -5.2px);
+      height: calc(6.6px + var(--pebble-on) * 5.2px);
+      transition:
+        y 0.3s ease-out,
+        height 0.3s ease-out;
+      --pebble-shape: pebble-tile-b 0.6s ease-in-out;
+    }
+
+    .pebble-dashboard__tile-c > rect {
+      y: calc(2px + var(--pebble-on) * 0px);
+      height: calc(6.8px + var(--pebble-on) * 5.2px);
+      transition:
+        y 0.3s ease-out,
+        height 0.3s ease-out;
+      --pebble-shape: pebble-tile-c 0.6s ease-in-out;
+    }
+
+    .pebble-dashboard__tile-d > rect {
+      y: calc(10.2px + var(--pebble-on) * 5.2px);
+      height: calc(11.8px + var(--pebble-on) * -5.2px);
+      transition:
+        y 0.3s ease-out,
+        height 0.3s ease-out;
+      --pebble-shape: pebble-tile-d 0.6s ease-in-out;
+    }
+
+    .pebble-calendar__rings,
+    .pebble-calendar-grid__rings,
+    .pebble-calendar-clock__rings,
+    .pebble-calendar-blank__rings,
+    .pebble-calendar-check__rings,
+    .pebble-calendar-dot__rings,
+    .pebble-calendar-month__rings,
+    .pebble-calendar-week__rings,
+    .pebble-calendar-stats__rings,
+    .pebble-calendar-plus__rings,
+    .pebble-calendar-x__rings,
+    .pebble-calendar-user__rings,
+    .pebble-calendar-due__rings {
+      transform-origin: 12px 7.2px;
+      --pebble-play: pebble-rings 0.55s ease-in-out 0.05s;
+    }
+
+    .pebble-calendar__page,
+    .pebble-calendar-grid__page,
+    .pebble-calendar-clock__page,
+    .pebble-calendar-blank__page,
+    .pebble-calendar-check__page,
+    .pebble-calendar-dot__page,
+    .pebble-calendar-month__page,
+    .pebble-calendar-week__page,
+    .pebble-calendar-stats__page,
+    .pebble-calendar-plus__page,
+    .pebble-calendar-x__page,
+    .pebble-calendar-user__page,
+    .pebble-calendar-due__page,
+    .pebble-database__front,
+    .pebble-lock__body,
+    .pebble-lock__mark,
+    .pebble-lock-open__body,
+    .pebble-lock-open__mark,
+    .pebble-user__body,
+    .pebble-user-minus__body,
+    .pebble-cake__front,
+    .pebble-cake__mark,
+    .pebble-soup__front,
+    .pebble-pig__front {
+      transform-origin: 12px 22.4px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-calendar__today {
+      transform-origin: 8.2px 18.2px;
+      transform: translateX(calc(var(--pebble-on) * 7.6px));
+      --pebble-play: pebble-today 0.6s ease-in-out;
+    }
+
+    .pebble-calendar-grid__day-1 {
+      transform-origin: 7.4px 13.2px;
+      --pebble-play: pebble-pop 0.5s ease-in-out;
+    }
+
+    .pebble-calendar-grid__day-2 {
+      transform-origin: 12px 13.2px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.07s;
+    }
+
+    .pebble-calendar-grid__day-3 {
+      transform-origin: 16.6px 13.2px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.14s;
+    }
+
+    .pebble-calendar-grid__day-4 {
+      transform-origin: 7.4px 17.9px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.07s;
+    }
+
+    .pebble-calendar-grid__day-5 {
+      transform-origin: 12px 17.9px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.14s;
+    }
+
+    .pebble-calendar-grid__day-6 {
+      transform-origin: 16.6px 17.9px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.21s;
+    }
+
+    .pebble-calendar-clock__face {
+      transform-origin: 12px 15.2px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.06s;
+    }
+
+    .pebble-calendar-clock__hands {
+      transform-origin: 12px 15.2px;
+      --pebble-play: pebble-whirl 0.75s ease-in-out;
+    }
+
+    .pebble-check-square__shadow {
+      transform-origin: 14px 17.8px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.08s;
+    }
+
+    .pebble-check-square__box {
+      transform-origin: 10.4px 22.2px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-check-square__tick {
+      transform-origin: 10.4px 22.2px;
+      --pebble-play: pebble-draw 0.3s ease-in-out 0.05s both, pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-clipboard-check__clip {
+      transform-origin: 12px 12.4px;
+      --pebble-play: pebble-clip 0.55s ease-in-out;
+    }
+
+    .pebble-clipboard-check__board {
+      transform-origin: 12px 22.4px;
+      --pebble-play: pebble-jelly 0.5s ease-in-out 0.2s;
+    }
+
+    .pebble-clipboard-check__tick {
+      transform-origin: 12px 22.4px;
+      --pebble-play: pebble-draw 0.3s ease-in-out 0.12s both, pebble-jelly 0.5s ease-in-out 0.2s;
+    }
+
+    .pebble-pin__head,
+    .pebble-pin-outline__head,
+    .pebble-pin-outline__front {
+      transform-origin: 12px 12px;
+      transform: translate(calc(var(--pebble-on) * -1.3px), calc(var(--pebble-on) * 1.3px));
+      --pebble-play: pebble-stab 0.6s ease-in-out;
+    }
+
+    .pebble-pin__needle,
+    .pebble-pin-outline__needle {
+      transform-origin: 5.6px 18.4px;
+      --pebble-play: pebble-twang 0.65s ease-in-out;
+    }
+
+    .pebble-pin__spot {
+      transform-origin: 15.2px 14.6px;
+      --pebble-play: pebble-pin-thud 0.65s ease-in-out;
+    }
+
+    .pebble-book__cover {
+      transform-origin: 2.6px 13.7px;
+      transform: skewY(calc(var(--pebble-on) * -9deg)) scaleX(calc(1 + var(--pebble-on) * -0.18));
+      --pebble-play: pebble-cover 0.55s ease-in-out;
+    }
+
+    .pebble-book__pages {
+      transform: translate(calc(var(--pebble-on) * 0.8px), calc(var(--pebble-on) * -0.8px));
+      --pebble-play: pebble-pages 0.55s ease-in-out;
+    }
+
+    .pebble-screen__board {
+      transform-origin: 11.3px 18.6px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-screen__stand {
+      transform-origin: 11px 22.6px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.08s;
+    }
+
+    .pebble-screen__bubble {
+      transform-origin: 17.2px 6.6px;
+      --pebble-play: pebble-speak 0.6s ease-in-out;
+    }
+
+    .pebble-screen__line-1 {
+      transform-origin: 11.3px 18.6px;
+      --pebble-play: pebble-draw 0.26s ease-in-out both, pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-screen__line-2 {
+      transform-origin: 11.3px 18.6px;
+      --pebble-play: pebble-draw 0.26s ease-in-out 0.09s both, pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-chart__bar-1 {
+      transform-origin: 5.6px 19.8px;
+      --pebble-play: pebble-grow 0.55s ease-in-out;
+    }
+
+    .pebble-chart__bar-2 {
+      transform-origin: 12px 19.8px;
+      --pebble-play: pebble-grow 0.55s ease-in-out 0.09s;
+    }
+
+    .pebble-chart__bar-3 {
+      transform-origin: 18.4px 19.8px;
+      --pebble-play: pebble-grow 0.55s ease-in-out 0.18s;
+    }
+
+    .pebble-cards__card-back {
+      transform-origin: 12px 21px;
+      transform: rotate(calc(var(--pebble-on) * 14deg));
+      --pebble-play: pebble-card-back 0.55s ease-in-out;
+    }
+
+    .pebble-cards__card-front {
+      transform-origin: 12px 21px;
+      transform: rotate(calc(var(--pebble-on) * -11deg));
+      --pebble-play: pebble-card-front 0.55s ease-in-out;
+    }
+
+    .pebble-note__page {
+      transform-origin: 10.3px 22.4px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-note__line-1 {
+      transform-origin: 10.3px 22.4px;
+      --pebble-play: pebble-draw 0.24s ease-in-out both, pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-note__line-2 {
+      transform-origin: 10.3px 22.4px;
+      --pebble-play: pebble-draw 0.24s ease-in-out 0.08s both, pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-note__line-3 {
+      transform-origin: 10.3px 22.4px;
+      --pebble-play: pebble-draw 0.24s ease-in-out 0.16s both, pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-file__sheet {
+      transform-origin: 14px 10px;
+      transform: translate(calc(var(--pebble-on) * 1.8px), calc(var(--pebble-on) * -1.8px));
+      --pebble-play: pebble-sheet 0.55s ease-in-out;
+    }
+
+    .pebble-file__front,
+    .pebble-file__fold,
+    .pebble-file-text__front,
+    .pebble-file-code__front,
+    .pebble-file-download__front,
+    .pebble-file-upload__front,
+    .pebble-file-export__front,
+    .pebble-file-plus__front,
+    .pebble-file-search__front,
+    .pebble-file-spreadsheet__front,
+    .pebble-file-docx__front,
+    .pebble-file-pdf__front,
+    .pebble-file-zip__front {
+      transform-origin: 10.6px 22.4px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-bookmark__ribbon {
+      transform-origin: 10px 21px;
+      --pebble-play: pebble-drop 0.6s ease-in-out;
+    }
+
+    .pebble-bookmark__behind {
+      transform-origin: 15.5px 16px;
+      --pebble-play: pebble-drop 0.6s ease-in-out 0.09s;
+    }
+
+    .pebble-pot__pan {
+      transform-origin: 12px 22.4px;
+      --pebble-play: pebble-rattle 0.65s ease-in-out;
+    }
+
+    .pebble-pot__steam-1 {
+      transform-origin: 9px 6.4px;
+      --pebble-play: pebble-steam 1.1s ease-out infinite;
+    }
+
+    .pebble-pot__steam-2 {
+      transform-origin: 15px 6.4px;
+      --pebble-play: pebble-steam 1.1s ease-out 0.35s infinite;
+    }
+
+    .pebble-graduation-cap__cap {
+      transform-origin: 12px 19px;
+      --pebble-play: pebble-toss 0.7s ease-in-out;
+    }
+
+    .pebble-graduation-cap__tassel {
+      transform-origin: 20.8px 9px;
+      --pebble-play: pebble-tassel 0.85s ease-in-out;
+    }
+
+    .pebble-stack__top {
+      transform-origin: 12px 7.2px;
+      transform: translateY(calc(var(--pebble-on) * -2.4px));
+      --pebble-play: pebble-layer-top 0.55s ease-in-out;
+    }
+
+    .pebble-stack__low {
+      transform-origin: 12px 16.4px;
+      transform: translateY(calc(var(--pebble-on) * 1.6px));
+      --pebble-play: pebble-layer-low 0.55s ease-in-out;
+    }
+
+    .pebble-stack__middle {
+      transform-origin: 12px 11.8px;
+      --pebble-play: pebble-jelly 0.55s ease-in-out;
+    }
+
+    .pebble-folder__flap {
+      transform-origin: 12px 22px;
+      transform: skewX(calc(var(--pebble-on) * -10deg)) scaleY(calc(1 + var(--pebble-on) * -0.18));
+      --pebble-play: pebble-flap 0.55s ease-in-out;
+    }
+
+    .pebble-folder__pocket,
+    .pebble-folder-plus__pocket,
+    .pebble-folder-search__pocket,
+    .pebble-folder-share__pocket,
+    .pebble-folder-open__pocket {
+      transform-origin: 11px 18.4px;
+      --pebble-play: pebble-pocket 0.55s ease-in-out;
+    }
+
+    .pebble-trash__lid,
+    .pebble-trash-x__back {
+      transform-origin: 4.4px 8.8px;
+      transform: translate(calc(var(--pebble-on) * -0.6px), calc(var(--pebble-on) * -2.2px))
+        rotate(calc(var(--pebble-on) * -17deg));
+      --pebble-play: pebble-lid 0.6s ease-in-out;
+    }
+
+    .pebble-trash__bin,
+    .pebble-sheet-stack__front,
+    .pebble-sheet-stack__mark,
+    .pebble-papers__front,
+    .pebble-papers__mark,
+    .pebble-trash-x__front,
+    .pebble-trash-x__mark,
+    .pebble-plant__back {
+      transform-origin: 12px 22.6px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-warning__sign {
+      transform-origin: 12px 22.2px;
+      --pebble-play: pebble-rock 0.7s ease-in-out;
+    }
+
+    .pebble-warning__bang {
+      transform-origin: 12px 22.2px;
+      --pebble-play: pebble-rock-bang 0.7s ease-in-out;
+    }
+
+    .pebble-pencil__front,
+    .pebble-pencil__mark {
+      transform-origin: 5.4px 19.2px;
+      --pebble-play: pebble-scribble 0.75s ease-in-out;
+    }
+
+    .pebble-pencil__back {
+      transform-origin: 9.4px 21.8px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.15s;
+    }
+
+    .pebble-gear__front {
+      transform-origin: 12px 12px;
+      transform: rotate(calc(var(--pebble-on) * 90deg));
+      --pebble-play: pebble-cog 0.65s ease-in-out;
+    }
+
+    .pebble-gear__back {
+      --pebble-play: pebble-swell 0.55s ease-in-out 0.05s;
+    }
+
+    .pebble-search__back,
+    .pebble-search__front {
+      transform-origin: 10px 10px;
+      --pebble-play: pebble-scan 0.85s ease-in-out;
+    }
+
+    .pebble-arrow-left__front,
+    .pebble-arrow-line-left__front,
+    .pebble-arrow-bar-to-left__front,
+    .pebble-arrow-autofit-width__left,
+    .pebble-chevron-left__front {
+      --pebble-play: pebble-lunge-left 0.55s ease-in-out;
+    }
+
+    .pebble-arrow-right__front,
+    .pebble-arrow-line-right__front,
+    .pebble-arrow-bar-to-right__front,
+    .pebble-arrow-autofit-width__right,
+    .pebble-arrows-diff__top,
+    .pebble-caret-right__front,
+    .pebble-play__front,
+    .pebble-logout__front {
+      --pebble-play: pebble-lunge-right 0.55s ease-in-out;
+    }
+
+    .pebble-columns__divider {
+      --pebble-play: pebble-slide 0.6s ease-in-out;
+    }
+
+    .pebble-columns__front,
+    .pebble-app-window__front {
+      transform-origin: 12px 20.8px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-file-import__mark {
+      transform-origin: 10.3px 14px;
+      --pebble-play: pebble-fall 0.6s ease-in-out;
+    }
+
+    .pebble-file-import__front {
+      transform-origin: 10.3px 22.4px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.22s;
+    }
+
+    .pebble-file-import__back {
+      transform-origin: 14.2px 18.6px;
+      --pebble-play: pebble-thud 0.55s ease-in-out 0.28s;
+    }
+
+    .pebble-cloud__back,
+    .pebble-cloud-check__back,
+    .pebble-cloud-up__back,
+    .pebble-cloud-x__back,
+    .pebble-cloud-off__back,
+    .pebble-cloud-download__back {
+      transform-origin: 16.6px 8.4px;
+      --pebble-play: pebble-cloud-bob 0.9s ease-in-out 0.1s;
+    }
+
+    .pebble-cloud__front,
+    .pebble-cloud-check__front,
+    .pebble-cloud-up__front,
+    .pebble-cloud-x__front,
+    .pebble-cloud-off__front,
+    .pebble-floppy__front,
+    .pebble-cloud-download__front,
+    .pebble-sticky-note__front {
+      transform-origin: 12px 21.4px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-cloud-check__mark {
+      --pebble-play: pebble-draw 0.32s ease-in-out 0.12s both;
+    }
+
+    .pebble-cloud-up__mark {
+      transform-origin: 12px 14.7px;
+      --pebble-play: pebble-rise 0.6s ease-in-out 0.1s;
+    }
+
+    .pebble-cloud-x__mark {
+      transform-origin: 12px 14.6px;
+      --pebble-play: pebble-spin 0.55s ease-in-out;
+    }
+
+    .pebble-cloud-storm__front,
+    .pebble-filter-off__front {
+      transform-origin: 12px 13px;
+      --pebble-play: pebble-shake 0.6s ease-in-out;
+    }
+
+    .pebble-cloud-storm__back {
+      transform-origin: 16.6px 8.4px;
+      --pebble-play: pebble-cloud-bob 0.9s ease-in-out;
+    }
+
+    .pebble-cloud-storm__mark {
+      transform-origin: 12px 14.5px;
+      --pebble-play: pebble-flash 0.6s ease-in-out;
+    }
+
+    .pebble-arrow-line-up__front,
+    .pebble-chevron-up__front,
+    .pebble-selector__up,
+    .pebble-math-fraction__top,
+    .pebble-separator__up,
+    .pebble-grip-horizontal__front {
+      --pebble-play: pebble-lunge-up 0.55s ease-in-out;
+    }
+
+    .pebble-arrow-line-down__front,
+    .pebble-chevron-down__front,
+    .pebble-selector__down,
+    .pebble-caret-down__front,
+    .pebble-math-fraction__bottom,
+    .pebble-separator__down,
+    .pebble-grip-horizontal__back {
+      --pebble-play: pebble-lunge-down 0.55s ease-in-out;
+    }
+
+    .pebble-arrow-up-right__front,
+    .pebble-arrows-maximize__ne,
+    .pebble-arrows-minimize__sw,
+    .pebble-external-link__front,
+    .pebble-copy-plus__back,
+    .pebble-paper-plane__plane,
+    .pebble-link__front,
+    .pebble-link-plus__front,
+    .pebble-unlink__front {
+      --pebble-play: pebble-lunge-ne 0.55s ease-in-out;
+    }
+
+    .pebble-arrow-back-up__front {
+      transform-origin: 14px 14px;
+      --pebble-play: pebble-hook-back 0.6s ease-in-out;
+    }
+
+    .pebble-arrow-forward-up__front {
+      transform-origin: 10px 14px;
+      --pebble-play: pebble-hook-forward 0.6s ease-in-out;
+    }
+
+    .pebble-arrow-bar-to-left__back {
+      transform-origin: 4px 12px;
+      --pebble-play: pebble-bar 0.55s ease-in-out;
+    }
+
+    .pebble-arrow-bar-to-right__back {
+      transform-origin: 20px 12px;
+      --pebble-play: pebble-bar 0.55s ease-in-out;
+    }
+
+    .pebble-arrow-autofit-width__shaft {
+      transform-origin: 12px 17px;
+      --pebble-play: pebble-stretch-x 0.55s ease-in-out;
+    }
+
+    .pebble-arrow-autofit-width__back {
+      transform-origin: 12px 6.4px;
+      --pebble-play: pebble-stretch-x 0.55s ease-in-out 0.1s;
+    }
+
+    .pebble-arrows-diff__bottom {
+      --pebble-play: pebble-lunge-left 0.55s ease-in-out 0.08s;
+    }
+
+    .pebble-arrows-maximize__sw,
+    .pebble-arrows-minimize__ne,
+    .pebble-copy__front,
+    .pebble-link__back,
+    .pebble-link-plus__back,
+    .pebble-unlink__back {
+      --pebble-play: pebble-lunge-sw 0.55s ease-in-out;
+    }
+
+    .pebble-chevron-right__tip {
+      transform-origin: 12px 12px;
+      transform: translateX(calc(var(--pebble-on) * 1.6px));
+      --pebble-play: pebble-dash-right 0.5s ease-in-out;
+    }
+
+    .pebble-pause__left {
+      transform-origin: 7.3px 20.6px;
+      --pebble-play: pebble-thud 0.55s ease-in-out;
+    }
+
+    .pebble-pause__right {
+      transform-origin: 16.7px 20.6px;
+      --pebble-play: pebble-thud 0.55s ease-in-out 0.12s;
+    }
+
+    .pebble-refresh__front,
+    .pebble-progress__front,
+    .pebble-sun__rays {
+      --pebble-play: pebble-whirl 0.75s ease-in-out;
+    }
+
+    .pebble-repeat__front {
+      --pebble-play: pebble-turn-180 0.65s ease-in-out;
+    }
+
+    .pebble-repeat-off__front {
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-restore__front {
+      transform-origin: 12.2px 12px;
+      --pebble-play: pebble-unwhirl 0.75s ease-in-out;
+    }
+
+    .pebble-restore__back,
+    .pebble-history__back {
+      transform-origin: 12.2px 12px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.1s;
+    }
+
+    .pebble-history__arrow {
+      transform-origin: 12.2px 12px;
+      --pebble-play: pebble-rewind 0.7s ease-in-out;
+    }
+
+    .pebble-history__hands {
+      transform-origin: 12.4px 12.4px;
+      --pebble-play: pebble-unwhirl 0.75s ease-in-out;
+    }
+
+    .pebble-loader__front {
+      --pebble-play: pebble-round 0.8s linear infinite;
+    }
+
+    .pebble-download__arrow {
+      transform-origin: 12px 16.4px;
+      --pebble-play: pebble-fall 0.6s ease-in-out;
+    }
+
+    .pebble-download__tray {
+      transform-origin: 12px 20.6px;
+      --pebble-play: pebble-jelly 0.5s ease-in-out 0.25s;
+    }
+
+    .pebble-upload__front {
+      transform-origin: 12px 15px;
+      --pebble-play: pebble-rise 0.6s ease-in-out;
+    }
+
+    .pebble-upload__back {
+      transform-origin: 12px 20.6px;
+      --pebble-play: pebble-jelly 0.5s ease-in-out 0.1s;
+    }
+
+    .pebble-logout__back {
+      transform-origin: 7.7px 12px;
+      --pebble-play: pebble-bar 0.55s ease-in-out;
+    }
+
+    .pebble-external-link__back {
+      transform-origin: 10.3px 22px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.12s;
+    }
+
+    .pebble-calendar-blank__mark {
+      transform-origin: 12px 13.6px;
+      --pebble-play: pebble-boing 0.5s ease-in-out;
+    }
+
+    .pebble-calendar-check__mark {
+      --pebble-play: pebble-draw 0.32s ease-in-out 0.08s both;
+    }
+
+    .pebble-calendar-dot__mark {
+      transform-origin: 12px 15.2px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.08s;
+    }
+
+    .pebble-calendar-month__month-1 {
+      transform-origin: 8.7px 13px;
+      --pebble-play: pebble-pop 0.5s ease-in-out;
+    }
+
+    .pebble-calendar-month__month-2 {
+      transform-origin: 8.7px 18.4px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.07s;
+    }
+
+    .pebble-calendar-month__month-3 {
+      transform-origin: 15.3px 13px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.14s;
+    }
+
+    .pebble-calendar-month__month-4 {
+      transform-origin: 15.3px 18.4px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.21s;
+    }
+
+    .pebble-calendar-week__week-1 {
+      transform-origin: 7.3px 20px;
+      --pebble-play: pebble-grow 0.55s ease-in-out;
+    }
+
+    .pebble-calendar-week__week-2,
+    .pebble-calendar-stats__bar-2 {
+      transform-origin: 12px 20px;
+      --pebble-play: pebble-grow 0.55s ease-in-out 0.08s;
+    }
+
+    .pebble-calendar-week__week-3 {
+      transform-origin: 16.7px 20px;
+      --pebble-play: pebble-grow 0.55s ease-in-out 0.16s;
+    }
+
+    .pebble-calendar-stats__bar-1 {
+      transform-origin: 7.5px 20px;
+      --pebble-play: pebble-grow 0.55s ease-in-out;
+    }
+
+    .pebble-calendar-stats__bar-3 {
+      transform-origin: 16.5px 20px;
+      --pebble-play: pebble-grow 0.55s ease-in-out 0.16s;
+    }
+
+    .pebble-calendar-plus__mark,
+    .pebble-calendar-x__mark {
+      transform-origin: 12px 15.2px;
+      --pebble-play: pebble-spin 0.55s ease-in-out;
+    }
+
+    .pebble-calendar-user__mark {
+      transform-origin: 12px 20.4px;
+      --pebble-play: pebble-hop 0.6s ease-in-out 0.08s;
+    }
+
+    .pebble-calendar-due__mark {
+      transform-origin: 12px 20.6px;
+      --pebble-play: pebble-due 0.6s ease-in-out 0.08s;
+    }
+
+    .pebble-calendar-off__page,
+    .pebble-calendar-off__rings {
+      transform-origin: 12px 15px;
+      --pebble-play: pebble-shake 0.6s ease-in-out;
+    }
+
+    .pebble-clock__front,
+    .pebble-clock-plus__front,
+    .pebble-clock-edit__front,
+    .pebble-circle-check__disc,
+    .pebble-circle-alert__front,
+    .pebble-circle-info__front,
+    .pebble-circle-x__front,
+    .pebble-palette__front,
+    .pebble-user-circle__front,
+    .pebble-smile__front,
+    .pebble-world__front,
+    .pebble-salad__front,
+    .pebble-football__front {
+      transform-origin: 12px 22.2px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-clock__mark,
+    .pebble-clock-plus__mark,
+    .pebble-clock-edit__mark {
+      transform-origin: 12px 12.4px;
+      --pebble-play: pebble-whirl 0.75s ease-in-out;
+    }
+
+    .pebble-hourglass__glass {
+      transform-origin: 12px 12px;
+      transform: rotate(calc(var(--pebble-on) * 180deg));
+      --pebble-play: pebble-tip-over 0.7s ease-in-out;
+    }
+
+    .pebble-alarm-clock__bells {
+      transform-origin: 12px 12.8px;
+      --pebble-play: pebble-buzz 0.55s ease-in-out;
+    }
+
+    .pebble-alarm-clock__face,
+    .pebble-alarm-clock__hands {
+      transform-origin: 12px 21.8px;
+      --pebble-play: pebble-shake 0.6s ease-in-out;
+    }
+
+    .pebble-desktop__front,
+    .pebble-desktop-alert__front {
+      transform-origin: 12px 17px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-desktop__back,
+    .pebble-desktop-alert__back {
+      transform-origin: 12px 22.4px;
+      --pebble-play: pebble-thud 0.55s ease-in-out 0.1s;
+    }
+
+    .pebble-laptop__front {
+      transform-origin: 12px 16.2px;
+      --pebble-play: pebble-lid-up 0.65s ease-in-out;
+    }
+
+    .pebble-laptop__back {
+      transform-origin: 12px 20.4px;
+      --pebble-play: pebble-thud 0.55s ease-in-out 0.15s;
+    }
+
+    .pebble-laptop-off__front {
+      transform-origin: 12px 16.2px;
+      --pebble-play: pebble-shake 0.6s ease-in-out;
+    }
+
+    .pebble-laptop-off__back {
+      transform-origin: 12px 20.4px;
+      --pebble-play: pebble-thud 0.55s ease-in-out;
+    }
+
+    .pebble-mobile__front,
+    .pebble-mobile__mark {
+      transform-origin: 12px 12px;
+      --pebble-play: pebble-buzz 0.55s ease-in-out;
+    }
+
+    .pebble-tablet__front,
+    .pebble-tablet__mark {
+      transform-origin: 12px 12px;
+      --pebble-play: pebble-tilt 0.75s ease-in-out;
+    }
+
+    .pebble-devices__front,
+    .pebble-devices__mark {
+      transform-origin: 17.5px 22.4px;
+      --pebble-play: pebble-hop 0.6s ease-in-out;
+    }
+
+    .pebble-devices__back {
+      transform-origin: 9.9px 16.2px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.1s;
+    }
+
+    .pebble-app-window__dot-1,
+    .pebble-replace__back {
+      transform-origin: 6.2px 6.2px;
+      --pebble-play: pebble-pop 0.5s ease-in-out;
+    }
+
+    .pebble-app-window__dot-2 {
+      transform-origin: 9.8px 6.2px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.08s;
+    }
+
+    .pebble-app-window__bar {
+      transform-origin: 12px 9.5px;
+      --pebble-play: pebble-boing 0.5s ease-in-out 0.16s;
+    }
+
+    .pebble-terminal__window {
+      transform-origin: 12px 20.8px;
+      --pebble-play: pebble-boing 0.5s ease-in-out;
+    }
+
+    .pebble-terminal__prompt {
+      transform-origin: 8px 12px;
+      --pebble-play: pebble-prompt 0.55s ease-in-out;
+    }
+
+    .pebble-terminal__cursor {
+      --pebble-play: pebble-blink 0.8s steps(1) 0.1s 2;
+    }
+
+    .pebble-server__front {
+      transform-origin: 12px 21.6px;
+      --pebble-play: pebble-thud 0.55s ease-in-out;
+    }
+
+    .pebble-server__light-1 {
+      --pebble-play: pebble-blink 0.8s steps(1) 2;
+    }
+
+    .pebble-server__light-2 {
+      --pebble-play: pebble-blink 0.8s steps(1) 0.2s 2;
+    }
+
+    .pebble-database__mark {
+      transform-origin: 12px 13px;
+      --pebble-play: pebble-ripple 0.55s ease-in-out 0.08s;
+    }
+
+    .pebble-chip__back,
+    .pebble-circle-dot__ring,
+    .pebble-target__back {
+      --pebble-play: pebble-swell 0.55s ease-in-out;
+    }
+
+    .pebble-chip__front {
+      transform-origin: 12px 19px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.08s;
+    }
+
+    .pebble-chip__mark {
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.14s;
+    }
+
+    .pebble-plug__front {
+      transform-origin: 12px 22.8px;
+      --pebble-play: pebble-plug-in 0.65s ease-in-out;
+    }
+
+    .pebble-keyboard__key-1 {
+      transform-origin: 5.4px 9.4px;
+      --pebble-play: pebble-press 0.45s ease-in-out;
+    }
+
+    .pebble-keyboard__key-2 {
+      transform-origin: 9.8px 9.4px;
+      --pebble-play: pebble-press 0.45s ease-in-out 0.07s;
+    }
+
+    .pebble-keyboard__key-3 {
+      transform-origin: 14.2px 9.4px;
+      --pebble-play: pebble-press 0.45s ease-in-out 0.14s;
+    }
+
+    .pebble-keyboard__key-4 {
+      transform-origin: 18.6px 9.4px;
+      --pebble-play: pebble-press 0.45s ease-in-out 0.21s;
+    }
+
+    .pebble-keyboard__space {
+      transform-origin: 12px 15.2px;
+      --pebble-play: pebble-press 0.45s ease-in-out 0.3s;
+    }
+
+    .pebble-keyboard__front {
+      transform-origin: 12px 19.6px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-floppy__label {
+      transform-origin: 11px 8.4px;
+      --pebble-play: pebble-insert 0.6s ease-in-out;
+    }
+
+    .pebble-floppy__disk {
+      transform-origin: 12px 15px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.18s;
+    }
+
+    .pebble-camera__front,
+    .pebble-square-check__front,
+    .pebble-line-chart__front {
+      transform-origin: 12px 21.6px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-camera__back {
+      transform-origin: 12px 9.4px;
+      --pebble-play: pebble-hop 0.6s ease-in-out;
+    }
+
+    .pebble-camera__lens {
+      transform-origin: 12px 13.6px;
+      --pebble-play: pebble-wink 0.6s ease-in-out 0.15s;
+    }
+
+    .pebble-photo__front {
+      transform-origin: 12px 21.2px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-photo__sun {
+      transform-origin: 8.2px 8.6px;
+      --pebble-play: pebble-fall 0.6s ease-in-out;
+    }
+
+    .pebble-photo__hills {
+      transform-origin: 12px 18.4px;
+      --pebble-play: pebble-grow 0.55s ease-in-out 0.08s;
+    }
+
+    .pebble-movie__back {
+      transform-origin: 3px 10px;
+      --pebble-play: pebble-clap 0.65s ease-in-out;
+    }
+
+    .pebble-movie__front {
+      transform-origin: 12px 22px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.28s;
+    }
+
+    .pebble-movie__mark {
+      transform-origin: 12.8px 15.4px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.3s;
+    }
+
+    .pebble-music__front {
+      transform-origin: 12px 20px;
+      --pebble-play: pebble-groove 0.8s ease-in-out;
+    }
+
+    .pebble-cloud-download__mark {
+      transform-origin: 12px 14.2px;
+      --pebble-play: pebble-fall 0.6s ease-in-out 0.1s;
+    }
+
+    .pebble-file-text__sheet,
+    .pebble-file-code__sheet,
+    .pebble-file-download__sheet,
+    .pebble-file-upload__sheet,
+    .pebble-file-export__sheet,
+    .pebble-file-plus__sheet,
+    .pebble-file-search__sheet,
+    .pebble-file-spreadsheet__sheet,
+    .pebble-file-docx__sheet,
+    .pebble-file-pdf__sheet,
+    .pebble-file-zip__sheet {
+      transform-origin: 14px 10px;
+      --pebble-play: pebble-flick 0.55s ease-in-out;
+    }
+
+    .pebble-file-text__mark,
+    .pebble-list-details__back {
+      --pebble-play: pebble-draw 0.55s ease-in-out 0.1s both;
+    }
+
+    .pebble-file-code__mark {
+      transform-origin: 10.6px 15.4px;
+      --pebble-play: pebble-spread 0.55s ease-in-out 0.08s;
+    }
+
+    .pebble-file-download__mark {
+      transform-origin: 10.6px 15px;
+      --pebble-play: pebble-fall 0.6s ease-in-out 0.08s;
+    }
+
+    .pebble-file-upload__mark {
+      transform-origin: 10.6px 15px;
+      --pebble-play: pebble-rise 0.6s ease-in-out 0.08s;
+    }
+
+    .pebble-file-export__mark,
+    .pebble-folder-share__mark {
+      --pebble-play: pebble-lunge-right 0.55s ease-in-out 0.08s;
+    }
+
+    .pebble-file-plus__mark {
+      transform-origin: 10.6px 15.4px;
+      --pebble-play: pebble-spin 0.55s ease-in-out;
+    }
+
+    .pebble-file-search__mark {
+      transform-origin: 10px 15px;
+      --pebble-play: pebble-peer 0.8s ease-in-out;
+    }
+
+    .pebble-file-spreadsheet__cell-1 {
+      transform-origin: 7.9px 12.8px;
+      --pebble-play: pebble-pop 0.5s ease-in-out;
+    }
+
+    .pebble-file-spreadsheet__cell-3 {
+      transform-origin: 13.3px 12.8px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.07s;
+    }
+
+    .pebble-file-spreadsheet__cell-2 {
+      transform-origin: 7.9px 18px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.14s;
+    }
+
+    .pebble-file-spreadsheet__cell-4 {
+      transform-origin: 13.3px 18px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.21s;
+    }
+
+    .pebble-file-docx__mark,
+    .pebble-file-pdf__mark {
+      --pebble-play: pebble-draw 0.5s ease-in-out 0.1s both;
+    }
+
+    .pebble-file-zip__tooth-1 {
+      transform-origin: 9.3px 7.9px;
+      --pebble-play: pebble-zip 0.5s ease-in-out;
+    }
+
+    .pebble-file-zip__tooth-2 {
+      transform-origin: 11.9px 10.3px;
+      --pebble-play: pebble-zip 0.5s ease-in-out 0.08s;
+    }
+
+    .pebble-file-zip__tooth-3 {
+      transform-origin: 9.3px 12.7px;
+      --pebble-play: pebble-zip 0.5s ease-in-out 0.16s;
+    }
+
+    .pebble-file-zip__tooth-4 {
+      transform-origin: 10.6px 17.5px;
+      --pebble-play: pebble-zip 0.5s ease-in-out 0.24s;
+    }
+
+    .pebble-file-off__front {
+      transform-origin: 10.6px 22.4px;
+      --pebble-play: pebble-shake 0.6s ease-in-out;
+    }
+
+    .pebble-folder-plus__flap,
+    .pebble-folder-search__flap,
+    .pebble-folder-share__flap,
+    .pebble-home__front,
+    .pebble-fried-egg__front {
+      transform-origin: 12px 22px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-folder-plus__mark {
+      transform-origin: 12px 15.3px;
+      --pebble-play: pebble-spin 0.55s ease-in-out;
+    }
+
+    .pebble-folder-search__mark {
+      transform-origin: 11.5px 15px;
+      --pebble-play: pebble-peer 0.8s ease-in-out;
+    }
+
+    .pebble-folder-open__front {
+      transform-origin: 12px 22px;
+      --pebble-play: pebble-gape 0.6s ease-in-out;
+    }
+
+    .pebble-sticky-note__back {
+      transform-origin: 14.8px 14.8px;
+      --pebble-play: pebble-peel 0.65s ease-in-out;
+    }
+
+    .pebble-notebook__rings {
+      --pebble-play: pebble-jiggle 0.55s ease-in-out;
+    }
+
+    .pebble-notebook__front {
+      transform-origin: 13px 22px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.06s;
+    }
+
+    .pebble-notebook__mark {
+      --pebble-play: pebble-draw 0.4s ease-in-out 0.12s both;
+    }
+
+    .pebble-markdown__front {
+      transform-origin: 12px 19.4px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-markdown__mark,
+    .pebble-binary-tree__branches {
+      --pebble-play: pebble-draw 0.55s ease-in-out 0.05s both;
+    }
+
+    .pebble-clipboard__back,
+    .pebble-clipboard-list__back {
+      transform-origin: 12px 12.4px;
+      --pebble-play: pebble-thud 0.55s ease-in-out;
+    }
+
+    .pebble-clipboard__front,
+    .pebble-clipboard-list__front {
+      transform-origin: 12px 22.4px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.12s;
+    }
+
+    .pebble-clipboard__mark {
+      transform-origin: 12px 11px;
+      --pebble-play: pebble-boing 0.5s ease-in-out 0.16s;
+    }
+
+    .pebble-clipboard-list__dot-1 {
+      transform-origin: 7.8px 12px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.1s;
+    }
+
+    .pebble-clipboard-list__dot-2 {
+      transform-origin: 7.8px 17.2px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.22s;
+    }
+
+    .pebble-clipboard-list__lines {
+      --pebble-play: pebble-draw 0.45s ease-in-out 0.16s both;
+    }
+
+    .pebble-copy__back {
+      --pebble-play: pebble-lunge-ne 0.55s ease-in-out 0.05s;
+    }
+
+    .pebble-copy-plus__front {
+      transform-origin: 8.8px 15.2px;
+      --pebble-play: pebble-swell 0.55s ease-in-out;
+    }
+
+    .pebble-copy-plus__mark {
+      transform-origin: 8.8px 15.2px;
+      --pebble-play: pebble-spin 0.55s ease-in-out;
+    }
+
+    .pebble-sheet-stack__sheet-1 {
+      transform-origin: 12px 8px;
+      --pebble-play: pebble-fan-high 0.6s ease-in-out 0.07s;
+    }
+
+    .pebble-sheet-stack__sheet-2 {
+      transform-origin: 12px 12px;
+      --pebble-play: pebble-fan-mid 0.6s ease-in-out;
+    }
+
+    .pebble-papers__sheet-left {
+      transform-origin: 12px 18px;
+      --pebble-play: pebble-swing-left 0.6s ease-in-out;
+    }
+
+    .pebble-papers__sheet-right {
+      transform-origin: 12px 18px;
+      --pebble-play: pebble-swing-right 0.6s ease-in-out;
+    }
+
+    .pebble-archive__back {
+      transform-origin: 4px 10px;
+      --pebble-play: pebble-lid-off 0.65s ease-in-out;
+    }
+
+    .pebble-archive__front,
+    .pebble-archive__mark {
+      transform-origin: 12px 21.8px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.12s;
+    }
+
+    .pebble-box__front,
+    .pebble-box__mark,
+    .pebble-trophy__front,
+    .pebble-backpack__bag {
+      transform-origin: 12px 22.4px;
+      --pebble-play: pebble-hop 0.6s ease-in-out;
+    }
+
+    .pebble-inbox__back {
+      transform-origin: 12px 12.4px;
+      --pebble-play: pebble-fall 0.6s ease-in-out;
+    }
+
+    .pebble-inbox__front {
+      transform-origin: 12px 21.8px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.2s;
+    }
+
+    .pebble-mail__front,
+    .pebble-mail-alert__front {
+      transform-origin: 12px 19.8px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-mail__mark,
+    .pebble-mail-alert__mark {
+      transform-origin: 12px 9px;
+      --pebble-play: pebble-envelope 0.65s ease-in-out 0.08s;
+    }
+
+    .pebble-bookmark-plus__front {
+      transform-origin: 12px 22px;
+      --pebble-play: pebble-drop 0.6s ease-in-out;
+    }
+
+    .pebble-bookmark-plus__mark {
+      transform-origin: 12px 10px;
+      --pebble-play: pebble-spin 0.55s ease-in-out;
+    }
+
+    .pebble-writing__front,
+    .pebble-writing__mark {
+      transform-origin: 10px 21.2px;
+      --pebble-play: pebble-scribble 0.75s ease-in-out;
+    }
+
+    .pebble-writing__back {
+      transform-origin: 8.8px 20.6px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.2s;
+    }
+
+    .pebble-feather__quill {
+      transform-origin: 12px 12px;
+      --pebble-play: pebble-drift 1.1s ease-in-out;
+    }
+
+    .pebble-square-check__mark {
+      transform-origin: 12px 21.6px;
+      --pebble-play: pebble-draw 0.3s ease-in-out 0.05s both, pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-pencil-plus__front,
+    .pebble-pencil-plus__mark {
+      transform-origin: 2.8px 18.4px;
+      --pebble-play: pebble-scribble 0.75s ease-in-out;
+    }
+
+    .pebble-file-time__sheet {
+      transform-origin: 10.2px 22.6px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-file-time__under {
+      transform-origin: 14px 18.2px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.1s;
+    }
+
+    .pebble-bold__front {
+      transform-origin: 12px 19px;
+      --pebble-play: pebble-stretch-x 0.55s ease-in-out;
+    }
+
+    .pebble-italic__front {
+      transform-origin: 8px 19.2px;
+      --pebble-play: pebble-lean 0.65s ease-in-out;
+    }
+
+    .pebble-strikethrough__front {
+      --pebble-play: pebble-draw 0.35s ease-in-out 0.15s both;
+    }
+
+    .pebble-strikethrough__back,
+    .pebble-table-row__front {
+      --pebble-play: pebble-wiggle 0.65s ease-in-out;
+    }
+
+    .pebble-heading__front {
+      transform-origin: 12px 19.2px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-heading-1__letter,
+    .pebble-heading-2__letter,
+    .pebble-heading-3__letter,
+    .pebble-heading-4__letter,
+    .pebble-heading-5__letter,
+    .pebble-heading-6__letter {
+      transform-origin: 6.8px 18px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-heading-1__digit,
+    .pebble-heading-2__digit,
+    .pebble-heading-3__digit,
+    .pebble-heading-4__digit,
+    .pebble-heading-5__digit,
+    .pebble-heading-6__digit {
+      transform-origin: 18px 18px;
+      --pebble-play: pebble-hop 0.6s ease-in-out 0.1s;
+    }
+
+    .pebble-letter-case__front {
+      transform-origin: 8px 18.6px;
+      --pebble-play: pebble-hop 0.6s ease-in-out;
+    }
+
+    .pebble-letter-case__back {
+      transform-origin: 18px 18.6px;
+      --pebble-play: pebble-hop 0.6s ease-in-out 0.12s;
+    }
+
+    .pebble-text-size__front {
+      transform-origin: 8.5px 19px;
+      --pebble-play: pebble-louder 0.6s ease-in-out;
+    }
+
+    .pebble-text-size__back {
+      transform-origin: 17.6px 19px;
+      --pebble-play: pebble-gather 0.55s ease-in-out 0.05s;
+    }
+
+    .pebble-spellcheck__front,
+    .pebble-confetti__ribbon,
+    .pebble-hierarchy__back {
+      --pebble-play: pebble-draw 0.32s ease-in-out 0.1s both;
+    }
+
+    .pebble-spellcheck__back {
+      transform-origin: 8.4px 14px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-list__bullet-1 {
+      transform-origin: 4.4px 6px;
+      --pebble-play: pebble-pop 0.5s ease-in-out;
+    }
+
+    .pebble-list__bullet-2 {
+      transform-origin: 4.4px 12px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.08s;
+    }
+
+    .pebble-list__bullet-3 {
+      transform-origin: 4.4px 18px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.16s;
+    }
+
+    .pebble-list__back {
+      --pebble-play: pebble-draw 0.5s ease-in-out 0.08s both;
+    }
+
+    .pebble-list-checks__front,
+    .pebble-list-numbers__front {
+      --pebble-play: pebble-draw 0.5s ease-in-out both;
+    }
+
+    .pebble-list-checks__back,
+    .pebble-list-numbers__back {
+      --pebble-play: pebble-draw 0.5s ease-in-out 0.12s both;
+    }
+
+    .pebble-list-details__box-1 {
+      transform-origin: 6.4px 6.8px;
+      --pebble-play: pebble-pop 0.5s ease-in-out;
+    }
+
+    .pebble-list-details__box-2 {
+      transform-origin: 6.4px 17.2px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.14s;
+    }
+
+    .pebble-code__front,
+    .pebble-transform__front,
+    .pebble-maximize__front {
+      --pebble-play: pebble-widen 0.55s ease-in-out;
+    }
+
+    .pebble-code__back {
+      --pebble-play: pebble-tumble 0.55s ease-in-out 0.08s;
+    }
+
+    .pebble-number__front {
+      transform-origin: 12px 20px;
+      --pebble-play: pebble-lean 0.65s ease-in-out;
+    }
+
+    .pebble-sum__front {
+      transform-origin: 12px 19.2px;
+      --pebble-play: pebble-stretch-y 0.55s ease-in-out;
+    }
+
+    .pebble-function__front {
+      transform-origin: 9px 12px;
+      --pebble-play: pebble-tumble 0.55s ease-in-out;
+    }
+
+    .pebble-function__back {
+      transform-origin: 17.8px 17.1px;
+      --pebble-play: pebble-spin 0.55s ease-in-out;
+    }
+
+    .pebble-math-symbols__front {
+      transform-origin: 6.6px 12px;
+      --pebble-play: pebble-boing 0.5s ease-in-out;
+    }
+
+    .pebble-math-symbols__back {
+      --pebble-play: pebble-draw 0.45s ease-in-out 0.1s both;
+    }
+
+    .pebble-math-fraction__front,
+    .pebble-separator__line {
+      transform-origin: 12px 12px;
+      --pebble-play: pebble-stretch-x 0.55s ease-in-out;
+    }
+
+    .pebble-regex__front {
+      transform-origin: 16.4px 8.6px;
+      --pebble-play: pebble-turn-180 0.65s ease-in-out;
+    }
+
+    .pebble-regex__back {
+      transform-origin: 6.8px 21.4px;
+      --pebble-play: pebble-hop 0.6s ease-in-out 0.1s;
+    }
+
+    .pebble-replace__arrow {
+      --pebble-play: pebble-lunge-down 0.55s ease-in-out 0.1s;
+    }
+
+    .pebble-replace__target {
+      transform-origin: 17px 17px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.22s;
+    }
+
+    .pebble-transform__back {
+      --pebble-play: pebble-turn-90 0.65s ease-in-out;
+    }
+
+    .pebble-select-all__back,
+    .pebble-maximize__back {
+      --pebble-play: pebble-gather 0.55s ease-in-out;
+    }
+
+    .pebble-select-all__front {
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.12s;
+    }
+
+    .pebble-zoom-in__back,
+    .pebble-zoom-in__front,
+    .pebble-zoom-in__mark {
+      transform-origin: 10px 10px;
+      --pebble-play: pebble-zoom-in 0.65s ease-in-out;
+    }
+
+    .pebble-zoom-out__back,
+    .pebble-zoom-out__front,
+    .pebble-zoom-out__mark {
+      transform-origin: 10px 10px;
+      --pebble-play: pebble-zoom-out 0.65s ease-in-out;
+    }
+
+    .pebble-rectangle__front,
+    .pebble-minus__front {
+      --pebble-play: pebble-stretch-x 0.55s ease-in-out;
+    }
+
+    .pebble-rectangle-tall__front {
+      --pebble-play: pebble-stretch-y 0.55s ease-in-out;
+    }
+
+    .pebble-sidebar-left__column,
+    .pebble-sidebar-left-collapse__column,
+    .pebble-sidebar-left-expand__column {
+      transform-origin: 2px 12px;
+      --pebble-play: pebble-squeeze 0.5s ease-in-out;
+    }
+
+    .pebble-sidebar-right__column,
+    .pebble-sidebar-right-collapse__column,
+    .pebble-sidebar-right-expand__column {
+      transform-origin: 22px 12px;
+      --pebble-play: pebble-squeeze 0.5s ease-in-out;
+    }
+
+    .pebble-sidebar-left-collapse__arrow {
+      transform-origin: 16px 12px;
+      transform: translateX(calc(var(--pebble-on) * -1.4px));
+      --pebble-play: pebble-dash-left 0.5s ease-in-out;
+    }
+
+    .pebble-sidebar-left-expand__arrow {
+      transform-origin: 16.2px 12px;
+      transform: translateX(calc(var(--pebble-on) * 1.6px));
+      --pebble-play: pebble-dash-right 0.5s ease-in-out;
+    }
+
+    .pebble-sidebar-right-collapse__arrow {
+      transform-origin: 8px 12px;
+      transform: translateX(calc(var(--pebble-on) * 1.6px));
+      --pebble-play: pebble-dash-right 0.5s ease-in-out;
+    }
+
+    .pebble-sidebar-right-expand__arrow {
+      transform-origin: 7.8px 12px;
+      transform: translateX(calc(var(--pebble-on) * -1.4px));
+      --pebble-play: pebble-dash-left 0.5s ease-in-out;
+    }
+
+    .pebble-table__front {
+      transform-origin: 12px 8.8px;
+      --pebble-play: pebble-hop 0.6s ease-in-out;
+    }
+
+    .pebble-table__back {
+      transform-origin: 12px 21.6px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.1s;
+    }
+
+    .pebble-table-off__front,
+    .pebble-table-off__back,
+    .pebble-ban__front,
+    .pebble-circle-off__front,
+    .pebble-wifi-off__signal,
+    .pebble-wifi-off__arc-1,
+    .pebble-wifi-off__arc-2 {
+      --pebble-play: pebble-shake 0.6s ease-in-out;
+    }
+
+    .pebble-table-row__back {
+      transform-origin: 12px 12px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.08s;
+    }
+
+    .pebble-grid__tile-1,
+    .pebble-grid-plus__tile-1 {
+      transform-origin: 6.7px 6.7px;
+      --pebble-play: pebble-pop 0.5s ease-in-out;
+    }
+
+    .pebble-grid__tile-2,
+    .pebble-grid-plus__tile-2 {
+      transform-origin: 17.3px 6.7px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.08s;
+    }
+
+    .pebble-grid__tile-3 {
+      transform-origin: 17.3px 17.3px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.16s;
+    }
+
+    .pebble-grid__tile-4 {
+      transform-origin: 6.7px 17.3px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.24s;
+    }
+
+    .pebble-grid-plus__plus {
+      transform-origin: 17.3px 17.3px;
+      --pebble-play: pebble-spin 0.55s ease-in-out;
+    }
+
+    .pebble-grid-plus__tile-4 {
+      transform-origin: 6.7px 17.3px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.16s;
+    }
+
+    .pebble-rows__front {
+      transform-origin: 12px 11.2px;
+      --pebble-play: pebble-thud 0.55s ease-in-out;
+    }
+
+    .pebble-rows__back {
+      --pebble-play: pebble-lunge-down 0.55s ease-in-out 0.12s;
+    }
+
+    .pebble-kanban__column-1 {
+      transform-origin: 4.9px 2.6px;
+      --pebble-play: pebble-drop-column 0.6s ease-in-out;
+    }
+
+    .pebble-kanban__column-2 {
+      transform-origin: 12px 2.6px;
+      --pebble-play: pebble-drop-column 0.6s ease-in-out 0.08s;
+    }
+
+    .pebble-kanban__column-3 {
+      transform-origin: 19.1px 2.6px;
+      --pebble-play: pebble-drop-column 0.6s ease-in-out 0.16s;
+    }
+
+    .pebble-column-insert-left__front {
+      transform-origin: 6px 12px;
+      --pebble-play: pebble-arrive-left 0.55s ease-in-out;
+    }
+
+    .pebble-column-insert-left__back,
+    .pebble-column-insert-right__back,
+    .pebble-row-insert-top__back,
+    .pebble-row-insert-bottom__back {
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.18s;
+    }
+
+    .pebble-column-insert-right__front {
+      transform-origin: 18px 12px;
+      --pebble-play: pebble-arrive-right 0.55s ease-in-out;
+    }
+
+    .pebble-column-remove__front {
+      transform-origin: 17.6px 12px;
+      --pebble-play: pebble-spin 0.55s ease-in-out;
+    }
+
+    .pebble-column-remove__back {
+      transform-origin: 6.6px 21.4px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-row-insert-top__front {
+      transform-origin: 12px 6px;
+      --pebble-play: pebble-arrive-up 0.55s ease-in-out;
+    }
+
+    .pebble-row-insert-bottom__front {
+      transform-origin: 12px 18px;
+      --pebble-play: pebble-arrive-down 0.55s ease-in-out;
+    }
+
+    .pebble-row-remove__front {
+      transform-origin: 12px 17.6px;
+      --pebble-play: pebble-spin 0.55s ease-in-out;
+    }
+
+    .pebble-row-remove__back {
+      transform-origin: 12px 10.8px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-pencil-ruler__pencil {
+      transform-origin: 4px 20px;
+      --pebble-play: pebble-scribble 0.75s ease-in-out;
+    }
+
+    .pebble-pencil-ruler__ruler,
+    .pebble-eye-off__front {
+      transform-origin: 12px 12px;
+      --pebble-play: pebble-shake 0.6s ease-in-out;
+    }
+
+    .pebble-circle-check__tick {
+      transform-origin: 12px 22.2px;
+      --pebble-play: pebble-draw 0.3s ease-in-out 0.05s both, pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-circle-alert__mark,
+    .pebble-octagon-alert__mark {
+      transform-origin: 12px 18.6px;
+      --pebble-play: pebble-alarm 0.65s ease-in-out;
+    }
+
+    .pebble-circle-info__mark {
+      transform-origin: 12px 17.2px;
+      --pebble-play: pebble-nod 0.55s ease-in-out;
+    }
+
+    .pebble-circle-x__mark,
+    .pebble-football__mark {
+      transform-origin: 12px 12px;
+      --pebble-play: pebble-spin 0.55s ease-in-out;
+    }
+
+    .pebble-octagon-alert__front {
+      transform-origin: 12px 22px;
+      --pebble-play: pebble-shake 0.6s ease-in-out;
+    }
+
+    .pebble-eye__front,
+    .pebble-eye__over {
+      transform-origin: 12px 12px;
+      --pebble-play: pebble-wink 0.6s ease-in-out;
+    }
+
+    .pebble-filter__front {
+      transform-origin: 12px 13px;
+      --pebble-play: pebble-funnel 0.65s ease-in-out;
+    }
+
+    .pebble-tag__front,
+    .pebble-tag-off__front {
+      transform-origin: 7.8px 7.8px;
+      --pebble-play: pebble-dangle 0.8s ease-in-out;
+    }
+
+    .pebble-category__shape-1 {
+      transform-origin: 6.8px 6.8px;
+      --pebble-play: pebble-pop 0.5s ease-in-out;
+    }
+
+    .pebble-category__shape-2 {
+      transform-origin: 17.7px 6.5px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.08s;
+    }
+
+    .pebble-category__shape-4 {
+      transform-origin: 18px 17.2px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.16s;
+    }
+
+    .pebble-category__shape-3 {
+      transform-origin: 6.8px 18px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.24s;
+    }
+
+    .pebble-star__front,
+    .pebble-star-outline__front {
+      transform-origin: 12px 12.6px;
+      --pebble-play: pebble-turn-72 0.65s ease-in-out;
+    }
+
+    .pebble-star-off__front {
+      transform-origin: 12px 12.6px;
+      --pebble-play: pebble-shake 0.6s ease-in-out;
+    }
+
+    .pebble-pin-off__front {
+      transform-origin: 12px 17px;
+      --pebble-play: pebble-shake 0.6s ease-in-out;
+    }
+
+    .pebble-heart__front {
+      transform-origin: 12px 13px;
+      --pebble-play: pebble-beat 0.75s ease-in-out;
+    }
+
+    .pebble-flag__front {
+      transform-origin: 4.4px 12px;
+      --pebble-play: pebble-flag 0.75s ease-in-out;
+    }
+
+    .pebble-bell__front {
+      transform-origin: 12px 2.4px;
+      --pebble-play: pebble-ring 0.85s ease-in-out;
+    }
+
+    .pebble-bell__back {
+      --pebble-play: pebble-clapper 0.85s ease-in-out;
+    }
+
+    .pebble-bolt__front {
+      transform-origin: 12px 22px;
+      --pebble-play: pebble-zap 0.55s ease-in-out;
+    }
+
+    .pebble-bulb__front {
+      transform-origin: 12px 16.4px;
+      --pebble-play: pebble-swell 0.55s ease-in-out;
+    }
+
+    .pebble-bulb__back,
+    .pebble-seedling__back {
+      transform-origin: 12px 22.6px;
+      --pebble-play: pebble-thud 0.55s ease-in-out;
+    }
+
+    .pebble-lock__shackle {
+      transform-origin: 12px 11px;
+      --pebble-play: pebble-shackle 0.6s ease-in-out;
+    }
+
+    .pebble-lock-open__shackle {
+      transform-origin: 7.4px 11.4px;
+      --pebble-play: pebble-unshackle 0.7s ease-in-out;
+    }
+
+    .pebble-key__front {
+      transform-origin: 7.6px 12px;
+      --pebble-play: pebble-key 0.75s ease-in-out;
+    }
+
+    .pebble-shield-check__front,
+    .pebble-shield-lock__front {
+      transform-origin: 12px 22.5px;
+      --pebble-play: pebble-thud 0.55s ease-in-out;
+    }
+
+    .pebble-shield-check__mark {
+      --pebble-play: pebble-draw 0.32s ease-in-out 0.18s both;
+    }
+
+    .pebble-shield-lock__mark {
+      transform-origin: 12px 12.4px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.15s;
+    }
+
+    .pebble-palette__dab-1 {
+      transform-origin: 7.4px 15.6px;
+      --pebble-play: pebble-pop 0.5s ease-in-out;
+    }
+
+    .pebble-palette__dab-2 {
+      transform-origin: 7px 10px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.09s;
+    }
+
+    .pebble-palette__dab-3 {
+      transform-origin: 11.6px 6.6px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.18s;
+    }
+
+    .pebble-palette__dab-4 {
+      transform-origin: 16.8px 8.6px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.27s;
+    }
+
+    .pebble-swatch__back {
+      transform-origin: 7px 18px;
+      --pebble-play: pebble-swatch 0.65s ease-in-out;
+    }
+
+    .pebble-swatch__front,
+    .pebble-swatch__mark {
+      transform-origin: 7.2px 22px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-sparkles__big {
+      transform-origin: 9.4px 13.2px;
+      --pebble-play: pebble-twinkle 0.65s ease-in-out;
+    }
+
+    .pebble-sparkles__small {
+      transform-origin: 18px 5.6px;
+      --pebble-play: pebble-twinkle 0.65s ease-in-out 0.18s;
+    }
+
+    .pebble-confetti__cone {
+      transform-origin: 2.4px 21.6px;
+      --pebble-play: pebble-recoil 0.6s ease-in-out;
+    }
+
+    .pebble-confetti__bit-1 {
+      transform-origin: 19px 15.4px;
+      --pebble-play: pebble-burst-a 0.7s ease-in-out 0.1s;
+    }
+
+    .pebble-confetti__bit-2 {
+      transform-origin: 9.8px 3.4px;
+      --pebble-play: pebble-burst-b 0.7s ease-in-out 0.14s;
+    }
+
+    .pebble-confetti__bit-3 {
+      transform-origin: 20.2px 3.8px;
+      --pebble-play: pebble-burst-c 0.7s ease-in-out 0.18s;
+    }
+
+    .pebble-trophy__back {
+      transform-origin: 12px 7.6px;
+      --pebble-play: pebble-handles 0.6s ease-in-out;
+    }
+
+    .pebble-eraser__front,
+    .pebble-eraser__mark {
+      transform-origin: 12px 18px;
+      --pebble-play: pebble-rub 0.75s ease-in-out;
+    }
+
+    .pebble-eraser__back {
+      transform-origin: 22.4px 21px;
+      --pebble-play: pebble-trail 0.65s ease-in-out;
+    }
+
+    .pebble-highlighter__front {
+      transform-origin: 12px 18px;
+      --pebble-play: pebble-sweep 0.65s ease-in-out;
+    }
+
+    .pebble-highlighter__back {
+      transform-origin: 2px 21px;
+      --pebble-play: pebble-trail 0.65s ease-in-out;
+    }
+
+    .pebble-megaphone__horn {
+      transform-origin: 4px 11px;
+      --pebble-play: pebble-recoil 0.6s ease-in-out;
+    }
+
+    .pebble-megaphone__sound {
+      transform-origin: 21.8px 10.5px;
+      --pebble-play: pebble-blare 0.65s ease-in-out 0.1s;
+    }
+
+    .pebble-megaphone__back {
+      transform-origin: 8px 22px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.08s;
+    }
+
+    .pebble-messages__back {
+      transform-origin: 15.4px 8px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.14s;
+    }
+
+    .pebble-messages__front {
+      transform-origin: 4px 21px;
+      --pebble-play: pebble-swell 0.55s ease-in-out;
+    }
+
+    .pebble-user__head,
+    .pebble-user-minus__head {
+      transform-origin: 12px 12.4px;
+      --pebble-play: pebble-hop 0.6s ease-in-out 0.06s;
+    }
+
+    .pebble-user-circle__mark {
+      transform-origin: 12px 18px;
+      --pebble-play: pebble-nod 0.55s ease-in-out;
+    }
+
+    .pebble-users__person {
+      transform-origin: 8.8px 22.2px;
+      --pebble-play: pebble-hop 0.6s ease-in-out;
+    }
+
+    .pebble-users__friend {
+      transform-origin: 18px 20.4px;
+      transform: translateX(calc(var(--pebble-on) * 1.6px));
+      --pebble-play: pebble-peek 0.6s ease-in-out 0.06s;
+    }
+
+    .pebble-smile__eyes {
+      transform-origin: 12px 9.4px;
+      --pebble-play: pebble-wink 0.6s ease-in-out 0.1s;
+    }
+
+    .pebble-smile__mouth {
+      transform-origin: 12px 16px;
+      --pebble-play: pebble-boing 0.5s ease-in-out 0.15s;
+    }
+
+    .pebble-robot__front {
+      transform-origin: 12px 21.8px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-robot__antenna {
+      transform-origin: 12px 6.8px;
+      --pebble-play: pebble-dangle 0.8s ease-in-out;
+    }
+
+    .pebble-robot__ears {
+      transform-origin: 12px 14.1px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.1s;
+    }
+
+    .pebble-robot__eyes {
+      transform-origin: 12px 12.2px;
+      --pebble-play: pebble-wink 0.6s ease-in-out 0.18s;
+    }
+
+    .pebble-robot__mouth {
+      transform-origin: 12px 17.4px;
+      --pebble-play: pebble-boing 0.5s ease-in-out 0.2s;
+    }
+
+    .pebble-puzzle__front {
+      transform-origin: 12px 14px;
+      --pebble-play: pebble-click 0.6s ease-in-out;
+    }
+
+    .pebble-presentation__front {
+      transform-origin: 12px 16.6px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-presentation__mark,
+    .pebble-line-chart__mark {
+      --pebble-play: pebble-draw 0.4s ease-in-out 0.08s both;
+    }
+
+    .pebble-presentation__back {
+      transform-origin: 12px 15px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.08s;
+    }
+
+    .pebble-check__tick {
+      transform-origin: 12px 14px;
+      --pebble-play: pebble-draw 0.32s ease-in-out both, pebble-boing 0.3s ease-in-out 0.28s;
+    }
+
+    .pebble-plus__cross,
+    .pebble-close__cross {
+      transform-origin: 12px 12px;
+      transform: rotate(calc(var(--pebble-on) * 90deg));
+      --pebble-play: pebble-spin 0.55s ease-in-out;
+    }
+
+    .pebble-dots__dot-1 {
+      transform-origin: 4.4px 12px;
+      --pebble-play: pebble-wave-up 0.55s ease-in-out;
+    }
+
+    .pebble-dots__dot-2 {
+      transform-origin: 12px 12px;
+      --pebble-play: pebble-wave-up 0.55s ease-in-out 0.09s;
+    }
+
+    .pebble-dots__dot-3 {
+      transform-origin: 19.6px 12px;
+      --pebble-play: pebble-wave-up 0.55s ease-in-out 0.18s;
+    }
+
+    .pebble-dots-vertical__dot-1 {
+      transform-origin: 12px 4.4px;
+      --pebble-play: pebble-wave-side 0.55s ease-in-out;
+    }
+
+    .pebble-dots-vertical__dot-2 {
+      transform-origin: 12px 12px;
+      --pebble-play: pebble-wave-side 0.55s ease-in-out 0.09s;
+    }
+
+    .pebble-dots-vertical__dot-3 {
+      transform-origin: 12px 19.6px;
+      --pebble-play: pebble-wave-side 0.55s ease-in-out 0.18s;
+    }
+
+    .pebble-grip-vertical__left {
+      transform-origin: 8px 12px;
+      transform: translateX(calc(var(--pebble-on) * -1.4px));
+      --pebble-play: pebble-grip-left 0.45s ease-in-out;
+    }
+
+    .pebble-grip-vertical__right {
+      transform-origin: 16px 12px;
+      transform: translateX(calc(var(--pebble-on) * 1.4px));
+      --pebble-play: pebble-grip-right 0.45s ease-in-out;
+    }
+
+    .pebble-dot__front {
+      --pebble-play: pebble-boing 0.5s ease-in-out;
+    }
+
+    .pebble-circle-dot__core {
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.1s;
+    }
+
+    .pebble-circle-dashed__front {
+      --pebble-play: pebble-round 2.4s linear infinite;
+    }
+
+    .pebble-target__ring {
+      --pebble-play: pebble-swell 0.55s ease-in-out 0.07s;
+    }
+
+    .pebble-target__core {
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.16s;
+    }
+
+    .pebble-target-arrow__front {
+      transform-origin: 11px 13px;
+      --pebble-play: pebble-shoot 0.65s ease-in-out;
+    }
+
+    .pebble-target-arrow__back {
+      transform-origin: 11px 21.2px;
+      --pebble-play: pebble-thud 0.55s ease-in-out 0.3s;
+    }
+
+    .pebble-progress__back,
+    .pebble-scale__stand {
+      transform-origin: 12px 20.4px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-unlink__spark {
+      --pebble-play: pebble-twinkle 0.65s ease-in-out 0.16s;
+    }
+
+    .pebble-at__front {
+      transform-origin: 12px 22.8px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-at__mark {
+      --pebble-play: pebble-draw 0.6s ease-in-out 0.05s both;
+    }
+
+    .pebble-command__front {
+      --pebble-play: pebble-spin 0.55s ease-in-out;
+    }
+
+    .pebble-share__back {
+      --pebble-play: pebble-draw 0.32s ease-in-out 0.06s both;
+    }
+
+    .pebble-share__node-1 {
+      transform-origin: 5.2px 12px;
+      --pebble-play: pebble-pop 0.5s ease-in-out;
+    }
+
+    .pebble-share__node-2 {
+      transform-origin: 18.6px 4.6px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.14s;
+    }
+
+    .pebble-share__node-3 {
+      transform-origin: 18.6px 19.4px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.28s;
+    }
+
+    .pebble-git-compare__back {
+      --pebble-play: pebble-draw 0.55s ease-in-out 0.06s both;
+    }
+
+    .pebble-git-compare__from {
+      transform-origin: 5.6px 5.4px;
+      --pebble-play: pebble-pop 0.5s ease-in-out;
+    }
+
+    .pebble-git-compare__to {
+      transform-origin: 18.4px 18.6px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.3s;
+    }
+
+    .pebble-hierarchy__node-1 {
+      transform-origin: 12px 5.2px;
+      --pebble-play: pebble-pop 0.5s ease-in-out;
+    }
+
+    .pebble-hierarchy__node-2 {
+      transform-origin: 5.8px 18.4px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.26s;
+    }
+
+    .pebble-hierarchy__node-3 {
+      transform-origin: 18.2px 18.4px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.34s;
+    }
+
+    .pebble-binary-tree__node-1 {
+      transform-origin: 12px 4.6px;
+      --pebble-play: pebble-pop 0.5s ease-in-out;
+    }
+
+    .pebble-binary-tree__node-2 {
+      transform-origin: 6.8px 12.4px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.12s;
+    }
+
+    .pebble-binary-tree__node-3 {
+      transform-origin: 17.4px 12.4px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.16s;
+    }
+
+    .pebble-binary-tree__node-4 {
+      transform-origin: 3.8px 19.8px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.26s;
+    }
+
+    .pebble-binary-tree__node-5 {
+      transform-origin: 10.2px 19.8px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.3s;
+    }
+
+    .pebble-schema__back {
+      --pebble-play: pebble-draw 0.5s ease-in-out 0.06s both;
+    }
+
+    .pebble-schema__node-1 {
+      transform-origin: 6.7px 5.7px;
+      --pebble-play: pebble-pop 0.5s ease-in-out;
+    }
+
+    .pebble-schema__node-2 {
+      transform-origin: 6.7px 18.3px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.14s;
+    }
+
+    .pebble-schema__node-3 {
+      transform-origin: 17.9px 18.3px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.28s;
+    }
+
+    .pebble-topology__front {
+      transform-origin: 12px 13px;
+      --pebble-play: pebble-boing 0.5s ease-in-out;
+    }
+
+    .pebble-topology__back {
+      transform-origin: 12px 13px;
+      --pebble-play: pebble-swell 0.55s ease-in-out 0.08s;
+    }
+
+    .pebble-timeline__line {
+      --pebble-play: pebble-draw 0.5s ease-in-out 0.05s both;
+    }
+
+    .pebble-timeline__point-1 {
+      transform-origin: 3.8px 20.4px;
+      --pebble-play: pebble-hop 0.6s ease-in-out;
+    }
+
+    .pebble-timeline__point-2 {
+      transform-origin: 9.2px 13.2px;
+      --pebble-play: pebble-hop 0.6s ease-in-out 0.1s;
+    }
+
+    .pebble-timeline__point-3 {
+      transform-origin: 14.8px 17.6px;
+      --pebble-play: pebble-hop 0.6s ease-in-out 0.2s;
+    }
+
+    .pebble-timeline__point-4 {
+      transform-origin: 20.2px 9.4px;
+      --pebble-play: pebble-hop 0.6s ease-in-out 0.3s;
+    }
+
+    .pebble-subtask__parent {
+      transform-origin: 7.7px 9px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-subtask__back {
+      --pebble-play: pebble-draw 0.32s ease-in-out 0.05s both;
+    }
+
+    .pebble-subtask__child {
+      transform-origin: 16.3px 17.3px;
+      --pebble-play: pebble-arrive-left 0.55s ease-in-out 0.16s;
+    }
+
+    .pebble-route__start {
+      transform-origin: 5.2px 18.4px;
+      --pebble-play: pebble-pop 0.5s ease-in-out;
+    }
+
+    .pebble-route__back {
+      --pebble-play: pebble-draw 0.55s ease-in-out 0.08s both;
+    }
+
+    .pebble-route__end {
+      transform-origin: 18.8px 5.6px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.5s;
+    }
+
+    .pebble-sliders__knob-a {
+      transform-origin: 15.2px 6.8px;
+      transform: translateX(calc(var(--pebble-on) * -6.4px));
+      --pebble-play: pebble-knob-a 0.55s ease-in-out;
+    }
+
+    .pebble-sliders__knob-b {
+      transform-origin: 8.8px 17.2px;
+      transform: translateX(calc(var(--pebble-on) * 6.4px));
+      --pebble-play: pebble-knob-b 0.55s ease-in-out;
+    }
+
+    .pebble-fingerprint__front {
+      --pebble-play: pebble-draw 0.6s ease-in-out both;
+    }
+
+    .pebble-fingerprint__back {
+      --pebble-play: pebble-draw 0.55s ease-in-out 0.12s both;
+    }
+
+    .pebble-wifi__signal {
+      transform-origin: 12px 18.8px;
+      --pebble-play: pebble-pop 0.5s ease-in-out;
+    }
+
+    .pebble-wifi__arc-1 {
+      transform-origin: 12px 18.8px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.12s;
+    }
+
+    .pebble-wifi__arc-2 {
+      transform-origin: 12px 18.8px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.24s;
+    }
+
+    .pebble-menu__line-1 {
+      --pebble-play: pebble-slide-line 0.5s ease-in-out;
+    }
+
+    .pebble-menu__line-2 {
+      --pebble-play: pebble-slide-line 0.5s ease-in-out 0.07s;
+    }
+
+    .pebble-menu__line-3 {
+      --pebble-play: pebble-slide-line 0.5s ease-in-out 0.14s;
+    }
+
+    .pebble-scale__beam,
+    .pebble-scale__back {
+      transform-origin: 12px 6.2px;
+      --pebble-play: pebble-tip 0.85s ease-in-out;
+    }
+
+    .pebble-snowflake__front {
+      --pebble-play: pebble-turn-60 0.65s ease-in-out;
+    }
+
+    .pebble-bike__front,
+    .pebble-bike__back {
+      transform-origin: 5.6px 21px;
+      --pebble-play: pebble-ride 0.8s ease-in-out;
+    }
+
+    .pebble-scissors__front {
+      transform-origin: 12.3px 12.2px;
+      --pebble-play: pebble-snip-one 0.7s ease-in-out;
+    }
+
+    .pebble-scissors__back {
+      transform-origin: 12.3px 11.8px;
+      --pebble-play: pebble-snip-two 0.7s ease-in-out;
+    }
+
+    .pebble-wand__tip,
+    .pebble-wand__back {
+      transform-origin: 4px 20px;
+      --pebble-play: pebble-swish 0.7s ease-in-out;
+    }
+
+    .pebble-wand__spark-1 {
+      transform-origin: 7px 5.2px;
+      --pebble-play: pebble-twinkle 0.65s ease-in-out 0.14s;
+    }
+
+    .pebble-wand__spark-2 {
+      transform-origin: 19.4px 3.8px;
+      --pebble-play: pebble-twinkle 0.65s ease-in-out 0.24s;
+    }
+
+    .pebble-wand__spark-3 {
+      transform-origin: 19.4px 16.2px;
+      --pebble-play: pebble-twinkle 0.65s ease-in-out 0.34s;
+    }
+
+    .pebble-paperclip__front {
+      transform-origin: 14.8px 18px;
+      --pebble-play: pebble-clip-on 0.65s ease-in-out;
+    }
+
+    .pebble-paperclip__back {
+      transform-origin: 9.3px 22px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.2s;
+    }
+
+    .pebble-quote__quote-1 {
+      transform-origin: 7px 18.8px;
+      --pebble-play: pebble-hop 0.6s ease-in-out;
+    }
+
+    .pebble-quote__quote-2 {
+      transform-origin: 17.2px 18.8px;
+      --pebble-play: pebble-hop 0.6s ease-in-out 0.12s;
+    }
+
+    .pebble-world__mark {
+      transform-origin: 12px 12px;
+      --pebble-play: pebble-globe 0.8s ease-in-out;
+    }
+
+    .pebble-map-pin__front {
+      transform-origin: 12px 23px;
+      --pebble-play: pebble-pin-drop 0.7s ease-in-out;
+    }
+
+    .pebble-home__mark {
+      transform-origin: 9.2px 18px;
+      --pebble-play: pebble-door 0.75s ease-in-out;
+    }
+
+    .pebble-briefcase__front,
+    .pebble-briefcase__mark {
+      transform-origin: 12px 3.4px;
+      --pebble-play: pebble-carry 0.75s ease-in-out;
+    }
+
+    .pebble-plane__front {
+      transform-origin: 12px 12px;
+      --pebble-play: pebble-take-off 0.8s ease-in-out;
+    }
+
+    .pebble-rocket__front,
+    .pebble-rocket__fins {
+      transform-origin: 12px 18px;
+      --pebble-play: pebble-lift-off 0.8s ease-in-out;
+    }
+
+    .pebble-rocket__flame {
+      transform-origin: 12px 17px;
+      --pebble-play: pebble-thrust 0.6s ease-in-out infinite;
+    }
+
+    .pebble-sun__disc {
+      --pebble-play: pebble-swell 0.55s ease-in-out 0.08s;
+    }
+
+    .pebble-moon__front {
+      transform-origin: 12px 12px;
+      --pebble-play: pebble-sway 0.85s ease-in-out;
+    }
+
+    .pebble-flame__front {
+      transform-origin: 12px 22.6px;
+      --pebble-play: pebble-flicker 0.6s ease-in-out infinite;
+    }
+
+    .pebble-flame__mark {
+      transform-origin: 12px 20.2px;
+      --pebble-play: pebble-flicker 0.6s ease-in-out 0.2s infinite;
+    }
+
+    .pebble-leaf__front,
+    .pebble-leaf__mark {
+      transform-origin: 3.2px 21px;
+      --pebble-play: pebble-sway 0.85s ease-in-out;
+    }
+
+    .pebble-plant__leaf-left {
+      transform-origin: 11px 12.2px;
+      --pebble-play: pebble-unfurl 0.6s ease-in-out;
+    }
+
+    .pebble-plant__leaf-right {
+      transform-origin: 13px 12.2px;
+      --pebble-play: pebble-unfurl 0.6s ease-in-out 0.1s;
+    }
+
+    .pebble-seedling__front {
+      transform-origin: 12px 20px;
+      --pebble-play: pebble-unfurl 0.6s ease-in-out;
+    }
+
+    .pebble-flower__front {
+      transform-origin: 12px 9.6px;
+      --pebble-play: pebble-turn-72 0.65s ease-in-out;
+    }
+
+    .pebble-flower__back,
+    .pebble-apple__front {
+      transform-origin: 12px 22px;
+      --pebble-play: pebble-sway 0.85s ease-in-out;
+    }
+
+    .pebble-apple__back {
+      transform-origin: 12px 6.4px;
+      --pebble-play: pebble-buzz 0.55s ease-in-out;
+    }
+
+    .pebble-cake__flame {
+      transform-origin: 12px 5.4px;
+      --pebble-play: pebble-candle 0.6s ease-in-out infinite;
+    }
+
+    .pebble-bread__front,
+    .pebble-bread__mark {
+      transform-origin: 12px 21px;
+      --pebble-play: pebble-puff 0.65s ease-in-out;
+    }
+
+    .pebble-beer__front,
+    .pebble-beer__mark {
+      transform-origin: 10px 22.4px;
+      --pebble-play: pebble-pour 0.75s ease-in-out;
+    }
+
+    .pebble-beer__back {
+      transform-origin: 10.4px 8px;
+      --pebble-play: pebble-hop 0.6s ease-in-out 0.1s;
+    }
+
+    .pebble-coffee__front {
+      transform-origin: 10px 22px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-coffee__back {
+      transform-origin: 10px 5.8px;
+      --pebble-play: pebble-steam 1.1s ease-out infinite;
+    }
+
+    .pebble-soup__back {
+      transform-origin: 11.5px 6.6px;
+      --pebble-play: pebble-steam 1.1s ease-out infinite;
+    }
+
+    .pebble-salad__back {
+      transform-origin: 12px 13px;
+      --pebble-play: pebble-hop 0.6s ease-in-out 0.08s;
+    }
+
+    .pebble-fried-egg__over {
+      transform-origin: 12px 12.4px;
+      --pebble-play: pebble-yolk 0.65s ease-in-out;
+    }
+
+    .pebble-fish__tail {
+      transform-origin: 8px 12px;
+      --pebble-play: pebble-wag 0.65s ease-in-out;
+    }
+
+    .pebble-fish__body,
+    .pebble-fish__mark {
+      transform-origin: 14px 12px;
+      --pebble-play: pebble-swim 0.65s ease-in-out;
+    }
+
+    .pebble-pig__back {
+      transform-origin: 12px 8px;
+      --pebble-play: pebble-ears 0.6s ease-in-out;
+    }
+
+    .pebble-pig__snout,
+    .pebble-pig__over {
+      transform-origin: 12px 15.9px;
+      --pebble-play: pebble-boing 0.5s ease-in-out 0.12s;
+    }
+
+    .pebble-pig__eyes {
+      transform-origin: 12px 9.8px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.2s;
+    }
+
+    .pebble-pepper__front {
+      transform-origin: 8px 18px;
+      --pebble-play: pebble-sway 0.85s ease-in-out;
+    }
+
+    .pebble-pepper__back {
+      transform-origin: 13.6px 7.6px;
+      --pebble-play: pebble-buzz 0.55s ease-in-out;
+    }
+
+    .pebble-chef-hat__front,
+    .pebble-chef-hat__mark {
+      transform-origin: 12px 22px;
+      --pebble-play: pebble-puff 0.65s ease-in-out;
+    }
+
+    .pebble-paw__pad {
+      transform-origin: 12px 22px;
+      --pebble-play: pebble-thud 0.55s ease-in-out;
+    }
+
+    .pebble-paw__toe-1 {
+      transform-origin: 4.2px 10.4px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.12s;
+    }
+
+    .pebble-paw__toe-2 {
+      transform-origin: 8.8px 5px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.2s;
+    }
+
+    .pebble-paw__toe-3 {
+      transform-origin: 15.2px 5px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.28s;
+    }
+
+    .pebble-paw__toe-4 {
+      transform-origin: 19.8px 10.4px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.36s;
+    }
+
+    .pebble-drumstick__front,
+    .pebble-drumstick__back {
+      transform-origin: 3.8px 20.2px;
+      --pebble-play: pebble-shake 0.6s ease-in-out;
+    }
+
+    .pebble-steak__front {
+      transform-origin: 12px 10.4px;
+      --pebble-play: pebble-flip 0.75s ease-in-out;
+    }
+
+    .pebble-steak__back {
+      transform-origin: 12px 21.4px;
+      --pebble-play: pebble-thud 0.55s ease-in-out 0.4s;
+    }
+
+    .pebble-backpack__loop {
+      transform-origin: 12px 6px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.1s;
+    }
+  }
+}
+
+@keyframes pebble-lunge-up {
+  0% {
+    transform: translateY(0) scaleY(1);
+  }
+  25% {
+    transform: translateY(calc(var(--pebble-spring) * 2px))
+      scaleY(calc(1 + var(--pebble-spring) * -0.2));
+  }
+  58% {
+    transform: translateY(calc(var(--pebble-spring) * -3.2px))
+      scaleY(calc(1 + var(--pebble-spring) * 0.24));
+  }
+  80% {
+    transform: translateY(calc(var(--pebble-spring) * 0.8px)) scaleY(1);
+  }
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes pebble-lunge-down {
+  0% {
+    transform: translateY(0) scaleY(1);
+  }
+  25% {
+    transform: translateY(calc(var(--pebble-spring) * -2px))
+      scaleY(calc(1 + var(--pebble-spring) * -0.2));
+  }
+  58% {
+    transform: translateY(calc(var(--pebble-spring) * 3.2px))
+      scaleY(calc(1 + var(--pebble-spring) * 0.24));
+  }
+  80% {
+    transform: translateY(calc(var(--pebble-spring) * -0.8px)) scaleY(1);
+  }
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes pebble-lunge-left {
+  0% {
+    transform: translateX(0) scaleX(1);
+  }
+  25% {
+    transform: translateX(calc(var(--pebble-spring) * 2px))
+      scaleX(calc(1 + var(--pebble-spring) * -0.2));
+  }
+  58% {
+    transform: translateX(calc(var(--pebble-spring) * -3.2px))
+      scaleX(calc(1 + var(--pebble-spring) * 0.24));
+  }
+  80% {
+    transform: translateX(calc(var(--pebble-spring) * 0.8px)) scaleX(1);
+  }
+  100% {
+    transform: translateX(0) scaleX(1);
+  }
+}
+
+@keyframes pebble-lunge-right {
+  0% {
+    transform: translateX(0) scaleX(1);
+  }
+  25% {
+    transform: translateX(calc(var(--pebble-spring) * -2px))
+      scaleX(calc(1 + var(--pebble-spring) * -0.2));
+  }
+  58% {
+    transform: translateX(calc(var(--pebble-spring) * 3.2px))
+      scaleX(calc(1 + var(--pebble-spring) * 0.24));
+  }
+  80% {
+    transform: translateX(calc(var(--pebble-spring) * -0.8px)) scaleX(1);
+  }
+  100% {
+    transform: translateX(0) scaleX(1);
+  }
+}
+
+@keyframes pebble-lunge-ne {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(calc(var(--pebble-spring) * -1.5px), calc(var(--pebble-spring) * 1.5px));
+  }
+  58% {
+    transform: translate(calc(var(--pebble-spring) * 2.4px), calc(var(--pebble-spring) * -2.4px));
+  }
+  80% {
+    transform: translate(calc(var(--pebble-spring) * -0.6px), calc(var(--pebble-spring) * 0.6px));
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes pebble-hook-back {
+  0% {
+    transform: translateX(0) rotate(0) scale(1, 1);
+  }
+  24% {
+    transform: translateX(calc(var(--pebble-spring) * 1.4px))
+      rotate(calc(var(--pebble-spring) * 16deg))
+      scale(calc(1 + var(--pebble-spring) * -0.1), calc(1 + var(--pebble-spring) * -0.1));
+  }
+  60% {
+    transform: translateX(calc(var(--pebble-spring) * -2.4px))
+      rotate(calc(var(--pebble-spring) * -14deg))
+      scale(calc(1 + var(--pebble-spring) * 0.12), calc(1 + var(--pebble-spring) * 0.12));
+  }
+  82% {
+    transform: translateX(calc(var(--pebble-spring) * 0.5px))
+      rotate(calc(var(--pebble-spring) * 4deg)) scale(1, 1);
+  }
+  100% {
+    transform: translateX(0) rotate(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-hook-forward {
+  0% {
+    transform: translateX(0) rotate(0) scale(1, 1);
+  }
+  24% {
+    transform: translateX(calc(var(--pebble-spring) * -1.4px))
+      rotate(calc(var(--pebble-spring) * -16deg))
+      scale(calc(1 + var(--pebble-spring) * -0.1), calc(1 + var(--pebble-spring) * -0.1));
+  }
+  60% {
+    transform: translateX(calc(var(--pebble-spring) * 2.4px))
+      rotate(calc(var(--pebble-spring) * 14deg))
+      scale(calc(1 + var(--pebble-spring) * 0.12), calc(1 + var(--pebble-spring) * 0.12));
+  }
+  82% {
+    transform: translateX(calc(var(--pebble-spring) * -0.5px))
+      rotate(calc(var(--pebble-spring) * -4deg)) scale(1, 1);
+  }
+  100% {
+    transform: translateX(0) rotate(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-bar {
+  0%,
+  35% {
+    transform: scale(1, 1);
+  }
+  55% {
+    transform: scale(calc(1 + var(--pebble-spring) * 0.35), calc(1 + var(--pebble-spring) * -0.12));
+  }
+  75% {
+    transform: scale(calc(1 + var(--pebble-spring) * -0.15), calc(1 + var(--pebble-spring) * 0.06));
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes pebble-stretch-x {
+  0% {
+    transform: scale(1, 1);
+  }
+  25% {
+    transform: scale(
+      max(0.1, 1 + var(--pebble-spring) * -0.3),
+      calc(1 + var(--pebble-spring) * 0.12)
+    );
+  }
+  58% {
+    transform: scale(calc(1 + var(--pebble-spring) * 0.22), calc(1 + var(--pebble-spring) * -0.14));
+  }
+  80% {
+    transform: scale(calc(1 + var(--pebble-spring) * -0.05), calc(1 + var(--pebble-spring) * 0.04));
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes pebble-lunge-sw {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(calc(var(--pebble-spring) * 1.5px), calc(var(--pebble-spring) * -1.5px));
+  }
+  58% {
+    transform: translate(calc(var(--pebble-spring) * -2.4px), calc(var(--pebble-spring) * 2.4px));
+  }
+  80% {
+    transform: translate(calc(var(--pebble-spring) * 0.6px), calc(var(--pebble-spring) * -0.6px));
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes pebble-dash-right {
+  0% {
+    transform: translateX(0) scale(1, 1);
+  }
+  25% {
+    transform: translateX(calc(var(--pebble-spring) * -2.2px))
+      scale(calc(1 + var(--pebble-spring) * -0.26), calc(1 + var(--pebble-spring) * 0.16));
+  }
+  60% {
+    transform: translateX(calc(1.6px + var(--pebble-spring) * 2px))
+      scale(calc(1 + var(--pebble-spring) * 0.38), calc(1 + var(--pebble-spring) * -0.22));
+  }
+  82% {
+    transform: translateX(calc(1.6px + var(--pebble-spring) * -0.8px))
+      scale(calc(1 + var(--pebble-spring) * -0.06), calc(1 + var(--pebble-spring) * 0.05));
+  }
+  100% {
+    transform: translateX(1.6px) scale(1, 1);
+  }
+}
+
+@keyframes pebble-thud {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  30% {
+    transform: translateY(calc(var(--pebble-spring) * 1.2px))
+      scale(calc(1 + var(--pebble-spring) * 0.16), calc(1 + var(--pebble-spring) * -0.2));
+  }
+  62% {
+    transform: translateY(calc(var(--pebble-spring) * -0.6px))
+      scale(calc(1 + var(--pebble-spring) * -0.05), calc(1 + var(--pebble-spring) * 0.08));
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-whirl {
+  0% {
+    transform: rotate(0);
+  }
+  18% {
+    transform: rotate(calc(var(--pebble-spring) * -45deg));
+  }
+  70% {
+    transform: rotate(calc(360deg + var(--pebble-spring) * 35deg));
+  }
+  86% {
+    transform: rotate(calc(360deg + var(--pebble-spring) * -12deg));
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pebble-turn-180 {
+  0% {
+    transform: rotate(0) scale(1, 1);
+  }
+  22% {
+    transform: rotate(calc(var(--pebble-spring) * -45deg))
+      scale(calc(1 + var(--pebble-spring) * -0.18), calc(1 + var(--pebble-spring) * -0.18));
+  }
+  62% {
+    transform: rotate(calc(180deg + var(--pebble-spring) * 39.6deg))
+      scale(calc(1 + var(--pebble-spring) * 0.16), calc(1 + var(--pebble-spring) * 0.16));
+  }
+  82% {
+    transform: rotate(calc(180deg + var(--pebble-spring) * -10.8deg))
+      scale(calc(1 + var(--pebble-spring) * -0.04), calc(1 + var(--pebble-spring) * -0.04));
+  }
+  100% {
+    transform: rotate(180deg) scale(1, 1);
+  }
+}
+
+@keyframes pebble-jelly {
+  0% {
+    transform: scale(1, 1);
+  }
+  22% {
+    transform: scale(calc(1 + var(--pebble-spring) * 0.14), calc(1 + var(--pebble-spring) * -0.16));
+  }
+  48% {
+    transform: scale(calc(1 + var(--pebble-spring) * -0.1), calc(1 + var(--pebble-spring) * 0.13));
+  }
+  70% {
+    transform: scale(calc(1 + var(--pebble-spring) * 0.05), calc(1 + var(--pebble-spring) * -0.04));
+  }
+  86% {
+    transform: scale(calc(1 + var(--pebble-spring) * -0.02), calc(1 + var(--pebble-spring) * 0.02));
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes pebble-unwhirl {
+  0% {
+    transform: rotate(0);
+  }
+  18% {
+    transform: rotate(calc(var(--pebble-spring) * 45deg));
+  }
+  70% {
+    transform: rotate(calc(-360deg + var(--pebble-spring) * -35deg));
+  }
+  86% {
+    transform: rotate(calc(-360deg + var(--pebble-spring) * 12deg));
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes pebble-rewind {
+  0% {
+    transform: rotate(0) scale(1, 1);
+  }
+  22% {
+    transform: rotate(calc(var(--pebble-spring) * 28deg)) scale(1, 1);
+  }
+  66% {
+    transform: rotate(calc(var(--pebble-spring) * -42deg))
+      scale(calc(1 + var(--pebble-spring) * 0.08), calc(1 + var(--pebble-spring) * 0.08));
+  }
+  84% {
+    transform: rotate(calc(var(--pebble-spring) * 10deg)) scale(1, 1);
+  }
+  100% {
+    transform: rotate(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-round {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pebble-fall {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  22% {
+    transform: translateY(calc(var(--pebble-spring) * -3.4px))
+      scale(calc(1 + var(--pebble-spring) * -0.16), calc(1 + var(--pebble-spring) * 0.18));
+  }
+  55% {
+    transform: translateY(calc(var(--pebble-spring) * 3.2px))
+      scale(calc(1 + var(--pebble-spring) * 0.24), calc(1 + var(--pebble-spring) * -0.26));
+  }
+  78% {
+    transform: translateY(calc(var(--pebble-spring) * -1.2px))
+      scale(calc(1 + var(--pebble-spring) * -0.04), calc(1 + var(--pebble-spring) * 0.05));
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-rise {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  22% {
+    transform: translateY(calc(var(--pebble-spring) * 2.4px))
+      scale(calc(1 + var(--pebble-spring) * 0.2), calc(1 + var(--pebble-spring) * -0.22));
+  }
+  55% {
+    transform: translateY(calc(var(--pebble-spring) * -4px))
+      scale(calc(1 + var(--pebble-spring) * -0.18), calc(1 + var(--pebble-spring) * 0.2));
+  }
+  78% {
+    transform: translateY(calc(var(--pebble-spring) * 1.2px))
+      scale(calc(1 + var(--pebble-spring) * 0.08), calc(1 + var(--pebble-spring) * -0.08));
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-tile-a {
+  0% {
+    y: 2px;
+    height: 12px;
+  }
+  20% {
+    y: 2px;
+    height: calc(12px + var(--pebble-spring) * 1.8px);
+  }
+  58% {
+    y: 2px;
+    height: calc(6.8px + var(--pebble-spring) * -1.2px);
+  }
+  80% {
+    y: 2px;
+    height: calc(6.8px + var(--pebble-spring) * 0.8px);
+  }
+  100% {
+    y: 2px;
+    height: 6.8px;
+  }
+}
+
+@keyframes pebble-tile-b {
+  0% {
+    y: 15.4px;
+    height: 6.6px;
+  }
+  20% {
+    y: calc(15.4px + var(--pebble-spring) * 1.4px);
+    height: calc(6.6px + var(--pebble-spring) * -1.4px);
+  }
+  58% {
+    y: calc(10.2px + var(--pebble-spring) * -1.4px);
+    height: calc(11.8px + var(--pebble-spring) * 1.4px);
+  }
+  80% {
+    y: calc(10.2px + var(--pebble-spring) * 0.8px);
+    height: calc(11.8px + var(--pebble-spring) * -0.8px);
+  }
+  100% {
+    y: 10.2px;
+    height: 11.8px;
+  }
+}
+
+@keyframes pebble-tile-c {
+  0% {
+    y: 2px;
+    height: 6.8px;
+  }
+  20% {
+    y: 2px;
+    height: calc(6.8px + var(--pebble-spring) * -1.6px);
+  }
+  58% {
+    y: 2px;
+    height: calc(12px + var(--pebble-spring) * 1.4px);
+  }
+  80% {
+    y: 2px;
+    height: calc(12px + var(--pebble-spring) * -0.8px);
+  }
+  100% {
+    y: 2px;
+    height: 12px;
+  }
+}
+
+@keyframes pebble-tile-d {
+  0% {
+    y: 10.2px;
+    height: 11.8px;
+  }
+  20% {
+    y: calc(10.2px + var(--pebble-spring) * -1.6px);
+    height: calc(11.8px + var(--pebble-spring) * 1.6px);
+  }
+  58% {
+    y: calc(15.399999999999999px + var(--pebble-spring) * 1.2px);
+    height: calc(6.6000000000000005px + var(--pebble-spring) * -1.2px);
+  }
+  80% {
+    y: calc(15.399999999999999px + var(--pebble-spring) * -0.6px);
+    height: calc(6.6000000000000005px + var(--pebble-spring) * 0.6px);
+  }
+  100% {
+    y: calc(15.399999999999999px);
+    height: calc(6.6000000000000005px);
+  }
+}
+
+@keyframes pebble-tile-d-shine {
+  0% {
+    transform: translateY(0);
+  }
+  20% {
+    transform: translateY(calc(var(--pebble-spring) * -1.6px));
+  }
+  58% {
+    transform: translateY(calc(5.2px + var(--pebble-spring) * 1.2px));
+  }
+  80% {
+    transform: translateY(calc(5.2px + var(--pebble-spring) * -0.6px));
+  }
+  100% {
+    transform: translateY(5.2px);
+  }
+}
+
+@keyframes pebble-rings {
+  0% {
+    transform: translateY(0) scaleY(1);
+  }
+  20% {
+    transform: translateY(calc(var(--pebble-spring) * 0.9px))
+      scaleY(calc(1 + var(--pebble-spring) * -0.12));
+  }
+  50% {
+    transform: translateY(calc(var(--pebble-spring) * -1.3px))
+      scaleY(calc(1 + var(--pebble-spring) * 0.08));
+  }
+  76% {
+    transform: translateY(calc(var(--pebble-spring) * 0.4px))
+      scaleY(calc(1 + var(--pebble-spring) * -0.05));
+  }
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes pebble-today {
+  0% {
+    transform: translate(0, 0) scale(1, 1);
+  }
+  15% {
+    transform: translate(calc(var(--pebble-spring) * -0.6px), calc(var(--pebble-spring) * 0.6px))
+      scale(calc(1 + var(--pebble-spring) * 0.35), max(0.1, 1 + var(--pebble-spring) * -0.32));
+  }
+  45% {
+    transform: translate(
+        calc(7.6px + var(--pebble-spring) * -3.8px),
+        calc(var(--pebble-spring) * -4.4px)
+      )
+      scale(calc(1 + var(--pebble-spring) * -0.18), calc(1 + var(--pebble-spring) * 0.24));
+  }
+  70% {
+    transform: translate(7.6px, calc(var(--pebble-spring) * 0.5px))
+      scale(calc(1 + var(--pebble-spring) * 0.5), max(0.1, 1 + var(--pebble-spring) * -0.4));
+  }
+  85% {
+    transform: translate(7.6px, calc(var(--pebble-spring) * -1px))
+      scale(calc(1 + var(--pebble-spring) * -0.1), calc(1 + var(--pebble-spring) * 0.12));
+  }
+  100% {
+    transform: translate(7.6px, 0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-pop {
+  0% {
+    transform: scale(1, 1);
+  }
+  28% {
+    transform: scale(
+      max(0.1, 1 + var(--pebble-spring) * -0.75),
+      max(0.1, 1 + var(--pebble-spring) * -0.75)
+    );
+  }
+  60% {
+    transform: scale(calc(1 + var(--pebble-spring) * 0.42), calc(1 + var(--pebble-spring) * 0.42));
+  }
+  80% {
+    transform: scale(calc(1 + var(--pebble-spring) * -0.1), calc(1 + var(--pebble-spring) * -0.1));
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes pebble-draw {
+  from {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1.05;
+  }
+  to {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pebble-clip {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  22% {
+    transform: translateY(calc(var(--pebble-spring) * -2.8px))
+      scale(calc(1 + var(--pebble-spring) * -0.1), calc(1 + var(--pebble-spring) * 0.12));
+  }
+  45% {
+    transform: translateY(calc(var(--pebble-spring) * 2.6px))
+      scale(calc(1 + var(--pebble-spring) * 0.22), calc(1 + var(--pebble-spring) * -0.26));
+  }
+  70% {
+    transform: translateY(calc(var(--pebble-spring) * -1px))
+      scale(calc(1 + var(--pebble-spring) * -0.05), calc(1 + var(--pebble-spring) * 0.06));
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-stab {
+  0% {
+    transform: translate(0, 0) rotate(45deg) scale(1, 1) rotate(-45deg);
+  }
+  32% {
+    transform: translate(calc(var(--pebble-spring) * 2.4px), calc(var(--pebble-spring) * -2.4px))
+      rotate(45deg)
+      scale(calc(1 + var(--pebble-spring) * -0.1), calc(1 + var(--pebble-spring) * 0.14))
+      rotate(-45deg);
+  }
+  55% {
+    transform: translate(
+        calc(-1.3px + var(--pebble-spring) * -1.1px),
+        calc(1.3px + var(--pebble-spring) * 1.1px)
+      )
+      rotate(45deg)
+      scale(calc(1 + var(--pebble-spring) * 0.24), calc(1 + var(--pebble-spring) * -0.28))
+      rotate(-45deg);
+  }
+  78% {
+    transform: translate(
+        calc(-1.3px + var(--pebble-spring) * 0.7px),
+        calc(1.3px + var(--pebble-spring) * -0.7px)
+      )
+      rotate(45deg)
+      scale(calc(1 + var(--pebble-spring) * -0.07), calc(1 + var(--pebble-spring) * 0.1))
+      rotate(-45deg);
+  }
+  100% {
+    transform: translate(-1.3px, 1.3px) rotate(45deg) scale(1, 1) rotate(-45deg);
+  }
+}
+
+@keyframes pebble-twang {
+  0%,
+  50% {
+    transform: rotate(0);
+  }
+  62% {
+    transform: rotate(calc(var(--pebble-spring) * 8deg));
+  }
+  74% {
+    transform: rotate(calc(var(--pebble-spring) * -6deg));
+  }
+  86% {
+    transform: rotate(calc(var(--pebble-spring) * 3deg));
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes pebble-pin-thud {
+  0%,
+  48% {
+    transform: scale(1, 1);
+  }
+  66% {
+    transform: scale(calc(1 + var(--pebble-spring) * 0.3), calc(1 + var(--pebble-spring) * 0.3));
+  }
+  84% {
+    transform: scale(
+      calc(1 + var(--pebble-spring) * -0.08),
+      calc(1 + var(--pebble-spring) * -0.08)
+    );
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes pebble-cover {
+  0% {
+    transform: skewY(0) scaleX(1);
+  }
+  20% {
+    transform: skewY(calc(var(--pebble-spring) * 2deg)) scaleX(calc(1 + var(--pebble-spring) * 0.1));
+  }
+  55% {
+    transform: skewY(calc(-9deg + var(--pebble-spring) * -5deg))
+      scaleX(calc(0.82 + var(--pebble-spring) * -0.14));
+  }
+  78% {
+    transform: skewY(calc(-9deg + var(--pebble-spring) * 3deg))
+      scaleX(calc(0.82 + var(--pebble-spring) * 0.08));
+  }
+  100% {
+    transform: skewY(-9deg) scaleX(0.82);
+  }
+}
+
+@keyframes pebble-pages {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(calc(var(--pebble-spring) * -0.6px), calc(var(--pebble-spring) * 0.5px));
+  }
+  55% {
+    transform: translate(
+      calc(0.8px + var(--pebble-spring) * 1px),
+      calc(-0.8px + var(--pebble-spring) * -0.8px)
+    );
+  }
+  100% {
+    transform: translate(0.8px, -0.8px);
+  }
+}
+
+@keyframes pebble-speak {
+  0% {
+    transform: translate(0, 0) scale(1, 1);
+  }
+  22% {
+    transform: translate(calc(var(--pebble-spring) * -0.8px), calc(var(--pebble-spring) * 0.8px))
+      scale(max(0.1, 1 + var(--pebble-spring) * -0.45), max(0.1, 1 + var(--pebble-spring) * -0.45));
+  }
+  56% {
+    transform: translate(calc(var(--pebble-spring) * 1.8px), calc(var(--pebble-spring) * -1.8px))
+      scale(calc(1 + var(--pebble-spring) * 0.38), calc(1 + var(--pebble-spring) * 0.38));
+  }
+  80% {
+    transform: translate(calc(var(--pebble-spring) * -0.3px), calc(var(--pebble-spring) * 0.3px))
+      scale(calc(1 + var(--pebble-spring) * -0.1), calc(1 + var(--pebble-spring) * -0.1));
+  }
+  100% {
+    transform: translate(0, 0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-grow {
+  0% {
+    transform: scale(1, 1);
+  }
+  25% {
+    transform: scale(
+      calc(1 + var(--pebble-spring) * 0.32),
+      max(0.1, 1 + var(--pebble-spring) * -0.72)
+    );
+  }
+  60% {
+    transform: scale(calc(1 + var(--pebble-spring) * -0.2), calc(1 + var(--pebble-spring) * 0.24));
+  }
+  80% {
+    transform: scale(calc(1 + var(--pebble-spring) * 0.1), calc(1 + var(--pebble-spring) * -0.08));
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes pebble-card-back {
+  0% {
+    transform: rotate(0) scale(1, 1);
+  }
+  20% {
+    transform: rotate(calc(var(--pebble-spring) * -5deg))
+      scale(calc(1 + var(--pebble-spring) * -0.08), calc(1 + var(--pebble-spring) * -0.08));
+  }
+  55% {
+    transform: rotate(calc(14deg + var(--pebble-spring) * 7deg))
+      scale(calc(1 + var(--pebble-spring) * 0.06), calc(1 + var(--pebble-spring) * 0.06));
+  }
+  78% {
+    transform: rotate(calc(14deg + var(--pebble-spring) * -4deg))
+      scale(calc(1 + var(--pebble-spring) * -0.02), calc(1 + var(--pebble-spring) * -0.02));
+  }
+  100% {
+    transform: rotate(14deg) scale(1, 1);
+  }
+}
+
+@keyframes pebble-card-front {
+  0% {
+    transform: rotate(0) scale(1, 1);
+  }
+  20% {
+    transform: rotate(calc(var(--pebble-spring) * 4deg))
+      scale(calc(1 + var(--pebble-spring) * -0.08), calc(1 + var(--pebble-spring) * -0.08));
+  }
+  55% {
+    transform: rotate(calc(-11deg + var(--pebble-spring) * -6deg))
+      scale(calc(1 + var(--pebble-spring) * 0.06), calc(1 + var(--pebble-spring) * 0.06));
+  }
+  78% {
+    transform: rotate(calc(-11deg + var(--pebble-spring) * 3deg))
+      scale(calc(1 + var(--pebble-spring) * -0.02), calc(1 + var(--pebble-spring) * -0.02));
+  }
+  100% {
+    transform: rotate(-11deg) scale(1, 1);
+  }
+}
+
+@keyframes pebble-sheet {
+  0% {
+    transform: translate(0, 0) rotate(0);
+  }
+  20% {
+    transform: translate(calc(var(--pebble-spring) * -1px), calc(var(--pebble-spring) * 1px))
+      rotate(calc(var(--pebble-spring) * -3deg));
+  }
+  55% {
+    transform: translate(
+        calc(1.8px + var(--pebble-spring) * 1.6px),
+        calc(-1.8px + var(--pebble-spring) * -1.8px)
+      )
+      rotate(calc(var(--pebble-spring) * 10deg));
+  }
+  78% {
+    transform: translate(
+        calc(1.8px + var(--pebble-spring) * -0.6px),
+        calc(-1.8px + var(--pebble-spring) * 0.6px)
+      )
+      rotate(calc(var(--pebble-spring) * -3deg));
+  }
+  100% {
+    transform: translate(1.8px, -1.8px) rotate(0);
+  }
+}
+
+@keyframes pebble-drop {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  18% {
+    transform: translateY(calc(var(--pebble-spring) * 1px))
+      scale(calc(1 + var(--pebble-spring) * 0.15), calc(1 + var(--pebble-spring) * -0.16));
+  }
+  45% {
+    transform: translateY(calc(var(--pebble-spring) * -4px))
+      scale(calc(1 + var(--pebble-spring) * -0.18), calc(1 + var(--pebble-spring) * 0.2));
+  }
+  70% {
+    transform: translateY(calc(var(--pebble-spring) * 1.4px))
+      scale(calc(1 + var(--pebble-spring) * 0.14), calc(1 + var(--pebble-spring) * -0.14));
+  }
+  86% {
+    transform: translateY(calc(var(--pebble-spring) * -0.6px))
+      scale(calc(1 + var(--pebble-spring) * -0.03), calc(1 + var(--pebble-spring) * 0.04));
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-rattle {
+  0% {
+    transform: rotate(0) scale(1, 1);
+  }
+  15% {
+    transform: rotate(calc(var(--pebble-spring) * -8deg))
+      scale(calc(1 + var(--pebble-spring) * 0.1), calc(1 + var(--pebble-spring) * -0.12));
+  }
+  35% {
+    transform: rotate(calc(var(--pebble-spring) * 7deg))
+      scale(calc(1 + var(--pebble-spring) * -0.06), calc(1 + var(--pebble-spring) * 0.08));
+  }
+  55% {
+    transform: rotate(calc(var(--pebble-spring) * -5deg))
+      scale(calc(1 + var(--pebble-spring) * 0.04), calc(1 + var(--pebble-spring) * -0.03));
+  }
+  75% {
+    transform: rotate(calc(var(--pebble-spring) * 2.5deg)) scale(1, 1);
+  }
+  100% {
+    transform: rotate(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(2px)
+      scale(calc(1 + var(--pebble-spring) * -0.2), calc(1 + var(--pebble-spring) * -0.45));
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-3.6px)
+      scale(calc(1 + var(--pebble-spring) * 0.2), calc(1 + var(--pebble-spring) * 0.3));
+  }
+}
+
+@keyframes pebble-toss {
+  0% {
+    transform: translateY(0) rotate(0) scale(1, 1);
+  }
+  18% {
+    transform: translateY(calc(var(--pebble-spring) * 1.6px)) rotate(0)
+      scale(calc(1 + var(--pebble-spring) * 0.12), calc(1 + var(--pebble-spring) * -0.16));
+  }
+  46% {
+    transform: translateY(calc(var(--pebble-spring) * -5.4px))
+      rotate(calc(var(--pebble-spring) * -14deg))
+      scale(calc(1 + var(--pebble-spring) * -0.06), calc(1 + var(--pebble-spring) * 0.1));
+  }
+  72% {
+    transform: translateY(calc(var(--pebble-spring) * 1px))
+      rotate(calc(var(--pebble-spring) * 4deg))
+      scale(calc(1 + var(--pebble-spring) * 0.14), calc(1 + var(--pebble-spring) * -0.15));
+  }
+  88% {
+    transform: translateY(calc(var(--pebble-spring) * -0.8px))
+      rotate(calc(var(--pebble-spring) * -1deg))
+      scale(calc(1 + var(--pebble-spring) * -0.02), calc(1 + var(--pebble-spring) * 0.02));
+  }
+  100% {
+    transform: translateY(0) rotate(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-tassel {
+  0% {
+    transform: translateY(0) rotate(0);
+  }
+  18% {
+    transform: translateY(calc(var(--pebble-spring) * 1.6px))
+      rotate(calc(var(--pebble-spring) * -8deg));
+  }
+  46% {
+    transform: translateY(calc(var(--pebble-spring) * -6px))
+      rotate(calc(var(--pebble-spring) * 30deg));
+  }
+  66% {
+    transform: translateY(calc(var(--pebble-spring) * 0.8px))
+      rotate(calc(var(--pebble-spring) * -22deg));
+  }
+  82% {
+    transform: translateY(calc(var(--pebble-spring) * -0.5px))
+      rotate(calc(var(--pebble-spring) * 12deg));
+  }
+  92% {
+    transform: translateY(0) rotate(calc(var(--pebble-spring) * -5deg));
+  }
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+}
+
+@keyframes pebble-layer-top {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  20% {
+    transform: translateY(calc(var(--pebble-spring) * 1.4px))
+      scale(calc(1 + var(--pebble-spring) * 0.12), calc(1 + var(--pebble-spring) * -0.18));
+  }
+  55% {
+    transform: translateY(calc(-2.4px + var(--pebble-spring) * -2px))
+      scale(calc(1 + var(--pebble-spring) * -0.1), calc(1 + var(--pebble-spring) * 0.12));
+  }
+  80% {
+    transform: translateY(calc(-2.4px + var(--pebble-spring) * 0.8px))
+      scale(calc(1 + var(--pebble-spring) * 0.04), calc(1 + var(--pebble-spring) * -0.04));
+  }
+  100% {
+    transform: translateY(-2.4px) scale(1, 1);
+  }
+}
+
+@keyframes pebble-layer-low {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  20% {
+    transform: translateY(calc(var(--pebble-spring) * -1px))
+      scale(calc(1 + var(--pebble-spring) * 0.12), calc(1 + var(--pebble-spring) * -0.18));
+  }
+  55% {
+    transform: translateY(calc(1.6px + var(--pebble-spring) * 1.4px))
+      scale(calc(1 + var(--pebble-spring) * -0.1), calc(1 + var(--pebble-spring) * 0.12));
+  }
+  80% {
+    transform: translateY(calc(1.6px + var(--pebble-spring) * -0.7px))
+      scale(calc(1 + var(--pebble-spring) * 0.04), calc(1 + var(--pebble-spring) * -0.04));
+  }
+  100% {
+    transform: translateY(1.6px) scale(1, 1);
+  }
+}
+
+@keyframes pebble-flap {
+  0% {
+    transform: skewX(0) scaleY(1);
+  }
+  20% {
+    transform: skewX(calc(var(--pebble-spring) * 4deg)) scaleY(calc(1 + var(--pebble-spring) * 0.1));
+  }
+  55% {
+    transform: skewX(calc(-10deg + var(--pebble-spring) * -6deg))
+      scaleY(calc(0.82 + var(--pebble-spring) * -0.1));
+  }
+  78% {
+    transform: skewX(calc(-10deg + var(--pebble-spring) * 4deg))
+      scaleY(calc(0.82 + var(--pebble-spring) * 0.08));
+  }
+  100% {
+    transform: skewX(-10deg) scaleY(0.82);
+  }
+}
+
+@keyframes pebble-pocket {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  25% {
+    transform: translateY(calc(var(--pebble-spring) * 0.5px))
+      scale(calc(1 + var(--pebble-spring) * 0.06), calc(1 + var(--pebble-spring) * -0.08));
+  }
+  55% {
+    transform: translateY(calc(var(--pebble-spring) * -2px))
+      scale(calc(1 + var(--pebble-spring) * -0.05), calc(1 + var(--pebble-spring) * 0.08));
+  }
+  80% {
+    transform: translateY(calc(var(--pebble-spring) * 0.3px))
+      scale(calc(1 + var(--pebble-spring) * 0.01), calc(1 + var(--pebble-spring) * -0.01));
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-lid {
+  0% {
+    transform: translate(0, 0) rotate(0) scale(1, 1);
+  }
+  20% {
+    transform: translate(0, calc(var(--pebble-spring) * 1.4px)) rotate(0)
+      scale(calc(1 + var(--pebble-spring) * 0.08), calc(1 + var(--pebble-spring) * -0.2));
+  }
+  52% {
+    transform: translate(
+        calc(-0.6px + var(--pebble-spring) * -0.6px),
+        calc(-2.2px + var(--pebble-spring) * -3.2px)
+      )
+      rotate(calc(-17deg + var(--pebble-spring) * -15deg))
+      scale(calc(1 + var(--pebble-spring) * -0.06), calc(1 + var(--pebble-spring) * 0.12));
+  }
+  76% {
+    transform: translate(
+        calc(-0.6px + var(--pebble-spring) * 0.2px),
+        calc(-2.2px + var(--pebble-spring) * 1.2px)
+      )
+      rotate(calc(-17deg + var(--pebble-spring) * 9deg))
+      scale(calc(1 + var(--pebble-spring) * 0.04), calc(1 + var(--pebble-spring) * -0.04));
+  }
+  100% {
+    transform: translate(-0.6px, -2.2px) rotate(-17deg) scale(1, 1);
+  }
+}
+
+@keyframes pebble-rock {
+  0% {
+    transform: rotate(0);
+  }
+  15% {
+    transform: rotate(calc(var(--pebble-spring) * -12deg));
+  }
+  35% {
+    transform: rotate(calc(var(--pebble-spring) * 10deg));
+  }
+  55% {
+    transform: rotate(calc(var(--pebble-spring) * -7deg));
+  }
+  75% {
+    transform: rotate(calc(var(--pebble-spring) * 3.5deg));
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes pebble-rock-bang {
+  0% {
+    transform: rotate(0) translateY(0);
+  }
+  15% {
+    transform: rotate(calc(var(--pebble-spring) * -12deg)) translateY(0);
+  }
+  35% {
+    transform: rotate(calc(var(--pebble-spring) * 10deg))
+      translateY(calc(var(--pebble-spring) * -2.6px));
+  }
+  55% {
+    transform: rotate(calc(var(--pebble-spring) * -7deg))
+      translateY(calc(var(--pebble-spring) * 0.52px));
+  }
+  75% {
+    transform: rotate(calc(var(--pebble-spring) * 3.5deg)) translateY(0);
+  }
+  100% {
+    transform: rotate(0) translateY(0);
+  }
+}
+
+@keyframes pebble-scribble {
+  0% {
+    transform: translateX(0) rotate(0) skewX(0);
+  }
+  16% {
+    transform: translateX(0) rotate(calc(var(--pebble-spring) * -17deg))
+      skewX(calc(var(--pebble-spring) * 11deg));
+  }
+  36% {
+    transform: translateX(calc(var(--pebble-spring) * 1.6px))
+      rotate(calc(var(--pebble-spring) * 10deg)) skewX(calc(var(--pebble-spring) * -10deg));
+  }
+  56% {
+    transform: translateX(calc(var(--pebble-spring) * 0.4px))
+      rotate(calc(var(--pebble-spring) * -12deg)) skewX(calc(var(--pebble-spring) * 7deg));
+  }
+  76% {
+    transform: translateX(calc(var(--pebble-spring) * 1px))
+      rotate(calc(var(--pebble-spring) * 6deg)) skewX(calc(var(--pebble-spring) * -4deg));
+  }
+  100% {
+    transform: translateX(0) rotate(0) skewX(0);
+  }
+}
+
+@keyframes pebble-cog {
+  0% {
+    transform: rotate(0) scale(1, 1);
+  }
+  22% {
+    transform: rotate(calc(var(--pebble-spring) * -14deg))
+      scale(calc(1 + var(--pebble-spring) * -0.07), calc(1 + var(--pebble-spring) * -0.07));
+  }
+  62% {
+    transform: rotate(calc(90deg + var(--pebble-spring) * 16deg))
+      scale(calc(1 + var(--pebble-spring) * 0.07), calc(1 + var(--pebble-spring) * 0.07));
+  }
+  82% {
+    transform: rotate(calc(90deg + var(--pebble-spring) * -5deg))
+      scale(calc(1 + var(--pebble-spring) * -0.02), calc(1 + var(--pebble-spring) * -0.02));
+  }
+  100% {
+    transform: rotate(90deg) scale(1, 1);
+  }
+}
+
+@keyframes pebble-swell {
+  0% {
+    transform: scale(1, 1);
+  }
+  25% {
+    transform: scale(
+      calc(1 + var(--pebble-spring) * -0.16),
+      calc(1 + var(--pebble-spring) * -0.16)
+    );
+  }
+  58% {
+    transform: scale(calc(1 + var(--pebble-spring) * 0.14), calc(1 + var(--pebble-spring) * 0.14));
+  }
+  80% {
+    transform: scale(
+      calc(1 + var(--pebble-spring) * -0.04),
+      calc(1 + var(--pebble-spring) * -0.04)
+    );
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes pebble-scan {
+  0% {
+    transform: translate(0, 0) rotate(0) scale(1, 1);
+  }
+  20% {
+    transform: translate(calc(var(--pebble-spring) * -2.4px), calc(var(--pebble-spring) * -0.8px))
+      rotate(calc(var(--pebble-spring) * -8deg)) scale(1, 1);
+  }
+  46% {
+    transform: translate(calc(var(--pebble-spring) * 0.8px), calc(var(--pebble-spring) * -2.4px))
+      rotate(0) scale(calc(1 + var(--pebble-spring) * 0.12), calc(1 + var(--pebble-spring) * 0.12));
+  }
+  72% {
+    transform: translate(calc(var(--pebble-spring) * 1.8px), calc(var(--pebble-spring) * 1px))
+      rotate(calc(var(--pebble-spring) * 8deg)) scale(1, 1);
+  }
+  88% {
+    transform: translate(calc(var(--pebble-spring) * -0.6px), calc(var(--pebble-spring) * 0.5px))
+      rotate(0) scale(1, 1);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-slide {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(calc(var(--pebble-spring) * -3px));
+  }
+  60% {
+    transform: translateX(calc(var(--pebble-spring) * 3.4px));
+  }
+  82% {
+    transform: translateX(calc(var(--pebble-spring) * -1px));
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes pebble-cloud-bob {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  30% {
+    transform: translateY(calc(var(--pebble-spring) * -2.2px))
+      scale(calc(1 + var(--pebble-spring) * -0.05), calc(1 + var(--pebble-spring) * 0.07));
+  }
+  62% {
+    transform: translateY(calc(var(--pebble-spring) * 1px))
+      scale(calc(1 + var(--pebble-spring) * 0.06), calc(1 + var(--pebble-spring) * -0.06));
+  }
+  82% {
+    transform: translateY(calc(var(--pebble-spring) * -0.5px)) scale(1, 1);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-spin {
+  0% {
+    transform: rotate(0) scale(1, 1);
+  }
+  22% {
+    transform: rotate(calc(var(--pebble-spring) * -24deg))
+      scale(calc(1 + var(--pebble-spring) * -0.24), calc(1 + var(--pebble-spring) * -0.24));
+  }
+  62% {
+    transform: rotate(calc(90deg + var(--pebble-spring) * 22deg))
+      scale(calc(1 + var(--pebble-spring) * 0.24), calc(1 + var(--pebble-spring) * 0.24));
+  }
+  82% {
+    transform: rotate(calc(90deg + var(--pebble-spring) * -7deg))
+      scale(calc(1 + var(--pebble-spring) * -0.06), calc(1 + var(--pebble-spring) * -0.06));
+  }
+  100% {
+    transform: rotate(90deg) scale(1, 1);
+  }
+}
+
+@keyframes pebble-shake {
+  0% {
+    transform: rotate(0);
+  }
+  15% {
+    transform: rotate(calc(var(--pebble-spring) * -13deg));
+  }
+  35% {
+    transform: rotate(calc(var(--pebble-spring) * 11deg));
+  }
+  55% {
+    transform: rotate(calc(var(--pebble-spring) * -8deg));
+  }
+  75% {
+    transform: rotate(calc(var(--pebble-spring) * 4deg));
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes pebble-flash {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  18% {
+    opacity: 0.15;
+    transform: translateY(calc(var(--pebble-spring) * -2px)) scale(1);
+  }
+  36% {
+    opacity: 1;
+    transform: translateY(calc(var(--pebble-spring) * 2px))
+      scale(calc(1 + var(--pebble-spring) * 0.3));
+  }
+  54% {
+    opacity: 0.2;
+    transform: translateY(0) scale(1);
+  }
+  72%,
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pebble-boing {
+  0% {
+    transform: scale(1, 1);
+  }
+  35% {
+    transform: scale(calc(1 + var(--pebble-spring) * 0.28), calc(1 + var(--pebble-spring) * -0.1));
+  }
+  65% {
+    transform: scale(calc(1 + var(--pebble-spring) * -0.07), calc(1 + var(--pebble-spring) * 0.1));
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes pebble-hop {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  20% {
+    transform: translateY(calc(var(--pebble-spring) * 0.5px))
+      scale(calc(1 + var(--pebble-spring) * 0.14), calc(1 + var(--pebble-spring) * -0.15));
+  }
+  50% {
+    transform: translateY(calc(var(--pebble-spring) * -3px))
+      scale(calc(1 + var(--pebble-spring) * -0.1), calc(1 + var(--pebble-spring) * 0.13));
+  }
+  74% {
+    transform: translateY(calc(var(--pebble-spring) * 0.4px))
+      scale(calc(1 + var(--pebble-spring) * 0.1), calc(1 + var(--pebble-spring) * -0.1));
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-due {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  22% {
+    transform: translateY(calc(var(--pebble-spring) * 0.8px))
+      scale(calc(1 + var(--pebble-spring) * 0.25), calc(1 + var(--pebble-spring) * -0.25));
+  }
+  52% {
+    transform: translateY(calc(var(--pebble-spring) * -2.6px))
+      scale(calc(1 + var(--pebble-spring) * -0.18), calc(1 + var(--pebble-spring) * 0.2));
+  }
+  76% {
+    transform: translateY(calc(var(--pebble-spring) * 0.6px))
+      scale(calc(1 + var(--pebble-spring) * 0.12), calc(1 + var(--pebble-spring) * -0.1));
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-tip-over {
+  0% {
+    transform: rotate(0) scale(1, 1);
+  }
+  22% {
+    transform: rotate(calc(var(--pebble-spring) * -45deg))
+      scale(calc(1 + var(--pebble-spring) * -0.18), calc(1 + var(--pebble-spring) * -0.18));
+  }
+  62% {
+    transform: rotate(calc(180deg + var(--pebble-spring) * 39.6deg))
+      scale(calc(1 + var(--pebble-spring) * 0.16), calc(1 + var(--pebble-spring) * 0.16));
+  }
+  82% {
+    transform: rotate(calc(180deg + var(--pebble-spring) * -10.8deg))
+      scale(calc(1 + var(--pebble-spring) * -0.04), calc(1 + var(--pebble-spring) * -0.04));
+  }
+  100% {
+    transform: rotate(180deg) scale(1, 1);
+  }
+}
+
+@keyframes pebble-buzz {
+  0% {
+    transform: translateX(0) rotate(0);
+  }
+  14% {
+    transform: translateX(calc(var(--pebble-spring) * -1.4px))
+      rotate(calc(var(--pebble-spring) * -9deg));
+  }
+  28% {
+    transform: translateX(calc(var(--pebble-spring) * 1.4px))
+      rotate(calc(var(--pebble-spring) * 9deg));
+  }
+  42% {
+    transform: translateX(calc(var(--pebble-spring) * -1.2px))
+      rotate(calc(var(--pebble-spring) * -8deg));
+  }
+  56% {
+    transform: translateX(calc(var(--pebble-spring) * 1px))
+      rotate(calc(var(--pebble-spring) * 7deg));
+  }
+  74% {
+    transform: translateX(calc(var(--pebble-spring) * -0.5px))
+      rotate(calc(var(--pebble-spring) * -3deg));
+  }
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+}
+
+@keyframes pebble-lid-up {
+  0% {
+    transform: scale(1, 1);
+  }
+  28% {
+    transform: scale(
+      calc(1 + var(--pebble-spring) * 0.06),
+      max(0.1, 1 + var(--pebble-spring) * -0.45)
+    );
+  }
+  60% {
+    transform: scale(calc(1 + var(--pebble-spring) * -0.04), calc(1 + var(--pebble-spring) * 0.14));
+  }
+  80% {
+    transform: scale(1, calc(1 + var(--pebble-spring) * -0.04));
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes pebble-tilt {
+  0% {
+    transform: rotate(0) scale(1, 1);
+  }
+  20% {
+    transform: rotate(calc(var(--pebble-spring) * 12deg)) scale(1, 1);
+  }
+  58% {
+    transform: rotate(calc(var(--pebble-spring) * -96deg))
+      scale(calc(1 + var(--pebble-spring) * -0.1), calc(1 + var(--pebble-spring) * -0.1));
+  }
+  80% {
+    transform: rotate(calc(var(--pebble-spring) * 6deg)) scale(1, 1);
+  }
+  100% {
+    transform: rotate(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-prompt {
+  0% {
+    transform: translateX(0) scale(1, 1);
+  }
+  30% {
+    transform: translateX(calc(var(--pebble-spring) * -1.4px))
+      scale(calc(1 + var(--pebble-spring) * -0.18), calc(1 + var(--pebble-spring) * 0.12));
+  }
+  60% {
+    transform: translateX(calc(var(--pebble-spring) * 2.2px))
+      scale(calc(1 + var(--pebble-spring) * 0.24), calc(1 + var(--pebble-spring) * -0.16));
+  }
+  100% {
+    transform: translateX(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-blink {
+  0%,
+  50%,
+  100% {
+    opacity: 1;
+  }
+  25%,
+  75% {
+    opacity: 0;
+  }
+}
+
+@keyframes pebble-ripple {
+  0% {
+    transform: translateY(0) scaleY(1);
+  }
+  30% {
+    transform: translateY(calc(var(--pebble-spring) * 1.4px))
+      scaleY(max(0.1, 1 + var(--pebble-spring) * -0.3));
+  }
+  62% {
+    transform: translateY(calc(var(--pebble-spring) * -1.4px))
+      scaleY(calc(1 + var(--pebble-spring) * 0.2));
+  }
+  82% {
+    transform: translateY(calc(var(--pebble-spring) * 0.4px)) scaleY(1);
+  }
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes pebble-plug-in {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  30% {
+    transform: translateY(calc(var(--pebble-spring) * -3.4px))
+      scale(calc(1 + var(--pebble-spring) * -0.06), calc(1 + var(--pebble-spring) * 0.06));
+  }
+  55% {
+    transform: translateY(calc(var(--pebble-spring) * 2.2px))
+      scale(calc(1 + var(--pebble-spring) * 0.14), calc(1 + var(--pebble-spring) * -0.16));
+  }
+  76% {
+    transform: translateY(calc(var(--pebble-spring) * -0.6px)) scale(1, 1);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-press {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  35% {
+    transform: translateY(calc(var(--pebble-spring) * 1.4px))
+      scale(calc(1 + var(--pebble-spring) * 0.12), calc(1 + var(--pebble-spring) * -0.28));
+  }
+  68% {
+    transform: translateY(calc(var(--pebble-spring) * -0.6px))
+      scale(calc(1 + var(--pebble-spring) * -0.04), calc(1 + var(--pebble-spring) * 0.1));
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-insert {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  22% {
+    transform: translateY(calc(var(--pebble-spring) * -3.2px)) scale(1, 1);
+  }
+  58% {
+    transform: translateY(calc(var(--pebble-spring) * 1.8px))
+      scale(calc(1 + var(--pebble-spring) * 0.1), calc(1 + var(--pebble-spring) * -0.14));
+  }
+  80% {
+    transform: translateY(calc(var(--pebble-spring) * -0.4px)) scale(1, 1);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-wink {
+  0% {
+    transform: scale(1, 1);
+  }
+  25% {
+    transform: scale(
+      calc(1 + var(--pebble-spring) * 0.2),
+      max(0.1, 1 + var(--pebble-spring) * -0.88)
+    );
+  }
+  50% {
+    transform: scale(calc(1 + var(--pebble-spring) * -0.1), calc(1 + var(--pebble-spring) * 0.3));
+  }
+  75% {
+    transform: scale(1, calc(1 + var(--pebble-spring) * -0.1));
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes pebble-clap {
+  0% {
+    transform: rotate(0);
+  }
+  30% {
+    transform: rotate(calc(var(--pebble-spring) * -18deg));
+  }
+  55% {
+    transform: rotate(calc(var(--pebble-spring) * 10deg));
+  }
+  72% {
+    transform: rotate(calc(var(--pebble-spring) * -5deg));
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes pebble-groove {
+  0% {
+    transform: translateY(0) rotate(0) scale(1, 1);
+  }
+  18% {
+    transform: translateY(calc(var(--pebble-spring) * 0.6px))
+      rotate(calc(var(--pebble-spring) * -11deg))
+      scale(calc(1 + var(--pebble-spring) * 0.08), calc(1 + var(--pebble-spring) * -0.1));
+  }
+  42% {
+    transform: translateY(calc(var(--pebble-spring) * -2px))
+      rotate(calc(var(--pebble-spring) * 10deg))
+      scale(calc(1 + var(--pebble-spring) * -0.06), calc(1 + var(--pebble-spring) * 0.08));
+  }
+  66% {
+    transform: translateY(calc(var(--pebble-spring) * 0.4px))
+      rotate(calc(var(--pebble-spring) * -7deg))
+      scale(calc(1 + var(--pebble-spring) * 0.04), calc(1 + var(--pebble-spring) * -0.04));
+  }
+  84% {
+    transform: translateY(calc(var(--pebble-spring) * -0.8px))
+      rotate(calc(var(--pebble-spring) * 3deg)) scale(1, 1);
+  }
+  100% {
+    transform: translateY(0) rotate(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-flick {
+  0% {
+    transform: translate(0, 0) rotate(0);
+  }
+  20% {
+    transform: translate(calc(var(--pebble-spring) * -1px), calc(var(--pebble-spring) * 1px))
+      rotate(calc(var(--pebble-spring) * -3deg));
+  }
+  55% {
+    transform: translate(calc(var(--pebble-spring) * 2.4px), calc(var(--pebble-spring) * -2.6px))
+      rotate(calc(var(--pebble-spring) * 8deg));
+  }
+  80% {
+    transform: translate(calc(var(--pebble-spring) * -0.4px), calc(var(--pebble-spring) * 0.4px))
+      rotate(calc(var(--pebble-spring) * -2deg));
+  }
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+}
+
+@keyframes pebble-spread {
+  0% {
+    transform: scale(1, 1);
+  }
+  25% {
+    transform: scale(
+      max(0.1, 1 + var(--pebble-spring) * -0.3),
+      calc(1 + var(--pebble-spring) * 0.08)
+    );
+  }
+  60% {
+    transform: scale(calc(1 + var(--pebble-spring) * 0.34), calc(1 + var(--pebble-spring) * -0.1));
+  }
+  82% {
+    transform: scale(calc(1 + var(--pebble-spring) * -0.05), 1);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes pebble-peer {
+  0% {
+    transform: translate(0, 0) rotate(0) scale(1, 1);
+  }
+  22% {
+    transform: translate(calc(var(--pebble-spring) * -1.4px), calc(var(--pebble-spring) * -0.6px))
+      rotate(calc(var(--pebble-spring) * -10deg)) scale(1, 1);
+  }
+  50% {
+    transform: translate(calc(var(--pebble-spring) * 0.8px), calc(var(--pebble-spring) * -1.6px))
+      rotate(0) scale(calc(1 + var(--pebble-spring) * 0.2), calc(1 + var(--pebble-spring) * 0.2));
+  }
+  76% {
+    transform: translate(calc(var(--pebble-spring) * 1.2px), calc(var(--pebble-spring) * 0.8px))
+      rotate(calc(var(--pebble-spring) * 9deg)) scale(1, 1);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-zip {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  30% {
+    transform: translateY(calc(var(--pebble-spring) * -2.2px))
+      scale(max(0.1, 1 + var(--pebble-spring) * -0.3), max(0.1, 1 + var(--pebble-spring) * -0.3));
+  }
+  64% {
+    transform: translateY(calc(var(--pebble-spring) * 1.2px))
+      scale(calc(1 + var(--pebble-spring) * 0.24), calc(1 + var(--pebble-spring) * 0.24));
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-gape {
+  0% {
+    transform: skewX(0) scaleY(1);
+  }
+  20% {
+    transform: skewX(calc(var(--pebble-spring) * 4deg)) scaleY(calc(1 + var(--pebble-spring) * 0.1));
+  }
+  55% {
+    transform: skewX(calc(var(--pebble-spring) * -14deg))
+      scaleY(calc(1 + var(--pebble-spring) * -0.26));
+  }
+  80% {
+    transform: skewX(calc(var(--pebble-spring) * 4deg))
+      scaleY(calc(1 + var(--pebble-spring) * 0.04));
+  }
+  100% {
+    transform: skewX(0) scaleY(1);
+  }
+}
+
+@keyframes pebble-peel {
+  0% {
+    transform: rotate(0) scale(1, 1);
+  }
+  24% {
+    transform: rotate(0)
+      scale(calc(1 + var(--pebble-spring) * 0.18), calc(1 + var(--pebble-spring) * 0.18));
+  }
+  56% {
+    transform: rotate(calc(var(--pebble-spring) * -12deg))
+      scale(max(0.1, 1 + var(--pebble-spring) * -0.3), max(0.1, 1 + var(--pebble-spring) * -0.3));
+  }
+  80% {
+    transform: rotate(calc(var(--pebble-spring) * 4deg))
+      scale(calc(1 + var(--pebble-spring) * 0.08), calc(1 + var(--pebble-spring) * 0.08));
+  }
+  100% {
+    transform: rotate(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-jiggle {
+  0% {
+    transform: translateX(0);
+  }
+  22% {
+    transform: translateX(calc(var(--pebble-spring) * -1.6px));
+  }
+  44% {
+    transform: translateX(calc(var(--pebble-spring) * 1.4px));
+  }
+  66% {
+    transform: translateX(calc(var(--pebble-spring) * -0.9px));
+  }
+  84% {
+    transform: translateX(calc(var(--pebble-spring) * 0.4px));
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes pebble-fan-high {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  20% {
+    transform: translateY(calc(var(--pebble-spring) * 0.7px))
+      scale(calc(1 + var(--pebble-spring) * 0.06), calc(1 + var(--pebble-spring) * -0.08));
+  }
+  55% {
+    transform: translateY(calc(var(--pebble-spring) * -2.8px))
+      scale(calc(1 + var(--pebble-spring) * -0.04), calc(1 + var(--pebble-spring) * 0.04));
+  }
+  80% {
+    transform: translateY(calc(var(--pebble-spring) * 0.336px)) scale(1, 1);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-fan-mid {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  20% {
+    transform: translateY(calc(var(--pebble-spring) * 0.4px))
+      scale(calc(1 + var(--pebble-spring) * 0.06), calc(1 + var(--pebble-spring) * -0.08));
+  }
+  55% {
+    transform: translateY(calc(var(--pebble-spring) * -1.6px))
+      scale(calc(1 + var(--pebble-spring) * -0.04), calc(1 + var(--pebble-spring) * 0.04));
+  }
+  80% {
+    transform: translateY(calc(var(--pebble-spring) * 0.192px)) scale(1, 1);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-swing-left {
+  0% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(calc(var(--pebble-spring) * 5.6deg));
+  }
+  55% {
+    transform: rotate(calc(var(--pebble-spring) * -14deg));
+  }
+  80% {
+    transform: rotate(calc(var(--pebble-spring) * 3.5deg));
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes pebble-swing-right {
+  0% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(calc(var(--pebble-spring) * -5.6deg));
+  }
+  55% {
+    transform: rotate(calc(var(--pebble-spring) * 14deg));
+  }
+  80% {
+    transform: rotate(calc(var(--pebble-spring) * -3.5deg));
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes pebble-lid-off {
+  0% {
+    transform: translateY(0) rotate(0) scale(1, 1);
+  }
+  22% {
+    transform: translateY(calc(var(--pebble-spring) * 0.8px)) rotate(0)
+      scale(calc(1 + var(--pebble-spring) * 0.08), calc(1 + var(--pebble-spring) * -0.16));
+  }
+  54% {
+    transform: translateY(calc(var(--pebble-spring) * -3px))
+      rotate(calc(var(--pebble-spring) * -9deg)) scale(1, 1);
+  }
+  78% {
+    transform: translateY(calc(var(--pebble-spring) * 0.4px))
+      rotate(calc(var(--pebble-spring) * 3deg)) scale(1, 1);
+  }
+  100% {
+    transform: translateY(0) rotate(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-envelope {
+  0% {
+    transform: scaleY(1);
+  }
+  24% {
+    transform: scaleY(max(0.1, 1 + var(--pebble-spring) * -0.7));
+  }
+  52% {
+    transform: scaleY(max(0.1, 1 + var(--pebble-spring) * -1.55));
+  }
+  76% {
+    transform: scaleY(calc(1 + var(--pebble-spring) * 0.2));
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes pebble-drift {
+  0% {
+    transform: translate(0, 0) rotate(0);
+  }
+  20% {
+    transform: translate(calc(var(--pebble-spring) * 0.8px), calc(var(--pebble-spring) * -2.4px))
+      rotate(calc(var(--pebble-spring) * 7deg));
+  }
+  44% {
+    transform: translate(calc(var(--pebble-spring) * -1.4px), calc(var(--pebble-spring) * -1.5px))
+      rotate(calc(var(--pebble-spring) * -13deg));
+  }
+  66% {
+    transform: translate(calc(var(--pebble-spring) * 1px), calc(var(--pebble-spring) * -0.6px))
+      rotate(calc(var(--pebble-spring) * 8deg));
+  }
+  84% {
+    transform: translate(calc(var(--pebble-spring) * -0.4px), 0)
+      rotate(calc(var(--pebble-spring) * -3deg));
+  }
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+}
+
+@keyframes pebble-lean {
+  0% {
+    transform: skewX(0);
+  }
+  22% {
+    transform: skewX(calc(var(--pebble-spring) * 10deg));
+  }
+  52% {
+    transform: skewX(calc(var(--pebble-spring) * -16deg));
+  }
+  76% {
+    transform: skewX(calc(var(--pebble-spring) * 6deg));
+  }
+  100% {
+    transform: skewX(0);
+  }
+}
+
+@keyframes pebble-wiggle {
+  0% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(calc(var(--pebble-spring) * -1.8px));
+  }
+  40% {
+    transform: translateX(calc(var(--pebble-spring) * 1.8px));
+  }
+  62% {
+    transform: translateX(calc(var(--pebble-spring) * -1.1px));
+  }
+  82% {
+    transform: translateX(calc(var(--pebble-spring) * 0.5px));
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes pebble-louder {
+  0% {
+    transform: scale(1, 1);
+  }
+  25% {
+    transform: scale(
+      calc(1 + var(--pebble-spring) * -0.18),
+      calc(1 + var(--pebble-spring) * -0.18)
+    );
+  }
+  58% {
+    transform: scale(calc(1 + var(--pebble-spring) * 0.18), calc(1 + var(--pebble-spring) * 0.18));
+  }
+  80% {
+    transform: scale(
+      calc(1 + var(--pebble-spring) * -0.03),
+      calc(1 + var(--pebble-spring) * -0.03)
+    );
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes pebble-gather {
+  0% {
+    transform: scale(1, 1);
+  }
+  24% {
+    transform: scale(calc(1 + var(--pebble-spring) * 0.14), calc(1 + var(--pebble-spring) * 0.14));
+  }
+  58% {
+    transform: scale(
+      calc(1 + var(--pebble-spring) * -0.22),
+      calc(1 + var(--pebble-spring) * -0.22)
+    );
+  }
+  80% {
+    transform: scale(calc(1 + var(--pebble-spring) * 0.05), calc(1 + var(--pebble-spring) * 0.05));
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes pebble-widen {
+  0% {
+    transform: scale(1, 1);
+  }
+  24% {
+    transform: scale(
+      calc(1 + var(--pebble-spring) * -0.18),
+      calc(1 + var(--pebble-spring) * -0.18)
+    );
+  }
+  58% {
+    transform: scale(calc(1 + var(--pebble-spring) * 0.18), calc(1 + var(--pebble-spring) * 0.18));
+  }
+  80% {
+    transform: scale(
+      calc(1 + var(--pebble-spring) * -0.04),
+      calc(1 + var(--pebble-spring) * -0.04)
+    );
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes pebble-tumble {
+  0% {
+    transform: rotate(0) scale(1, 1);
+  }
+  25% {
+    transform: rotate(calc(var(--pebble-spring) * -10deg))
+      scale(calc(1 + var(--pebble-spring) * -0.15), calc(1 + var(--pebble-spring) * -0.15));
+  }
+  58% {
+    transform: rotate(calc(var(--pebble-spring) * 16deg))
+      scale(calc(1 + var(--pebble-spring) * 0.15), calc(1 + var(--pebble-spring) * 0.15));
+  }
+  80% {
+    transform: rotate(calc(var(--pebble-spring) * -4deg)) scale(1, 1);
+  }
+  100% {
+    transform: rotate(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-stretch-y {
+  0% {
+    transform: scale(1, 1);
+  }
+  25% {
+    transform: scale(
+      calc(1 + var(--pebble-spring) * 0.12),
+      max(0.1, 1 + var(--pebble-spring) * -0.3)
+    );
+  }
+  58% {
+    transform: scale(calc(1 + var(--pebble-spring) * -0.14), calc(1 + var(--pebble-spring) * 0.22));
+  }
+  80% {
+    transform: scale(calc(1 + var(--pebble-spring) * 0.04), calc(1 + var(--pebble-spring) * -0.05));
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes pebble-turn-90 {
+  0% {
+    transform: rotate(0) scale(1, 1);
+  }
+  22% {
+    transform: rotate(calc(var(--pebble-spring) * -22.5deg))
+      scale(calc(1 + var(--pebble-spring) * -0.18), calc(1 + var(--pebble-spring) * -0.18));
+  }
+  62% {
+    transform: rotate(calc(90deg + var(--pebble-spring) * 19.8deg))
+      scale(calc(1 + var(--pebble-spring) * 0.16), calc(1 + var(--pebble-spring) * 0.16));
+  }
+  82% {
+    transform: rotate(calc(90deg + var(--pebble-spring) * -5.4deg))
+      scale(calc(1 + var(--pebble-spring) * -0.04), calc(1 + var(--pebble-spring) * -0.04));
+  }
+  100% {
+    transform: rotate(90deg) scale(1, 1);
+  }
+}
+
+@keyframes pebble-zoom-in {
+  0% {
+    transform: rotate(0) scale(1, 1);
+  }
+  22% {
+    transform: rotate(calc(var(--pebble-spring) * -6deg))
+      scale(calc(1 + var(--pebble-spring) * -0.22), calc(1 + var(--pebble-spring) * -0.22));
+  }
+  58% {
+    transform: rotate(calc(var(--pebble-spring) * 5deg))
+      scale(calc(1 + var(--pebble-spring) * 0.22), calc(1 + var(--pebble-spring) * 0.22));
+  }
+  80% {
+    transform: rotate(0)
+      scale(calc(1 + var(--pebble-spring) * -0.055), calc(1 + var(--pebble-spring) * -0.055));
+  }
+  100% {
+    transform: rotate(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-zoom-out {
+  0% {
+    transform: rotate(0) scale(1, 1);
+  }
+  22% {
+    transform: rotate(calc(var(--pebble-spring) * -6deg))
+      scale(calc(1 + var(--pebble-spring) * 0.24), calc(1 + var(--pebble-spring) * 0.24));
+  }
+  58% {
+    transform: rotate(calc(var(--pebble-spring) * 5deg))
+      scale(calc(1 + var(--pebble-spring) * -0.24), calc(1 + var(--pebble-spring) * -0.24));
+  }
+  80% {
+    transform: rotate(0)
+      scale(calc(1 + var(--pebble-spring) * 0.06), calc(1 + var(--pebble-spring) * 0.06));
+  }
+  100% {
+    transform: rotate(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-squeeze {
+  0% {
+    transform: scaleX(1);
+  }
+  25% {
+    transform: scaleX(calc(1 + var(--pebble-spring) * 0.18));
+  }
+  60% {
+    transform: scaleX(calc(1 + var(--pebble-spring) * -0.22));
+  }
+  80% {
+    transform: scaleX(calc(1 + var(--pebble-spring) * 0.07));
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pebble-dash-left {
+  0% {
+    transform: translateX(0) scale(1, 1);
+  }
+  25% {
+    transform: translateX(calc(var(--pebble-spring) * 2.2px))
+      scale(calc(1 + var(--pebble-spring) * -0.26), calc(1 + var(--pebble-spring) * 0.16));
+  }
+  60% {
+    transform: translateX(calc(-1.4px + var(--pebble-spring) * -2.2px))
+      scale(calc(1 + var(--pebble-spring) * 0.38), calc(1 + var(--pebble-spring) * -0.22));
+  }
+  82% {
+    transform: translateX(calc(-1.4px + var(--pebble-spring) * 0.6px))
+      scale(calc(1 + var(--pebble-spring) * -0.06), calc(1 + var(--pebble-spring) * 0.05));
+  }
+  100% {
+    transform: translateX(-1.4px) scale(1, 1);
+  }
+}
+
+@keyframes pebble-drop-column {
+  0% {
+    transform: scaleY(1);
+  }
+  24% {
+    transform: scaleY(max(0.1, 1 + var(--pebble-spring) * -0.45));
+  }
+  58% {
+    transform: scaleY(calc(1 + var(--pebble-spring) * 0.12));
+  }
+  80% {
+    transform: scaleY(calc(1 + var(--pebble-spring) * -0.06));
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes pebble-arrive-left {
+  0% {
+    transform: translateX(0) scale(1, 1);
+  }
+  24% {
+    transform: translateX(calc(var(--pebble-spring) * -5px))
+      scale(max(0.1, 1 + var(--pebble-spring) * -0.4), max(0.1, 1 + var(--pebble-spring) * -0.4));
+  }
+  60% {
+    transform: translateX(calc(var(--pebble-spring) * 1.8px))
+      scale(calc(1 + var(--pebble-spring) * 0.16), calc(1 + var(--pebble-spring) * 0.16));
+  }
+  82% {
+    transform: translateX(calc(var(--pebble-spring) * -0.6px))
+      scale(calc(1 + var(--pebble-spring) * -0.04), calc(1 + var(--pebble-spring) * -0.04));
+  }
+  100% {
+    transform: translateX(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-arrive-right {
+  0% {
+    transform: translateX(0) scale(1, 1);
+  }
+  24% {
+    transform: translateX(calc(var(--pebble-spring) * 5px))
+      scale(max(0.1, 1 + var(--pebble-spring) * -0.4), max(0.1, 1 + var(--pebble-spring) * -0.4));
+  }
+  60% {
+    transform: translateX(calc(var(--pebble-spring) * -1.8px))
+      scale(calc(1 + var(--pebble-spring) * 0.16), calc(1 + var(--pebble-spring) * 0.16));
+  }
+  82% {
+    transform: translateX(calc(var(--pebble-spring) * 0.6px))
+      scale(calc(1 + var(--pebble-spring) * -0.04), calc(1 + var(--pebble-spring) * -0.04));
+  }
+  100% {
+    transform: translateX(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-arrive-up {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  24% {
+    transform: translateY(calc(var(--pebble-spring) * -5px))
+      scale(max(0.1, 1 + var(--pebble-spring) * -0.4), max(0.1, 1 + var(--pebble-spring) * -0.4));
+  }
+  60% {
+    transform: translateY(calc(var(--pebble-spring) * 1.8px))
+      scale(calc(1 + var(--pebble-spring) * 0.16), calc(1 + var(--pebble-spring) * 0.16));
+  }
+  82% {
+    transform: translateY(calc(var(--pebble-spring) * -0.6px))
+      scale(calc(1 + var(--pebble-spring) * -0.04), calc(1 + var(--pebble-spring) * -0.04));
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-arrive-down {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  24% {
+    transform: translateY(calc(var(--pebble-spring) * 5px))
+      scale(max(0.1, 1 + var(--pebble-spring) * -0.4), max(0.1, 1 + var(--pebble-spring) * -0.4));
+  }
+  60% {
+    transform: translateY(calc(var(--pebble-spring) * -1.8px))
+      scale(calc(1 + var(--pebble-spring) * 0.16), calc(1 + var(--pebble-spring) * 0.16));
+  }
+  82% {
+    transform: translateY(calc(var(--pebble-spring) * 0.6px))
+      scale(calc(1 + var(--pebble-spring) * -0.04), calc(1 + var(--pebble-spring) * -0.04));
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-alarm {
+  0% {
+    transform: translateY(0) rotate(0) scale(1, 1);
+  }
+  20% {
+    transform: translateY(calc(var(--pebble-spring) * 0.8px)) rotate(0)
+      scale(calc(1 + var(--pebble-spring) * 0.22), calc(1 + var(--pebble-spring) * -0.22));
+  }
+  48% {
+    transform: translateY(calc(var(--pebble-spring) * -2.2px))
+      rotate(calc(var(--pebble-spring) * -10deg))
+      scale(calc(1 + var(--pebble-spring) * -0.14), calc(1 + var(--pebble-spring) * 0.18));
+  }
+  70% {
+    transform: translateY(calc(var(--pebble-spring) * 0.2px))
+      rotate(calc(var(--pebble-spring) * 8deg)) scale(1, 1);
+  }
+  100% {
+    transform: translateY(0) rotate(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-nod {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  25% {
+    transform: translateY(calc(var(--pebble-spring) * -1.8px)) scale(1, 1);
+  }
+  55% {
+    transform: translateY(calc(var(--pebble-spring) * 1.4px))
+      scale(calc(1 + var(--pebble-spring) * 0.08), calc(1 + var(--pebble-spring) * -0.1));
+  }
+  80% {
+    transform: translateY(calc(var(--pebble-spring) * -0.5px)) scale(1, 1);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-funnel {
+  0% {
+    transform: rotate(0) scale(1, 1);
+  }
+  22% {
+    transform: rotate(0)
+      scale(calc(1 + var(--pebble-spring) * 0.16), calc(1 + var(--pebble-spring) * -0.16));
+  }
+  48% {
+    transform: rotate(calc(var(--pebble-spring) * -8deg))
+      scale(calc(1 + var(--pebble-spring) * -0.14), calc(1 + var(--pebble-spring) * 0.12));
+  }
+  72% {
+    transform: rotate(calc(var(--pebble-spring) * 6deg))
+      scale(calc(1 + var(--pebble-spring) * 0.05), calc(1 + var(--pebble-spring) * -0.04));
+  }
+  100% {
+    transform: rotate(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-dangle {
+  0% {
+    transform: rotate(0);
+  }
+  18% {
+    transform: rotate(calc(var(--pebble-spring) * 20deg));
+  }
+  42% {
+    transform: rotate(calc(var(--pebble-spring) * -14deg));
+  }
+  64% {
+    transform: rotate(calc(var(--pebble-spring) * 9deg));
+  }
+  82% {
+    transform: rotate(calc(var(--pebble-spring) * -4deg));
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes pebble-turn-72 {
+  0% {
+    transform: rotate(0) scale(1, 1);
+  }
+  22% {
+    transform: rotate(calc(var(--pebble-spring) * -18deg))
+      scale(calc(1 + var(--pebble-spring) * -0.18), calc(1 + var(--pebble-spring) * -0.18));
+  }
+  62% {
+    transform: rotate(calc(72deg + var(--pebble-spring) * 15.84deg))
+      scale(calc(1 + var(--pebble-spring) * 0.16), calc(1 + var(--pebble-spring) * 0.16));
+  }
+  82% {
+    transform: rotate(calc(72deg + var(--pebble-spring) * -4.32deg))
+      scale(calc(1 + var(--pebble-spring) * -0.04), calc(1 + var(--pebble-spring) * -0.04));
+  }
+  100% {
+    transform: rotate(72deg) scale(1, 1);
+  }
+}
+
+@keyframes pebble-beat {
+  0% {
+    transform: scale(1, 1);
+  }
+  14% {
+    transform: scale(calc(1 + var(--pebble-spring) * 0.24), calc(1 + var(--pebble-spring) * 0.24));
+  }
+  28% {
+    transform: scale(
+      calc(1 + var(--pebble-spring) * -0.08),
+      calc(1 + var(--pebble-spring) * -0.08)
+    );
+  }
+  46% {
+    transform: scale(calc(1 + var(--pebble-spring) * 0.2), calc(1 + var(--pebble-spring) * 0.2));
+  }
+  66% {
+    transform: scale(
+      calc(1 + var(--pebble-spring) * -0.04),
+      calc(1 + var(--pebble-spring) * -0.04)
+    );
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes pebble-flag {
+  0% {
+    transform: skewY(0) scaleX(1);
+  }
+  22% {
+    transform: skewY(calc(var(--pebble-spring) * 9deg))
+      scaleX(calc(1 + var(--pebble-spring) * -0.1));
+  }
+  46% {
+    transform: skewY(calc(var(--pebble-spring) * -8deg))
+      scaleX(calc(1 + var(--pebble-spring) * 0.06));
+  }
+  70% {
+    transform: skewY(calc(var(--pebble-spring) * 5deg))
+      scaleX(calc(1 + var(--pebble-spring) * -0.04));
+  }
+  100% {
+    transform: skewY(0) scaleX(1);
+  }
+}
+
+@keyframes pebble-ring {
+  0% {
+    transform: rotate(0);
+  }
+  16% {
+    transform: rotate(calc(var(--pebble-spring) * 20deg));
+  }
+  34% {
+    transform: rotate(calc(var(--pebble-spring) * -18deg));
+  }
+  52% {
+    transform: rotate(calc(var(--pebble-spring) * 13deg));
+  }
+  70% {
+    transform: rotate(calc(var(--pebble-spring) * -8deg));
+  }
+  85% {
+    transform: rotate(calc(var(--pebble-spring) * 4deg));
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes pebble-clapper {
+  0%,
+  8% {
+    transform: translateX(0);
+  }
+  24% {
+    transform: translateX(calc(var(--pebble-spring) * -3.6px));
+  }
+  42% {
+    transform: translateX(calc(var(--pebble-spring) * 3.4px));
+  }
+  60% {
+    transform: translateX(calc(var(--pebble-spring) * -2.4px));
+  }
+  78% {
+    transform: translateX(calc(var(--pebble-spring) * 1.4px));
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes pebble-zap {
+  0% {
+    transform: translate(0, 0) rotate(0) scale(1, 1);
+  }
+  20% {
+    transform: translate(0, calc(var(--pebble-spring) * -3.4px)) rotate(0)
+      scale(calc(1 + var(--pebble-spring) * -0.16), calc(1 + var(--pebble-spring) * 0.14));
+  }
+  46% {
+    transform: translate(0, calc(var(--pebble-spring) * 1.8px)) rotate(0)
+      scale(calc(1 + var(--pebble-spring) * 0.2), calc(1 + var(--pebble-spring) * -0.16));
+  }
+  64% {
+    transform: translate(calc(var(--pebble-spring) * -1.2px), 0)
+      rotate(calc(var(--pebble-spring) * -6deg)) scale(1, 1);
+  }
+  80% {
+    transform: translate(calc(var(--pebble-spring) * 0.9px), 0)
+      rotate(calc(var(--pebble-spring) * 5deg)) scale(1, 1);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-shackle {
+  0% {
+    transform: translateY(0) scaleY(1);
+  }
+  30% {
+    transform: translateY(calc(var(--pebble-spring) * -2.8px))
+      scaleY(calc(1 + var(--pebble-spring) * 0.08));
+  }
+  58% {
+    transform: translateY(calc(var(--pebble-spring) * 1.6px))
+      scaleY(calc(1 + var(--pebble-spring) * -0.1));
+  }
+  80% {
+    transform: translateY(calc(var(--pebble-spring) * -0.5px)) scaleY(1);
+  }
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes pebble-unshackle {
+  0% {
+    transform: translateY(0) rotate(0);
+  }
+  24% {
+    transform: translateY(calc(var(--pebble-spring) * 0.8px)) rotate(0);
+  }
+  54% {
+    transform: translateY(calc(var(--pebble-spring) * -1.8px))
+      rotate(calc(var(--pebble-spring) * -26deg));
+  }
+  78% {
+    transform: translateY(0) rotate(calc(var(--pebble-spring) * 6deg));
+  }
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+}
+
+@keyframes pebble-key {
+  0% {
+    transform: rotate(0) scale(1, 1);
+  }
+  22% {
+    transform: rotate(calc(var(--pebble-spring) * 24deg)) scale(1, 1);
+  }
+  50% {
+    transform: rotate(calc(var(--pebble-spring) * -46deg))
+      scale(calc(1 + var(--pebble-spring) * 0.08), calc(1 + var(--pebble-spring) * 0.08));
+  }
+  74% {
+    transform: rotate(calc(var(--pebble-spring) * 12deg)) scale(1, 1);
+  }
+  100% {
+    transform: rotate(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-swatch {
+  0% {
+    transform: rotate(0);
+  }
+  22% {
+    transform: rotate(calc(var(--pebble-spring) * -8deg));
+  }
+  56% {
+    transform: rotate(calc(var(--pebble-spring) * 17deg));
+  }
+  80% {
+    transform: rotate(calc(var(--pebble-spring) * -3deg));
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes pebble-twinkle {
+  0% {
+    transform: rotate(0) scale(1, 1);
+  }
+  25% {
+    transform: rotate(calc(var(--pebble-spring) * -30deg))
+      scale(max(0.1, 1 + var(--pebble-spring) * -0.65), max(0.1, 1 + var(--pebble-spring) * -0.65));
+  }
+  60% {
+    transform: rotate(calc(var(--pebble-spring) * 35deg))
+      scale(calc(1 + var(--pebble-spring) * 0.35), calc(1 + var(--pebble-spring) * 0.35));
+  }
+  80% {
+    transform: rotate(calc(var(--pebble-spring) * -8deg))
+      scale(calc(1 + var(--pebble-spring) * -0.08), calc(1 + var(--pebble-spring) * -0.08));
+  }
+  100% {
+    transform: rotate(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-recoil {
+  0% {
+    transform: translate(0, 0) scale(1, 1);
+  }
+  24% {
+    transform: translate(calc(var(--pebble-spring) * 1.2px), calc(var(--pebble-spring) * -1.2px))
+      scale(calc(1 + var(--pebble-spring) * 0.1), calc(1 + var(--pebble-spring) * -0.08));
+  }
+  52% {
+    transform: translate(calc(var(--pebble-spring) * -2px), calc(var(--pebble-spring) * 2px))
+      scale(calc(1 + var(--pebble-spring) * -0.1), calc(1 + var(--pebble-spring) * 0.08));
+  }
+  78% {
+    transform: translate(calc(var(--pebble-spring) * 0.5px), calc(var(--pebble-spring) * -0.5px))
+      scale(1, 1);
+  }
+  100% {
+    transform: translate(0, 0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-burst-a {
+  0% {
+    transform: translate(0, 0) scale(1, 1);
+  }
+  20% {
+    transform: translate(calc(var(--pebble-spring) * -1.04px), calc(var(--pebble-spring) * -0.48px))
+      scale(max(0.1, 1 + var(--pebble-spring) * -0.6), max(0.1, 1 + var(--pebble-spring) * -0.6));
+  }
+  55% {
+    transform: translate(calc(var(--pebble-spring) * 2.6px), calc(var(--pebble-spring) * 1.2px))
+      scale(calc(1 + var(--pebble-spring) * 0.3), calc(1 + var(--pebble-spring) * 0.3));
+  }
+  80% {
+    transform: translate(calc(var(--pebble-spring) * 0.52px), calc(var(--pebble-spring) * 0.24px))
+      scale(calc(1 + var(--pebble-spring) * -0.06), calc(1 + var(--pebble-spring) * -0.06));
+  }
+  100% {
+    transform: translate(0, 0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-burst-b {
+  0% {
+    transform: translate(0, 0) scale(1, 1);
+  }
+  20% {
+    transform: translate(calc(var(--pebble-spring) * 0.24px), calc(var(--pebble-spring) * 0.96px))
+      scale(max(0.1, 1 + var(--pebble-spring) * -0.6), max(0.1, 1 + var(--pebble-spring) * -0.6));
+  }
+  55% {
+    transform: translate(calc(var(--pebble-spring) * -0.6px), calc(var(--pebble-spring) * -2.4px))
+      scale(calc(1 + var(--pebble-spring) * 0.3), calc(1 + var(--pebble-spring) * 0.3));
+  }
+  80% {
+    transform: translate(calc(var(--pebble-spring) * -0.12px), calc(var(--pebble-spring) * -0.48px))
+      scale(calc(1 + var(--pebble-spring) * -0.06), calc(1 + var(--pebble-spring) * -0.06));
+  }
+  100% {
+    transform: translate(0, 0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-burst-c {
+  0% {
+    transform: translate(0, 0) scale(1, 1);
+  }
+  20% {
+    transform: translate(calc(var(--pebble-spring) * -0.8px), calc(var(--pebble-spring) * 0.8px))
+      scale(max(0.1, 1 + var(--pebble-spring) * -0.6), max(0.1, 1 + var(--pebble-spring) * -0.6));
+  }
+  55% {
+    transform: translate(calc(var(--pebble-spring) * 2px), calc(var(--pebble-spring) * -2px))
+      scale(calc(1 + var(--pebble-spring) * 0.3), calc(1 + var(--pebble-spring) * 0.3));
+  }
+  80% {
+    transform: translate(calc(var(--pebble-spring) * 0.4px), calc(var(--pebble-spring) * -0.4px))
+      scale(calc(1 + var(--pebble-spring) * -0.06), calc(1 + var(--pebble-spring) * -0.06));
+  }
+  100% {
+    transform: translate(0, 0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-handles {
+  0%,
+  20% {
+    transform: scale(1, 1);
+  }
+  52% {
+    transform: scale(calc(1 + var(--pebble-spring) * 0.2), calc(1 + var(--pebble-spring) * -0.1));
+  }
+  76% {
+    transform: scale(calc(1 + var(--pebble-spring) * -0.05), 1);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes pebble-rub {
+  0% {
+    transform: translate(0, 0);
+  }
+  18% {
+    transform: translate(calc(var(--pebble-spring) * -3.4px), calc(var(--pebble-spring) * 0.4px));
+  }
+  38% {
+    transform: translate(calc(var(--pebble-spring) * 2.6px), 0);
+  }
+  58% {
+    transform: translate(calc(var(--pebble-spring) * -2.6px), calc(var(--pebble-spring) * 0.4px));
+  }
+  78% {
+    transform: translate(calc(var(--pebble-spring) * 1.4px), 0);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes pebble-trail {
+  0% {
+    transform: scaleX(1);
+  }
+  25% {
+    transform: scaleX(max(0.1, 1 + var(--pebble-spring) * -0.9));
+  }
+  70% {
+    transform: scaleX(calc(1 + var(--pebble-spring) * 0.12));
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pebble-sweep {
+  0% {
+    transform: translateX(0) rotate(0);
+  }
+  25% {
+    transform: translateX(calc(var(--pebble-spring) * -4px)) rotate(0);
+  }
+  62% {
+    transform: translateX(calc(var(--pebble-spring) * 4px))
+      rotate(calc(var(--pebble-spring) * 6deg));
+  }
+  84% {
+    transform: translateX(calc(var(--pebble-spring) * -0.8px)) rotate(0);
+  }
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+}
+
+@keyframes pebble-blare {
+  0% {
+    transform: translateX(0) scaleY(1);
+  }
+  25% {
+    transform: translateX(calc(var(--pebble-spring) * -1.2px))
+      scaleY(max(0.1, 1 + var(--pebble-spring) * -0.6));
+  }
+  55% {
+    transform: translateX(calc(var(--pebble-spring) * 1.2px))
+      scaleY(calc(1 + var(--pebble-spring) * 0.5));
+  }
+  78% {
+    transform: translateX(0) scaleY(calc(1 + var(--pebble-spring) * -0.14));
+  }
+  100% {
+    transform: translateX(0) scaleY(1);
+  }
+}
+
+@keyframes pebble-peek {
+  0% {
+    transform: translate(0, 0) scale(1, 1);
+  }
+  28% {
+    transform: translate(calc(var(--pebble-spring) * -2px), calc(var(--pebble-spring) * 0.4px))
+      scale(calc(1 + var(--pebble-spring) * -0.08), calc(1 + var(--pebble-spring) * -0.08));
+  }
+  62% {
+    transform: translate(
+        calc(1.6px + var(--pebble-spring) * 1.6px),
+        calc(var(--pebble-spring) * -1.6px)
+      )
+      scale(calc(1 + var(--pebble-spring) * 0.1), calc(1 + var(--pebble-spring) * 0.1));
+  }
+  100% {
+    transform: translate(1.6px, 0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-click {
+  0% {
+    transform: translate(0, 0) rotate(0) scale(1, 1);
+  }
+  28% {
+    transform: translate(calc(var(--pebble-spring) * -2.2px), calc(var(--pebble-spring) * 1.4px))
+      rotate(calc(var(--pebble-spring) * -16deg))
+      scale(calc(1 + var(--pebble-spring) * -0.08), calc(1 + var(--pebble-spring) * -0.08));
+  }
+  56% {
+    transform: translate(calc(var(--pebble-spring) * 1.2px), calc(var(--pebble-spring) * -0.8px))
+      rotate(calc(var(--pebble-spring) * 9deg))
+      scale(calc(1 + var(--pebble-spring) * 0.1), calc(1 + var(--pebble-spring) * 0.1));
+  }
+  76% {
+    transform: translate(0, 0) rotate(calc(var(--pebble-spring) * -3deg)) scale(1, 1);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-wave-up {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  20% {
+    transform: translateY(calc(var(--pebble-spring) * 0.9px))
+      scale(calc(1 + var(--pebble-spring) * 0.34), max(0.1, 1 + var(--pebble-spring) * -0.32));
+  }
+  50% {
+    transform: translateY(calc(var(--pebble-spring) * -4.6px))
+      scale(calc(1 + var(--pebble-spring) * -0.2), calc(1 + var(--pebble-spring) * 0.24));
+  }
+  75% {
+    transform: translateY(calc(var(--pebble-spring) * 0.54px))
+      scale(calc(1 + var(--pebble-spring) * 0.26), calc(1 + var(--pebble-spring) * -0.24));
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-wave-side {
+  0% {
+    transform: translateX(0) scale(1, 1);
+  }
+  20% {
+    transform: translateX(calc(var(--pebble-spring) * -0.9px))
+      scale(max(0.1, 1 + var(--pebble-spring) * -0.32), calc(1 + var(--pebble-spring) * 0.34));
+  }
+  50% {
+    transform: translateX(calc(var(--pebble-spring) * 4.6px))
+      scale(calc(1 + var(--pebble-spring) * 0.24), calc(1 + var(--pebble-spring) * -0.2));
+  }
+  75% {
+    transform: translateX(calc(var(--pebble-spring) * -0.54px))
+      scale(calc(1 + var(--pebble-spring) * -0.24), calc(1 + var(--pebble-spring) * 0.26));
+  }
+  100% {
+    transform: translateX(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-grip-left {
+  0% {
+    transform: translateX(0) scale(1, 1);
+  }
+  25% {
+    transform: translateX(calc(var(--pebble-spring) * 1.2px))
+      scale(calc(1 + var(--pebble-spring) * -0.18), calc(1 + var(--pebble-spring) * 0.08));
+  }
+  60% {
+    transform: translateX(calc(-1.4px + var(--pebble-spring) * -1.4px))
+      scale(calc(1 + var(--pebble-spring) * 0.2), calc(1 + var(--pebble-spring) * -0.08));
+  }
+  100% {
+    transform: translateX(-1.4px) scale(1, 1);
+  }
+}
+
+@keyframes pebble-grip-right {
+  0% {
+    transform: translateX(0) scale(1, 1);
+  }
+  25% {
+    transform: translateX(calc(var(--pebble-spring) * -1.2px))
+      scale(calc(1 + var(--pebble-spring) * -0.18), calc(1 + var(--pebble-spring) * 0.08));
+  }
+  60% {
+    transform: translateX(calc(1.4px + var(--pebble-spring) * 1.4px))
+      scale(calc(1 + var(--pebble-spring) * 0.2), calc(1 + var(--pebble-spring) * -0.08));
+  }
+  100% {
+    transform: translateX(1.4px) scale(1, 1);
+  }
+}
+
+@keyframes pebble-shoot {
+  0% {
+    transform: translate(0, 0) scale(1, 1);
+  }
+  30% {
+    transform: translate(calc(var(--pebble-spring) * 3.6px), calc(var(--pebble-spring) * -3.6px))
+      scale(1, 1);
+  }
+  56% {
+    transform: translate(calc(var(--pebble-spring) * -2px), calc(var(--pebble-spring) * 2px))
+      scale(calc(1 + var(--pebble-spring) * 0.12), calc(1 + var(--pebble-spring) * 0.12));
+  }
+  72% {
+    transform: translate(calc(var(--pebble-spring) * 0.6px), calc(var(--pebble-spring) * -0.6px))
+      scale(1, 1);
+  }
+  86% {
+    transform: translate(calc(var(--pebble-spring) * -0.3px), calc(var(--pebble-spring) * 0.3px))
+      scale(1, 1);
+  }
+  100% {
+    transform: translate(0, 0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-knob-a {
+  0% {
+    transform: translateX(0) scale(1, 1);
+  }
+  18% {
+    transform: translateX(calc(var(--pebble-spring) * 1px))
+      scale(calc(1 + var(--pebble-spring) * -0.2), calc(1 + var(--pebble-spring) * 0.2));
+  }
+  55% {
+    transform: translateX(calc(-6.4px + var(--pebble-spring) * -1.5px))
+      scale(calc(1 + var(--pebble-spring) * 0.4), calc(1 + var(--pebble-spring) * -0.28));
+  }
+  78% {
+    transform: translateX(calc(-6.4px + var(--pebble-spring) * 0.9px))
+      scale(calc(1 + var(--pebble-spring) * -0.1), calc(1 + var(--pebble-spring) * 0.1));
+  }
+  100% {
+    transform: translateX(-6.4px) scale(1, 1);
+  }
+}
+
+@keyframes pebble-knob-b {
+  0% {
+    transform: translateX(0) scale(1, 1);
+  }
+  18% {
+    transform: translateX(calc(var(--pebble-spring) * -1px))
+      scale(calc(1 + var(--pebble-spring) * -0.2), calc(1 + var(--pebble-spring) * 0.2));
+  }
+  55% {
+    transform: translateX(calc(6.4px + var(--pebble-spring) * 1.5px))
+      scale(calc(1 + var(--pebble-spring) * 0.4), calc(1 + var(--pebble-spring) * -0.28));
+  }
+  78% {
+    transform: translateX(calc(6.4px + var(--pebble-spring) * -0.9px))
+      scale(calc(1 + var(--pebble-spring) * -0.1), calc(1 + var(--pebble-spring) * 0.1));
+  }
+  100% {
+    transform: translateX(6.4px) scale(1, 1);
+  }
+}
+
+@keyframes pebble-slide-line {
+  0% {
+    transform: translateX(0) scaleX(1);
+  }
+  28% {
+    transform: translateX(calc(var(--pebble-spring) * -2.2px))
+      scaleX(calc(1 + var(--pebble-spring) * -0.1));
+  }
+  62% {
+    transform: translateX(calc(var(--pebble-spring) * 2.2px))
+      scaleX(calc(1 + var(--pebble-spring) * 0.08));
+  }
+  100% {
+    transform: translateX(0) scaleX(1);
+  }
+}
+
+@keyframes pebble-tip {
+  0% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(calc(var(--pebble-spring) * -14deg));
+  }
+  45% {
+    transform: rotate(calc(var(--pebble-spring) * 11deg));
+  }
+  68% {
+    transform: rotate(calc(var(--pebble-spring) * -6deg));
+  }
+  85% {
+    transform: rotate(calc(var(--pebble-spring) * 3deg));
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes pebble-turn-60 {
+  0% {
+    transform: rotate(0) scale(1, 1);
+  }
+  22% {
+    transform: rotate(calc(var(--pebble-spring) * -15deg))
+      scale(calc(1 + var(--pebble-spring) * -0.18), calc(1 + var(--pebble-spring) * -0.18));
+  }
+  62% {
+    transform: rotate(calc(60deg + var(--pebble-spring) * 13.2deg))
+      scale(calc(1 + var(--pebble-spring) * 0.16), calc(1 + var(--pebble-spring) * 0.16));
+  }
+  82% {
+    transform: rotate(calc(60deg + var(--pebble-spring) * -3.6deg))
+      scale(calc(1 + var(--pebble-spring) * -0.04), calc(1 + var(--pebble-spring) * -0.04));
+  }
+  100% {
+    transform: rotate(60deg) scale(1, 1);
+  }
+}
+
+@keyframes pebble-ride {
+  0% {
+    transform: translateX(0) rotate(0);
+  }
+  24% {
+    transform: translateX(0) rotate(calc(var(--pebble-spring) * -17deg));
+  }
+  46% {
+    transform: translateX(calc(var(--pebble-spring) * 0.6px))
+      rotate(calc(var(--pebble-spring) * -13deg));
+  }
+  68% {
+    transform: translateX(calc(var(--pebble-spring) * 0.4px))
+      rotate(calc(var(--pebble-spring) * 5deg));
+  }
+  84% {
+    transform: translateX(0) rotate(calc(var(--pebble-spring) * -2deg));
+  }
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+}
+
+@keyframes pebble-snip-one {
+  0% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(calc(var(--pebble-spring) * -14deg));
+  }
+  40% {
+    transform: rotate(calc(var(--pebble-spring) * 13deg));
+  }
+  60% {
+    transform: rotate(calc(var(--pebble-spring) * -9deg));
+  }
+  80% {
+    transform: rotate(calc(var(--pebble-spring) * 5deg));
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes pebble-snip-two {
+  0% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(calc(var(--pebble-spring) * 14deg));
+  }
+  40% {
+    transform: rotate(calc(var(--pebble-spring) * -13deg));
+  }
+  60% {
+    transform: rotate(calc(var(--pebble-spring) * 9deg));
+  }
+  80% {
+    transform: rotate(calc(var(--pebble-spring) * -5deg));
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes pebble-swish {
+  0% {
+    transform: rotate(0);
+  }
+  22% {
+    transform: rotate(calc(var(--pebble-spring) * -18deg));
+  }
+  52% {
+    transform: rotate(calc(var(--pebble-spring) * 20deg));
+  }
+  76% {
+    transform: rotate(calc(var(--pebble-spring) * -6deg));
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes pebble-clip-on {
+  0% {
+    transform: translateY(0) rotate(0) scaleY(1);
+  }
+  24% {
+    transform: translateY(calc(var(--pebble-spring) * -3.4px))
+      rotate(calc(var(--pebble-spring) * -6deg)) scaleY(1);
+  }
+  56% {
+    transform: translateY(calc(var(--pebble-spring) * 1.4px))
+      rotate(calc(var(--pebble-spring) * 3deg)) scaleY(calc(1 + var(--pebble-spring) * -0.08));
+  }
+  80% {
+    transform: translateY(calc(var(--pebble-spring) * -0.4px)) rotate(0) scaleY(1);
+  }
+  100% {
+    transform: translateY(0) rotate(0) scaleY(1);
+  }
+}
+
+@keyframes pebble-globe {
+  0% {
+    transform: scaleX(1);
+  }
+  30% {
+    transform: scaleX(max(0.1, 1 + var(--pebble-spring) * -0.9));
+  }
+  50% {
+    transform: scaleX(max(0.1, 1 + var(--pebble-spring) * -2));
+  }
+  72% {
+    transform: scaleX(max(0.1, 1 + var(--pebble-spring) * -0.9));
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pebble-pin-drop {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  26% {
+    transform: translateY(calc(var(--pebble-spring) * -5px))
+      scale(calc(1 + var(--pebble-spring) * -0.12), calc(1 + var(--pebble-spring) * 0.12));
+  }
+  54% {
+    transform: translateY(calc(var(--pebble-spring) * 0.6px))
+      scale(calc(1 + var(--pebble-spring) * 0.2), calc(1 + var(--pebble-spring) * -0.22));
+  }
+  74% {
+    transform: translateY(calc(var(--pebble-spring) * -1.6px))
+      scale(calc(1 + var(--pebble-spring) * -0.05), calc(1 + var(--pebble-spring) * 0.06));
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-door {
+  0% {
+    transform: scaleX(1);
+  }
+  35% {
+    transform: scaleX(max(0.1, 1 + var(--pebble-spring) * -0.8));
+  }
+  65% {
+    transform: scaleX(max(0.1, 1 + var(--pebble-spring) * -0.65));
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pebble-carry {
+  0% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(calc(var(--pebble-spring) * 15deg));
+  }
+  46% {
+    transform: rotate(calc(var(--pebble-spring) * -11deg));
+  }
+  70% {
+    transform: rotate(calc(var(--pebble-spring) * 6deg));
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes pebble-take-off {
+  0% {
+    transform: translateY(0) rotate(0) scale(1, 1);
+  }
+  22% {
+    transform: translateY(calc(var(--pebble-spring) * 2.6px)) rotate(0)
+      scale(calc(1 + var(--pebble-spring) * -0.1), calc(1 + var(--pebble-spring) * -0.1));
+  }
+  52% {
+    transform: translateY(calc(var(--pebble-spring) * -5px)) rotate(0)
+      scale(calc(1 + var(--pebble-spring) * -0.16), calc(1 + var(--pebble-spring) * 0.16));
+  }
+  76% {
+    transform: translateY(calc(var(--pebble-spring) * 1px))
+      rotate(calc(var(--pebble-spring) * -6deg)) scale(1, 1);
+  }
+  100% {
+    transform: translateY(0) rotate(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-lift-off {
+  0% {
+    transform: translate(0, 0) scale(1, 1);
+  }
+  14% {
+    transform: translate(calc(var(--pebble-spring) * -0.8px), calc(var(--pebble-spring) * 1.4px))
+      scale(1, 1);
+  }
+  26% {
+    transform: translate(calc(var(--pebble-spring) * 0.8px), calc(var(--pebble-spring) * 1.6px))
+      scale(calc(1 + var(--pebble-spring) * 0.12), calc(1 + var(--pebble-spring) * -0.12));
+  }
+  60% {
+    transform: translate(0, calc(var(--pebble-spring) * -4.4px))
+      scale(calc(1 + var(--pebble-spring) * -0.12), calc(1 + var(--pebble-spring) * 0.14));
+  }
+  82% {
+    transform: translate(0, calc(var(--pebble-spring) * 0.8px)) scale(1, 1);
+  }
+  100% {
+    transform: translate(0, 0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-thrust {
+  0%,
+  100% {
+    transform: skewX(calc(var(--pebble-spring) * 0deg))
+      scale(calc(1 + var(--pebble-spring) * 0), calc(1 + var(--pebble-spring) * 0));
+  }
+  22% {
+    transform: skewX(calc(var(--pebble-spring) * -7deg))
+      scale(calc(1 + var(--pebble-spring) * -0.1), calc(1 + var(--pebble-spring) * 0.18));
+  }
+  46% {
+    transform: skewX(calc(var(--pebble-spring) * 5deg))
+      scale(calc(1 + var(--pebble-spring) * 0.1), calc(1 + var(--pebble-spring) * -0.12));
+  }
+  72% {
+    transform: skewX(calc(var(--pebble-spring) * -4deg))
+      scale(calc(1 + var(--pebble-spring) * -0.06), calc(1 + var(--pebble-spring) * 0.1));
+  }
+}
+
+@keyframes pebble-sway {
+  0% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(calc(var(--pebble-spring) * -15deg));
+  }
+  46% {
+    transform: rotate(calc(var(--pebble-spring) * 13deg));
+  }
+  70% {
+    transform: rotate(calc(var(--pebble-spring) * -6deg));
+  }
+  86% {
+    transform: rotate(calc(var(--pebble-spring) * 2deg));
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes pebble-flicker {
+  0%,
+  100% {
+    transform: skewX(calc(var(--pebble-spring) * 0deg))
+      scale(calc(1 + var(--pebble-spring) * 0), calc(1 + var(--pebble-spring) * 0));
+  }
+  22% {
+    transform: skewX(calc(var(--pebble-spring) * -7deg))
+      scale(calc(1 + var(--pebble-spring) * -0.1), calc(1 + var(--pebble-spring) * 0.18));
+  }
+  46% {
+    transform: skewX(calc(var(--pebble-spring) * 5deg))
+      scale(calc(1 + var(--pebble-spring) * 0.1), calc(1 + var(--pebble-spring) * -0.12));
+  }
+  72% {
+    transform: skewX(calc(var(--pebble-spring) * -4deg))
+      scale(calc(1 + var(--pebble-spring) * -0.06), calc(1 + var(--pebble-spring) * 0.1));
+  }
+}
+
+@keyframes pebble-unfurl {
+  0% {
+    transform: scale(1, 1);
+  }
+  26% {
+    transform: scale(
+      max(0.1, 1 + var(--pebble-spring) * -0.45),
+      max(0.1, 1 + var(--pebble-spring) * -0.45)
+    );
+  }
+  60% {
+    transform: scale(calc(1 + var(--pebble-spring) * 0.2), calc(1 + var(--pebble-spring) * 0.2));
+  }
+  82% {
+    transform: scale(
+      calc(1 + var(--pebble-spring) * -0.06),
+      calc(1 + var(--pebble-spring) * -0.06)
+    );
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes pebble-candle {
+  0%,
+  100% {
+    transform: skewX(calc(var(--pebble-spring) * 0deg))
+      scale(calc(1 + var(--pebble-spring) * 0), calc(1 + var(--pebble-spring) * 0));
+  }
+  22% {
+    transform: skewX(calc(var(--pebble-spring) * -7deg))
+      scale(calc(1 + var(--pebble-spring) * -0.1), calc(1 + var(--pebble-spring) * 0.18));
+  }
+  46% {
+    transform: skewX(calc(var(--pebble-spring) * 5deg))
+      scale(calc(1 + var(--pebble-spring) * 0.1), calc(1 + var(--pebble-spring) * -0.12));
+  }
+  72% {
+    transform: skewX(calc(var(--pebble-spring) * -4deg))
+      scale(calc(1 + var(--pebble-spring) * -0.06), calc(1 + var(--pebble-spring) * 0.1));
+  }
+}
+
+@keyframes pebble-puff {
+  0% {
+    transform: scale(1, 1);
+  }
+  26% {
+    transform: scale(
+      calc(1 + var(--pebble-spring) * -0.08),
+      calc(1 + var(--pebble-spring) * -0.18)
+    );
+  }
+  58% {
+    transform: scale(calc(1 + var(--pebble-spring) * 0.1), calc(1 + var(--pebble-spring) * 0.14));
+  }
+  80% {
+    transform: scale(
+      calc(1 + var(--pebble-spring) * -0.03),
+      calc(1 + var(--pebble-spring) * -0.04)
+    );
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes pebble-pour {
+  0% {
+    transform: rotate(0);
+  }
+  28% {
+    transform: rotate(calc(var(--pebble-spring) * 6deg));
+  }
+  58% {
+    transform: rotate(calc(var(--pebble-spring) * -14deg));
+  }
+  80% {
+    transform: rotate(calc(var(--pebble-spring) * 4deg));
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes pebble-yolk {
+  0% {
+    transform: translateX(0) scale(1, 1);
+  }
+  20% {
+    transform: translateX(calc(var(--pebble-spring) * -1.4px))
+      scale(calc(1 + var(--pebble-spring) * 0.1), calc(1 + var(--pebble-spring) * -0.1));
+  }
+  42% {
+    transform: translateX(calc(var(--pebble-spring) * 1.4px))
+      scale(calc(1 + var(--pebble-spring) * -0.08), calc(1 + var(--pebble-spring) * 0.1));
+  }
+  64% {
+    transform: translateX(calc(var(--pebble-spring) * -0.8px))
+      scale(calc(1 + var(--pebble-spring) * 0.04), calc(1 + var(--pebble-spring) * -0.03));
+  }
+  84% {
+    transform: translateX(calc(var(--pebble-spring) * 0.4px)) scale(1, 1);
+  }
+  100% {
+    transform: translateX(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-wag {
+  0% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(calc(var(--pebble-spring) * 20deg));
+  }
+  40% {
+    transform: rotate(calc(var(--pebble-spring) * -18deg));
+  }
+  60% {
+    transform: rotate(calc(var(--pebble-spring) * 14deg));
+  }
+  80% {
+    transform: rotate(calc(var(--pebble-spring) * -8deg));
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes pebble-swim {
+  0% {
+    transform: translateX(0) scaleY(1);
+  }
+  28% {
+    transform: translateX(calc(var(--pebble-spring) * -1.4px))
+      scaleY(calc(1 + var(--pebble-spring) * 0.06));
+  }
+  64% {
+    transform: translateX(calc(var(--pebble-spring) * 1.8px))
+      scaleY(calc(1 + var(--pebble-spring) * -0.06));
+  }
+  100% {
+    transform: translateX(0) scaleY(1);
+  }
+}
+
+@keyframes pebble-ears {
+  0% {
+    transform: scaleY(1);
+  }
+  24% {
+    transform: scaleY(max(0.1, 1 + var(--pebble-spring) * -0.38));
+  }
+  52% {
+    transform: scaleY(calc(1 + var(--pebble-spring) * 0.28));
+  }
+  76% {
+    transform: scaleY(calc(1 + var(--pebble-spring) * -0.1));
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes pebble-flip {
+  0% {
+    transform: translateY(0) scaleY(1);
+  }
+  22% {
+    transform: translateY(calc(var(--pebble-spring) * 1px))
+      scaleY(calc(1 + var(--pebble-spring) * -0.18));
+  }
+  52% {
+    transform: translateY(calc(var(--pebble-spring) * -3.4px))
+      scaleY(max(0.1, 1 + var(--pebble-spring) * -1.7));
+  }
+  76% {
+    transform: translateY(calc(var(--pebble-spring) * 0.6px))
+      scaleY(calc(1 + var(--pebble-spring) * 0.1));
+  }
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes pebble-badge {
+  0% {
+    transform: rotate(0) scale(1, 1);
+  }
+  25% {
+    transform: rotate(0)
+      scale(max(0.1, 1 + var(--pebble-spring) * -0.5), max(0.1, 1 + var(--pebble-spring) * -0.5));
+  }
+  58% {
+    transform: rotate(calc(var(--pebble-spring) * 14deg))
+      scale(calc(1 + var(--pebble-spring) * 0.3), calc(1 + var(--pebble-spring) * 0.3));
+  }
+  80% {
+    transform: rotate(calc(var(--pebble-spring) * -5deg))
+      scale(calc(1 + var(--pebble-spring) * -0.06), calc(1 + var(--pebble-spring) * -0.06));
+  }
+  100% {
+    transform: rotate(0) scale(1, 1);
+  }
+}

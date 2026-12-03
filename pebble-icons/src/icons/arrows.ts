@@ -1,7 +1,7 @@
 /// Arrows, chevrons and the other symbols that point or move.
 
 import { createPebbleIcon } from "../icon.tsx";
-import { circle, line, path, rect } from "../parts.tsx";
+import { circle, line, moving, path, rect } from "../parts.tsx";
 
 export const ArrowAutofitWidthIcon = /* @__PURE__ */ createPebbleIcon({
   name: "arrow-autofit-width",
@@ -9,9 +9,15 @@ export const ArrowAutofitWidthIcon = /* @__PURE__ */ createPebbleIcon({
     rect(3, 2.4, 18, 8, 3),
   ],
   front: [
-    line("M7 17h10", 3),
-    path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(2 17) rotate(180) scale(0.85)"),
-    path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(22 17) rotate(0) scale(0.85)"),
+    ...moving("shaft", [
+      line("M7 17h10", 3),
+    ]),
+    ...moving("left", [
+      path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(2 17) rotate(180) scale(0.85)"),
+    ]),
+    ...moving("right", [
+      path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(22 17) rotate(0) scale(0.85)"),
+    ]),
   ],
 });
 
@@ -96,30 +102,42 @@ export const ArrowUpRightIcon = /* @__PURE__ */ createPebbleIcon({
 export const ArrowsDiffIcon = /* @__PURE__ */ createPebbleIcon({
   name: "arrows-diff",
   front: [
-    line("M4 7h9.6", 3.2),
-    path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(21.2 7) rotate(0) scale(0.85)"),
-    line("M20 17h-9.6", 3.2),
-    path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(2.8 17) rotate(180) scale(0.85)"),
+    ...moving("top", [
+      line("M4 7h9.6", 3.2),
+      path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(21.2 7) rotate(0) scale(0.85)"),
+    ]),
+    ...moving("bottom", [
+      line("M20 17h-9.6", 3.2),
+      path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(2.8 17) rotate(180) scale(0.85)"),
+    ]),
   ],
 });
 
 export const ArrowsMaximizeIcon = /* @__PURE__ */ createPebbleIcon({
   name: "arrows-maximize",
   front: [
-    path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(21.2 2.8) rotate(-45) scale(1.2)"),
-    line("M17 7l-3.4 3.4", 3.4),
-    path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(2.8 21.2) rotate(135) scale(1.2)"),
-    line("M7 17l3.4-3.4", 3.4),
+    ...moving("ne", [
+      path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(21.2 2.8) rotate(-45) scale(1.2)"),
+      line("M17 7l-3.4 3.4", 3.4),
+    ]),
+    ...moving("sw", [
+      path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(2.8 21.2) rotate(135) scale(1.2)"),
+      line("M7 17l3.4-3.4", 3.4),
+    ]),
   ],
 });
 
 export const ArrowsMinimizeIcon = /* @__PURE__ */ createPebbleIcon({
   name: "arrows-minimize",
   front: [
-    path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(13.4 10.6) rotate(135) scale(1.15)"),
-    line("M20.4 3.6l-3 3", 3.4),
-    path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(10.6 13.4) rotate(-45) scale(1.15)"),
-    line("M3.6 20.4l3-3", 3.4),
+    ...moving("ne", [
+      path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(13.4 10.6) rotate(135) scale(1.15)"),
+      line("M20.4 3.6l-3 3", 3.4),
+    ]),
+    ...moving("sw", [
+      path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(10.6 13.4) rotate(-45) scale(1.15)"),
+      line("M3.6 20.4l3-3", 3.4),
+    ]),
   ],
 });
 
@@ -154,7 +172,9 @@ export const ChevronLeftIcon = /* @__PURE__ */ createPebbleIcon({
 export const ChevronRightIcon = /* @__PURE__ */ createPebbleIcon({
   name: "chevron-right",
   front: [
-    line("M8.8 5.4l6.6 6.6-6.6 6.6", 4),
+    ...moving("tip", [
+      line("M8.8 5.4l6.6 6.6-6.6 6.6", 4),
+    ]),
   ],
 });
 
@@ -168,11 +188,15 @@ export const ChevronUpIcon = /* @__PURE__ */ createPebbleIcon({
 export const DownloadIcon = /* @__PURE__ */ createPebbleIcon({
   name: "download",
   back: [
-    line("M3.8 15.8v1.4a3.4 3.4 0 0 0 3.4 3.4h9.6a3.4 3.4 0 0 0 3.4-3.4v-1.4", 3.8),
+    ...moving("tray", [
+      line("M3.8 15.8v1.4a3.4 3.4 0 0 0 3.4 3.4h9.6a3.4 3.4 0 0 0 3.4-3.4v-1.4", 3.8),
+    ]),
   ],
   front: [
-    line("M12 3.6v6", 4),
-    path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(12 16.4) rotate(90) scale(1.15)"),
+    ...moving("arrow", [
+      line("M12 3.6v6", 4),
+      path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(12 16.4) rotate(90) scale(1.15)"),
+    ]),
   ],
 });
 
@@ -193,9 +217,13 @@ export const HistoryIcon = /* @__PURE__ */ createPebbleIcon({
     circle(12.2, 12, 7),
   ],
   front: [
-    line("M6.2 7.4a7.8 7.8 0 1 1-1.4 7.2", 3),
-    path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(3.4 11.6) rotate(112) scale(0.9)"),
-    line("M12.4 8v4.4l3 2", 2.8),
+    ...moving("arrow", [
+      line("M6.2 7.4a7.8 7.8 0 1 1-1.4 7.2", 3),
+      path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(3.4 11.6) rotate(112) scale(0.9)"),
+    ]),
+    ...moving("hands", [
+      line("M12.4 8v4.4l3 2", 2.8),
+    ]),
   ],
 });
 
@@ -223,8 +251,12 @@ export const LogoutIcon = /* @__PURE__ */ createPebbleIcon({
 export const PauseIcon = /* @__PURE__ */ createPebbleIcon({
   name: "pause",
   front: [
-    rect(4.6, 3.4, 5.4, 17.2, 2.2),
-    rect(14, 3.4, 5.4, 17.2, 2.2),
+    ...moving("left", [
+      rect(4.6, 3.4, 5.4, 17.2, 2.2),
+    ]),
+    ...moving("right", [
+      rect(14, 3.4, 5.4, 17.2, 2.2),
+    ]),
   ],
 });
 
@@ -262,10 +294,14 @@ export const RepeatOffIcon = /* @__PURE__ */ createPebbleIcon({
     path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(21.2 6.8) rotate(0) scale(0.9)"),
     line("M19.6 12.6v.6a4 4 0 0 1-4 4H9.2", 3.2),
     path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(2.8 17.2) rotate(180) scale(0.9)"),
-    line("M3.4 3.4l17.2 17.2", 2.8),
+    ...moving("strike", [
+      line("M3.4 3.4l17.2 17.2", 2.8),
+    ]),
   ],
   hole: [
-    line("M6.2 2.2l17.4 17.4M.4 4.8l17.4 17.4", 1.5),
+    ...moving("strike", [
+      line("M6.2 2.2l17.4 17.4M.4 4.8l17.4 17.4", 1.5),
+    ]),
   ],
 });
 
@@ -284,8 +320,12 @@ export const RestoreIcon = /* @__PURE__ */ createPebbleIcon({
 export const SelectorIcon = /* @__PURE__ */ createPebbleIcon({
   name: "selector",
   front: [
-    path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(12 2.4) rotate(-90) scale(1.05)"),
-    path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(12 21.6) rotate(90) scale(1.05)"),
+    ...moving("up", [
+      path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(12 2.4) rotate(-90) scale(1.05)"),
+    ]),
+    ...moving("down", [
+      path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(12 21.6) rotate(90) scale(1.05)"),
+    ]),
   ],
 });
 

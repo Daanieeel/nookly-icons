@@ -5,6 +5,8 @@ cut apart by a thin gap. Plain SVG, no dependencies and no stylesheet.
 
 ![Pebble icons, a selection on a light and a dark surface](https://raw.githubusercontent.com/Daanieeel/nookly-icons/main/pebble-icons/assets/preview.png)
 
+![The same icons in motion, on a light and a dark surface](https://raw.githubusercontent.com/Daanieeel/nookly-icons/main/pebble-icons/assets/motion.gif)
+
 ```bash
 npm install @nookly/pebble-icons
 ```
@@ -48,6 +50,50 @@ to be found at a glance.
   hold at 20 and 24 pixels.
 
 [`@nookly/duotone-icons`](../duotone-icons) draws the same set as an outline with a tinted fill.
+
+## Motion
+
+Every icon has a small cartoon motion of its own for hover: the lid of the trash flies open, the
+bell swings, the bars of the chart spring up. Import the stylesheet once and turn it on around
+the icons, for a whole app on `<html>`:
+
+```tsx
+import "@nookly/pebble-icons/motion.css";
+
+<nav data-pebble-motion="">
+  <button>
+    <TrashIcon />
+  </button>
+</nav>;
+```
+
+How exaggerated the bounce is comes from one number, `--pebble-spring`: `0` moves stiffly, `1`
+is the full cartoon and the default is `0.75`. Set it on `:root`, or on any element for the icons
+inside it.
+
+```css
+:root {
+  --pebble-spring: 0.5;
+}
+```
+
+An icon moves when the pointer is on it, or on the button, link, menu item, option, tab, tree
+item, summary or `data-slot="badge"` around it. Mark any other row or card with
+`data-pebble-group`. A button of its own inside a hovered row waits for the pointer itself. Nothing
+moves without a pointer that can hover, or for someone who asked their system for less motion.
+
+### A motion for a new icon
+
+`src/motion.css` is written from the tables in `motion/`, never by hand.
+
+1. Name the parts that move on their own in the drawing: `moving("lid", [rect(…)])`. Every
+   other part answers to its layer: `back`, `front` (what is cut out of it too), `mark` or
+   `over`. A badge and the strike of a crossed out picture move by themselves.
+2. Add the drawing to the table of its family in `motion/sets/`. Most of what an icon needs is
+   in `motion/shared.ts` (`jelly`, `pop`, `hop`, `draw`, `lunge`, …); write its own keyframes
+   with `performer` where the picture calls for it.
+3. Run `bun run motion`, then `bun run test`. The tests fail for a drawing without a motion, a
+   part that does not exist and a stylesheet that is out of date.
 
 ## Icons
 

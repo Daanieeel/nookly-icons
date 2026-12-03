@@ -3,7 +3,7 @@
 
 import { useId } from "react";
 import { type DuotoneIcon, type DuotoneIconProps, IconFrame } from "./frame.tsx";
-import { AREA, type Part, Parts } from "./parts.tsx";
+import { AREA, Movable, type Part, Parts, layered } from "./parts.tsx";
 
 /// A sign in a round badge on the lower right corner.
 export interface Sign {
@@ -26,6 +26,8 @@ export interface Drawing {
   /// A line on top of the mark.
   over?: string;
   overWidth?: number;
+  /// Names the line on top, if it can move on its own.
+  overMove?: string;
   badge?: Sign;
 }
 
@@ -49,7 +51,7 @@ const by = (id: string, used: boolean) => (used ? `url(#${id})` : undefined);
 /// overlap the tint is no stronger, and an outline stops where it runs into another part, so
 /// only the outline of the whole shape is drawn. A line is only ever a stroke, and a shape's
 /// outline stops where a line runs into it, so a shaft flows into its arrowhead.
-function Layer({ id, parts }: { id: string; parts: readonly Part[] }) {
+function Layer({ icon, id, parts }: { icon: string; id: string; parts: readonly Part[] }) {
   const shapes = parts.filter((part) => part.kind !== "line");
   const lines = parts.filter((part) => part.kind === "line");
   const joined = shapes.length + lines.length > 1;
@@ -63,6 +65,7 @@ function Layer({ id, parts }: { id: string; parts: readonly Part[] }) {
             <mask key={at} id={`${id}-${at}`} maskUnits="userSpaceOnUse" {...AREA}>
               <rect {...AREA} fill="#fff" />
               <Parts
+                icon={icon}
                 parts={[...shapes.filter((_, other) => other !== at), ...lines]}
                 paint={{ fill: "#000" }}
               />
@@ -71,15 +74,15 @@ function Layer({ id, parts }: { id: string; parts: readonly Part[] }) {
         </defs>
       )}
       <g opacity={TINT}>
-        <Parts parts={shapes} paint={{ fill: "currentColor" }} />
+        <Parts icon={icon} parts={shapes} paint={{ fill: "currentColor" }} />
       </g>
       {shapes.map((part, at) => (
         // oxlint-disable-next-line react/no-array-index-key
         <g key={at} mask={by(`${id}-${at}`, joined)}>
-          <Parts parts={[part]} paint={OUTLINED} />
+          <Parts icon={icon} parts={[part]} paint={OUTLINED} />
         </g>
       ))}
-      <Parts parts={lines} paint={OUTLINED} />
+      <Parts icon={icon} parts={lines} paint={OUTLINED} />
     </>
   );
 }
@@ -87,7 +90,8 @@ function Layer({ id, parts }: { id: string; parts: readonly Part[] }) {
 function Picture({ drawing, ...props }: DuotoneIconProps & { drawing: Drawing }) {
   // React's ids carry punctuation that `url(#…)` can't hold.
   const id = `duotone-${useId().replace(/[^\w-]/g, "")}`;
-  const { back = [], front, hole = [], mark = [], over, overWidth = 1.9, badge } = drawing;
+  const { back = [], front, hole = [], mark = [], over, overWidth = 1.9, overMove, badge } = drawing;
+  const icon = drawing.name;
   const holes = `${id}-hole`;
   const clear = `${id}-clear`;
   // A hole is outlined, but a line cut through the shape, such as the gap round a strike, only
@@ -107,36 +111,38 @@ function Picture({ drawing, ...props }: DuotoneIconProps & { drawing: Drawing })
           // oxlint-disable-next-line react/no-array-index-key
           <mask key={at} id={`${id}-behind-${at}`} maskUnits="userSpaceOnUse" {...AREA}>
             <rect {...AREA} fill="#fff" />
-            <Parts parts={parts} paint={HIDE} grow={OUTLINE} />
+            <Parts icon={icon} parts={parts} paint={HIDE} grow={OUTLINE} />
           </mask>
         ))}
         {hole.length > 0 && (
           <mask id={holes} maskUnits="userSpaceOnUse" {...AREA}>
             <rect {...AREA} fill="#fff" />
-            <Parts parts={hole} paint={{ fill: "#000" }} />
+            <Parts icon={icon} parts={hole} paint={{ fill: "#000" }} />
           </mask>
         )}
       </defs>
       {sheets.map((sheet, at) => (
         // oxlint-disable-next-line react/no-array-index-key
         <g key={at} mask={by(`${id}-behind-${at}`, true)}>
-          <Layer id={`${id}-sheet-${at}`} parts={sheet} />
+          <Layer icon={icon} id={`${id}-sheet-${at}`} parts={sheet} />
         </g>
       ))}
       <g mask={by(holes, hole.length > 0)}>
-        <Layer id={`${id}-front`} parts={front} />
+        <Layer icon={icon} id={`${id}-front`} parts={front} />
       </g>
-      {outlined.length > 0 && <Parts parts={outlined} paint={OUTLINED} />}
-      {mark.length > 0 && <Parts parts={mark} paint={SOLID} />}
+      {outlined.length > 0 && <Parts icon={icon} parts={outlined} paint={OUTLINED} />}
+      {mark.length > 0 && <Parts icon={icon} parts={mark} paint={SOLID} />}
       {over && (
-        <path
-          d={over}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={overWidth}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+        <Movable icon={icon} move={overMove}>
+          <path
+            d={over}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={overWidth}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </Movable>
       )}
     </>
   );
@@ -152,23 +158,25 @@ function Picture({ drawing, ...props }: DuotoneIconProps & { drawing: Drawing })
               <circle cx={BADGE.cx} cy={BADGE.cy} r={BADGE.clear} fill="#000" />
             </mask>
             <g mask={by(clear, true)}>{picture}</g>
-            <circle
-              cx={BADGE.cx}
-              cy={BADGE.cy}
-              r={BADGE.r}
-              fill="currentColor"
-              fillOpacity={TINT}
-              stroke="currentColor"
-              strokeWidth={OUTLINE}
-            />
-            <path
-              d={badge.sign}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={Math.min(badge.width ?? 2.5, 2)}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+            <Movable icon={icon} move="badge">
+              <circle
+                cx={BADGE.cx}
+                cy={BADGE.cy}
+                r={BADGE.r}
+                fill="currentColor"
+                fillOpacity={TINT}
+                stroke="currentColor"
+                strokeWidth={OUTLINE}
+              />
+              <path
+                d={badge.sign}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={Math.min(badge.width ?? 2.5, 2)}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </Movable>
           </>
         ) : (
           picture
@@ -178,7 +186,20 @@ function Picture({ drawing, ...props }: DuotoneIconProps & { drawing: Drawing })
   );
 }
 
-export function createDuotoneIcon(drawing: Drawing): DuotoneIcon {
+/// The drawing with every part named. What is cut out of the front lies on the front.
+function movable(drawing: Drawing): Drawing {
+  return {
+    ...drawing,
+    back: drawing.back && layered("back", drawing.back),
+    front: layered("front", drawing.front),
+    hole: drawing.hole && layered("front", drawing.hole),
+    mark: drawing.mark && layered("mark", drawing.mark),
+    overMove: drawing.over && (drawing.overMove ?? "over"),
+  };
+}
+
+export function createDuotoneIcon(source: Drawing): DuotoneIcon {
+  const drawing = movable(source);
   function Icon(props: DuotoneIconProps) {
     return <Picture {...props} drawing={drawing} />;
   }

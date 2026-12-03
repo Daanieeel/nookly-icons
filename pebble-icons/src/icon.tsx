@@ -3,7 +3,7 @@
 
 import { useId } from "react";
 import { type PebbleIcon, type PebbleIconProps, IconFrame } from "./frame.tsx";
-import { AREA, type Part, Parts } from "./parts.tsx";
+import { AREA, Movable, type Part, Parts, layered } from "./parts.tsx";
 
 /// A sign in a round badge on the lower right corner.
 export interface Sign {
@@ -26,6 +26,8 @@ export interface Drawing {
   /// A line on top of the mark.
   over?: string;
   overWidth?: number;
+  /// Names the line on top, if it can move on its own.
+  overMove?: string;
   badge?: Sign;
 }
 
@@ -38,11 +40,22 @@ const INK = { fill: "currentColor" };
 const CUT = { fill: "#000" };
 
 /// Everything a mask cuts out of a white sheet.
-function Cut({ id, parts, around = 0 }: { id: string; parts: readonly Part[]; around?: number }) {
+function Cut({
+  icon,
+  id,
+  parts,
+  around = 0,
+}: {
+  icon: string;
+  id: string;
+  parts: readonly Part[];
+  around?: number;
+}) {
   return (
     <mask id={id} maskUnits="userSpaceOnUse" {...AREA}>
       <rect {...AREA} fill="#fff" />
       <Parts
+        icon={icon}
         parts={parts}
         paint={around ? { ...CUT, stroke: "#000", strokeWidth: around } : CUT}
         grow={around}
@@ -56,7 +69,8 @@ const by = (id: string, used: boolean) => (used ? `url(#${id})` : undefined);
 function Picture({ drawing, ...props }: PebbleIconProps & { drawing: Drawing }) {
   // React's ids carry punctuation that `url(#…)` can't hold.
   const id = `pebble-${useId().replace(/[^\w-]/g, "")}`;
-  const { back = [], front, hole = [], mark = [], over, overWidth = 1.9, badge } = drawing;
+  const { back = [], front, hole = [], mark = [], over, overWidth = 1.9, overMove, badge } = drawing;
+  const icon = drawing.name;
   const holes = `${id}-hole`;
   const marks = `${id}-mark`;
   const clear = `${id}-clear`;
@@ -73,31 +87,33 @@ function Picture({ drawing, ...props }: PebbleIconProps & { drawing: Drawing }) 
         {inFront.map((parts, at) => (
           // A drawing never changes, so a sheet's place in it is its identity.
           // oxlint-disable-next-line react/no-array-index-key
-          <Cut key={at} id={`${id}-behind-${at}`} parts={parts} around={GAP * 2} />
+          <Cut key={at} icon={icon} id={`${id}-behind-${at}`} parts={parts} around={GAP * 2} />
         ))}
-        {hole.length > 0 && <Cut id={holes} parts={hole} />}
-        {mark.length > 0 && <Cut id={marks} parts={mark} />}
+        {hole.length > 0 && <Cut icon={icon} id={holes} parts={hole} />}
+        {mark.length > 0 && <Cut icon={icon} id={marks} parts={mark} />}
       </defs>
       <g mask={by(marks, mark.length > 0)}>
         {sheets.map((sheet, at) => (
           // oxlint-disable-next-line react/no-array-index-key
           <g key={at} mask={by(`${id}-behind-${at}`, true)}>
-            <Parts parts={sheet} paint={INK} />
+            <Parts icon={icon} parts={sheet} paint={INK} />
           </g>
         ))}
         <g mask={by(holes, hole.length > 0)}>
-          <Parts parts={front} paint={INK} />
+          <Parts icon={icon} parts={front} paint={INK} />
         </g>
       </g>
       {over && (
-        <path
-          d={over}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={overWidth}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+        <Movable icon={icon} move={overMove}>
+          <path
+            d={over}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={overWidth}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </Movable>
       )}
     </>
   );
@@ -123,9 +139,11 @@ function Picture({ drawing, ...props }: PebbleIconProps & { drawing: Drawing }) 
             />
           </mask>
           <g mask={by(clear, true)}>{picture}</g>
-          <g mask={by(sign, true)}>
-            <circle cx={BADGE.cx} cy={BADGE.cy} r={BADGE.r} fill="currentColor" />
-          </g>
+          <Movable icon={icon} move="badge">
+            <g mask={by(sign, true)}>
+              <circle cx={BADGE.cx} cy={BADGE.cy} r={BADGE.r} fill="currentColor" />
+            </g>
+          </Movable>
         </>
       ) : (
         picture
@@ -134,7 +152,20 @@ function Picture({ drawing, ...props }: PebbleIconProps & { drawing: Drawing }) 
   );
 }
 
-export function createPebbleIcon(drawing: Drawing): PebbleIcon {
+/// The drawing with every part named. What is cut out of the front lies on the front.
+function movable(drawing: Drawing): Drawing {
+  return {
+    ...drawing,
+    back: drawing.back && layered("back", drawing.back),
+    front: layered("front", drawing.front),
+    hole: drawing.hole && layered("front", drawing.hole),
+    mark: drawing.mark && layered("mark", drawing.mark),
+    overMove: drawing.over && (drawing.overMove ?? "over"),
+  };
+}
+
+export function createPebbleIcon(source: Drawing): PebbleIcon {
+  const drawing = movable(source);
   function Icon(props: PebbleIconProps) {
     return <Picture {...props} drawing={drawing} />;
   }

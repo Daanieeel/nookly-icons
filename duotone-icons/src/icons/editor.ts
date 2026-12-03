@@ -1,7 +1,7 @@
 /// What a text editor is made of.
 
 import { createDuotoneIcon } from "../icon.tsx";
-import { circle, line, path, rect } from "../parts.tsx";
+import { circle, line, moving, path, rect } from "../parts.tsx";
 
 export const BoldIcon = /* @__PURE__ */ createDuotoneIcon({
   name: "bold",
@@ -63,72 +63,112 @@ export const FunctionIcon = /* @__PURE__ */ createDuotoneIcon({
 export const GridIcon = /* @__PURE__ */ createDuotoneIcon({
   name: "grid",
   back: [
-    rect(12.8, 2.2, 9, 9, 3),
-    rect(2.2, 12.8, 9, 9, 3),
+    ...moving("tile-2", [
+      rect(12.8, 2.2, 9, 9, 3),
+    ]),
+    ...moving("tile-4", [
+      rect(2.2, 12.8, 9, 9, 3),
+    ]),
   ],
   front: [
-    rect(2.2, 2.2, 9, 9, 3),
-    rect(12.8, 12.8, 9, 9, 3),
+    ...moving("tile-1", [
+      rect(2.2, 2.2, 9, 9, 3),
+    ]),
+    ...moving("tile-3", [
+      rect(12.8, 12.8, 9, 9, 3),
+    ]),
   ],
 });
 
 export const GridPlusIcon = /* @__PURE__ */ createDuotoneIcon({
   name: "grid-plus",
   back: [
-    rect(12.8, 2.2, 9, 9, 3),
-    rect(2.2, 12.8, 9, 9, 3),
+    ...moving("tile-2", [
+      rect(12.8, 2.2, 9, 9, 3),
+    ]),
+    ...moving("tile-4", [
+      rect(2.2, 12.8, 9, 9, 3),
+    ]),
   ],
   front: [
-    rect(2.2, 2.2, 9, 9, 3),
-    line("M17.3 13.6v7.4M13.6 17.3H21", 3.2),
+    ...moving("tile-1", [
+      rect(2.2, 2.2, 9, 9, 3),
+    ]),
+    ...moving("plus", [
+      line("M17.3 13.6v7.4M13.6 17.3H21", 3.2),
+    ]),
   ],
 });
 
 export const Heading1Icon = /* @__PURE__ */ createDuotoneIcon({
   name: "heading-1",
   front: [
-    line("M3.2 6v12M10.4 6v12M3.2 12h7.2", 3),
-    line("M15.8 12.6l2.8-1.8V18", 2.7),
+    ...moving("letter", [
+      line("M3.2 6v12M10.4 6v12M3.2 12h7.2", 3),
+    ]),
+    ...moving("digit", [
+      line("M15.8 12.6l2.8-1.8V18", 2.7),
+    ]),
   ],
 });
 
 export const Heading2Icon = /* @__PURE__ */ createDuotoneIcon({
   name: "heading-2",
   front: [
-    line("M3.2 6v12M10.4 6v12M3.2 12h7.2", 3),
-    line("M15.4 12.6c.4-1.4 1.4-2 2.7-2 1.6 0 2.5.9 2.5 2.2 0 .8-.4 1.5-1.2 2.3L15.6 18h5.2", 2.7),
+    ...moving("letter", [
+      line("M3.2 6v12M10.4 6v12M3.2 12h7.2", 3),
+    ]),
+    ...moving("digit", [
+      line("M15.4 12.6c.4-1.4 1.4-2 2.7-2 1.6 0 2.5.9 2.5 2.2 0 .8-.4 1.5-1.2 2.3L15.6 18h5.2", 2.7),
+    ]),
   ],
 });
 
 export const Heading3Icon = /* @__PURE__ */ createDuotoneIcon({
   name: "heading-3",
   front: [
-    line("M3.2 6v12M10.4 6v12M3.2 12h7.2", 3),
-    line("M15.6 10.8h4.8l-2.8 3c2 0 3.2.9 3.2 2.2 0 1.3-1.2 2.2-2.8 2.2-1.2 0-2.2-.5-2.7-1.4", 2.7),
+    ...moving("letter", [
+      line("M3.2 6v12M10.4 6v12M3.2 12h7.2", 3),
+    ]),
+    ...moving("digit", [
+      line("M15.6 10.8h4.8l-2.8 3c2 0 3.2.9 3.2 2.2 0 1.3-1.2 2.2-2.8 2.2-1.2 0-2.2-.5-2.7-1.4", 2.7),
+    ]),
   ],
 });
 
 export const Heading4Icon = /* @__PURE__ */ createDuotoneIcon({
   name: "heading-4",
   front: [
-    line("M3.2 6v12M10.4 6v12M3.2 12h7.2", 3),
-    line("M19.2 18.2v-7.4L15 16h6.2", 2.7),
+    ...moving("letter", [
+      line("M3.2 6v12M10.4 6v12M3.2 12h7.2", 3),
+    ]),
+    ...moving("digit", [
+      line("M19.2 18.2v-7.4L15 16h6.2", 2.7),
+    ]),
   ],
 });
 
 export const Heading5Icon = /* @__PURE__ */ createDuotoneIcon({
   name: "heading-5",
   front: [
-    line("M3.2 6v12M10.4 6v12M3.2 12h7.2", 3),
-    line("M20.2 10.8H16l-.4 3.4c.6-.5 1.4-.7 2.4-.7 1.6 0 2.8.9 2.8 2.4s-1.2 2.4-2.8 2.4c-1.2 0-2.2-.5-2.7-1.4", 2.7),
+    ...moving("letter", [
+      line("M3.2 6v12M10.4 6v12M3.2 12h7.2", 3),
+    ]),
+    ...moving("digit", [
+      line("M20.2 10.8H16l-.4 3.4c.6-.5 1.4-.7 2.4-.7 1.6 0 2.8.9 2.8 2.4s-1.2 2.4-2.8 2.4c-1.2 0-2.2-.5-2.7-1.4", 2.7),
+    ]),
   ],
 });
 
 export const Heading6Icon = /* @__PURE__ */ createDuotoneIcon({
   name: "heading-6",
   front: [
-    line("M3.2 6v12M10.4 6v12M3.2 12h7.2", 3),
-    line("M20 11.4c-.5-.5-1.1-.7-1.8-.7-1.8 0-2.8 1.6-2.8 4.2 0 2.4 1.1 3.4 2.8 3.4 1.5 0 2.7-.9 2.7-2.4s-1.1-2.3-2.6-2.3c-1.2 0-2.3.6-2.8 1.6", 2.7),
+    ...moving("letter", [
+      line("M3.2 6v12M10.4 6v12M3.2 12h7.2", 3),
+    ]),
+    ...moving("digit", [
+      line("M20 11.4c-.5-.5-1.1-.7-1.8-.7-1.8 0-2.8 1.6-2.8 4.2 0 2.4 1.1 3.4 2.8 3.4 1.5 0 2.7-.9 2.7-2.4s-1.1-2.3-2.6-2.3c-1.2 0-2.3.6-2.8 1.6", 2.7),
+    ]),
   ],
 });
 
@@ -149,11 +189,17 @@ export const ItalicIcon = /* @__PURE__ */ createDuotoneIcon({
 export const KanbanIcon = /* @__PURE__ */ createDuotoneIcon({
   name: "kanban",
   back: [
-    rect(9.1, 2.6, 5.8, 11.4, 2.4),
+    ...moving("column-2", [
+      rect(9.1, 2.6, 5.8, 11.4, 2.4),
+    ]),
   ],
   front: [
-    rect(2, 2.6, 5.8, 18.8, 2.4),
-    rect(16.2, 2.6, 5.8, 15.4, 2.4),
+    ...moving("column-1", [
+      rect(2, 2.6, 5.8, 18.8, 2.4),
+    ]),
+    ...moving("column-3", [
+      rect(16.2, 2.6, 5.8, 15.4, 2.4),
+    ]),
   ],
 });
 
@@ -183,8 +229,12 @@ export const ListDetailsIcon = /* @__PURE__ */ createDuotoneIcon({
     line("M14.2 5h6.4M14.2 9h3.6M14.2 15.4h6.4M14.2 19.4h3.6", 2.8),
   ],
   front: [
-    rect(2.4, 2.8, 8, 8, 2.6),
-    rect(2.4, 13.2, 8, 8, 2.6),
+    ...moving("box-1", [
+      rect(2.4, 2.8, 8, 8, 2.6),
+    ]),
+    ...moving("box-2", [
+      rect(2.4, 13.2, 8, 8, 2.6),
+    ]),
   ],
 });
 
@@ -194,9 +244,15 @@ export const ListIcon = /* @__PURE__ */ createDuotoneIcon({
     line("M11 6h9.4M11 12h9.4M11 18h9.4", 3.4),
   ],
   front: [
-    circle(4.4, 6, 2.4),
-    circle(4.4, 12, 2.4),
-    circle(4.4, 18, 2.4),
+    ...moving("bullet-1", [
+      circle(4.4, 6, 2.4),
+    ]),
+    ...moving("bullet-2", [
+      circle(4.4, 12, 2.4),
+    ]),
+    ...moving("bullet-3", [
+      circle(4.4, 18, 2.4),
+    ]),
   ],
 });
 
@@ -213,8 +269,12 @@ export const ListNumbersIcon = /* @__PURE__ */ createDuotoneIcon({
 export const MathFractionIcon = /* @__PURE__ */ createDuotoneIcon({
   name: "math-fraction",
   back: [
-    rect(7.4, 1.6, 9.2, 7.4, 2.6),
-    rect(7.4, 15, 9.2, 7.4, 2.6),
+    ...moving("top", [
+      rect(7.4, 1.6, 9.2, 7.4, 2.6),
+    ]),
+    ...moving("bottom", [
+      rect(7.4, 15, 9.2, 7.4, 2.6),
+    ]),
   ],
   front: [
     line("M3.6 12h16.8", 3.4),
@@ -251,13 +311,19 @@ export const NumberIcon = /* @__PURE__ */ createDuotoneIcon({
 export const PencilRulerIcon = /* @__PURE__ */ createDuotoneIcon({
   name: "pencil-ruler",
   back: [
-    rect(8.6, -0.6, 6.8, 25.2, 2.2, "rotate(-45 12 12)"),
+    ...moving("ruler", [
+      rect(8.6, -0.6, 6.8, 25.2, 2.2, "rotate(-45 12 12)"),
+    ]),
   ],
   front: [
-    path("M8.6 2.6Q8.6-.2 12-.2T15.4 2.6V17.4L13.2 22.2Q12 24.2 10.8 22.2L8.6 17.4Z", "rotate(45 12 12)"),
+    ...moving("pencil", [
+      path("M8.6 2.6Q8.6-.2 12-.2T15.4 2.6V17.4L13.2 22.2Q12 24.2 10.8 22.2L8.6 17.4Z", "rotate(45 12 12)"),
+    ]),
   ],
   mark: [
-    line("M9.8 5.4h4.4M9.8 16.4h4.4", 1.5, "rotate(45 12 12)"),
+    ...moving("pencil", [
+      line("M9.8 5.4h4.4M9.8 16.4h4.4", 1.5, "rotate(45 12 12)"),
+    ]),
   ],
 });
 
@@ -291,9 +357,13 @@ export const ReplaceIcon = /* @__PURE__ */ createDuotoneIcon({
     rect(2, 2, 8.4, 8.4, 2.8),
   ],
   front: [
-    rect(12, 12, 10, 10, 3),
-    line("M12.8 5h1.4a4 4 0 0 1 4 4", 2.8),
-    path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(18.2 11) rotate(90) scale(0.6)"),
+    ...moving("target", [
+      rect(12, 12, 10, 10, 3),
+    ]),
+    ...moving("arrow", [
+      line("M12.8 5h1.4a4 4 0 0 1 4 4", 2.8),
+      path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(18.2 11) rotate(90) scale(0.6)"),
+    ]),
   ],
 });
 
@@ -350,9 +420,15 @@ export const SelectAllIcon = /* @__PURE__ */ createDuotoneIcon({
 export const SeparatorIcon = /* @__PURE__ */ createDuotoneIcon({
   name: "separator",
   front: [
-    line("M3.6 12h16.8", 3.4),
-    path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(12 2.2) rotate(-90) scale(0.8)"),
-    path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(12 21.8) rotate(90) scale(0.8)"),
+    ...moving("line", [
+      line("M3.6 12h16.8", 3.4),
+    ]),
+    ...moving("up", [
+      path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(12 2.2) rotate(-90) scale(0.8)"),
+    ]),
+    ...moving("down", [
+      path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(12 21.8) rotate(90) scale(0.8)"),
+    ]),
   ],
 });
 
@@ -362,8 +438,12 @@ export const SidebarLeftCollapseIcon = /* @__PURE__ */ createDuotoneIcon({
     rect(2, 2.8, 20, 18.4, 4.6),
   ],
   front: [
-    rect(2, 2.8, 7.8, 18.4, 3.6),
-    line("M17.6 8.8L14.4 12l3.2 3.2", 3),
+    ...moving("column", [
+      rect(2, 2.8, 7.8, 18.4, 3.6),
+    ]),
+    ...moving("arrow", [
+      line("M17.6 8.8L14.4 12l3.2 3.2", 3),
+    ]),
   ],
 });
 
@@ -373,8 +453,12 @@ export const SidebarLeftExpandIcon = /* @__PURE__ */ createDuotoneIcon({
     rect(2, 2.8, 20, 18.4, 4.6),
   ],
   front: [
-    rect(2, 2.8, 7.8, 18.4, 3.6),
-    line("M14.6 8.8l3.2 3.2-3.2 3.2", 3),
+    ...moving("column", [
+      rect(2, 2.8, 7.8, 18.4, 3.6),
+    ]),
+    ...moving("arrow", [
+      line("M14.6 8.8l3.2 3.2-3.2 3.2", 3),
+    ]),
   ],
 });
 
@@ -384,7 +468,9 @@ export const SidebarLeftIcon = /* @__PURE__ */ createDuotoneIcon({
     rect(2, 2.8, 20, 18.4, 4.6),
   ],
   front: [
-    rect(2, 2.8, 7.8, 18.4, 3.6),
+    ...moving("column", [
+      rect(2, 2.8, 7.8, 18.4, 3.6),
+    ]),
   ],
 });
 
@@ -394,8 +480,12 @@ export const SidebarRightCollapseIcon = /* @__PURE__ */ createDuotoneIcon({
     rect(2, 2.8, 20, 18.4, 4.6),
   ],
   front: [
-    rect(14.2, 2.8, 7.8, 18.4, 3.6),
-    line("M6.4 8.8L9.6 12l-3.2 3.2", 3),
+    ...moving("column", [
+      rect(14.2, 2.8, 7.8, 18.4, 3.6),
+    ]),
+    ...moving("arrow", [
+      line("M6.4 8.8L9.6 12l-3.2 3.2", 3),
+    ]),
   ],
 });
 
@@ -405,8 +495,12 @@ export const SidebarRightExpandIcon = /* @__PURE__ */ createDuotoneIcon({
     rect(2, 2.8, 20, 18.4, 4.6),
   ],
   front: [
-    rect(14.2, 2.8, 7.8, 18.4, 3.6),
-    line("M9.4 8.8L6.2 12l3.2 3.2", 3),
+    ...moving("column", [
+      rect(14.2, 2.8, 7.8, 18.4, 3.6),
+    ]),
+    ...moving("arrow", [
+      line("M9.4 8.8L6.2 12l3.2 3.2", 3),
+    ]),
   ],
 });
 
@@ -416,7 +510,9 @@ export const SidebarRightIcon = /* @__PURE__ */ createDuotoneIcon({
     rect(2, 2.8, 20, 18.4, 4.6),
   ],
   front: [
-    rect(14.2, 2.8, 7.8, 18.4, 3.6),
+    ...moving("column", [
+      rect(14.2, 2.8, 7.8, 18.4, 3.6),
+    ]),
   ],
 });
 
@@ -470,10 +566,14 @@ export const TableOffIcon = /* @__PURE__ */ createDuotoneIcon({
   ],
   front: [
     rect(2, 2.4, 20, 6.4, 2.8),
-    line("M3.4 3.4l17.2 17.2", 2.8),
+    ...moving("strike", [
+      line("M3.4 3.4l17.2 17.2", 2.8),
+    ]),
   ],
   hole: [
-    line("M6.2 2.2l17.4 17.4M.4 4.8l17.4 17.4", 1.5),
+    ...moving("strike", [
+      line("M6.2 2.2l17.4 17.4M.4 4.8l17.4 17.4", 1.5),
+    ]),
   ],
 });
 
