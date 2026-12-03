@@ -3,6 +3,8 @@
 Soft outlined icons for React: smooth, rounded shapes drawn as an outline round a lightly tinted
 fill. Plain SVG, no dependencies and no stylesheet.
 
+![Duotone icons, a selection on a light and a dark surface](https://raw.githubusercontent.com/Daanieeel/nookly-icons/main/duotone-icons/assets/preview.png)
+
 ```bash
 npm install @nookly/duotone-icons
 ```
