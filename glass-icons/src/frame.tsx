@@ -5,12 +5,13 @@ import { type ComponentPropsWithoutRef, type FunctionComponent, createContext } 
 import { type ReactNode, useMemo } from "react";
 import type { GlassTheme } from "./palette.ts";
 
-export type GlassTone = "neutral" | "color";
+export type GlassTone = "neutral" | "color" | "brand";
 
 export interface GlassOptions {
   /// The surface the icon sits on. Default `light`.
   theme?: GlassTheme;
-  /// `neutral` is grey, `color` is the icon's own colour. Default `neutral`.
+  /// `neutral` is grey, `color` is the icon's own colour, `brand` paints the logos (Windows,
+  /// Linux) in the colours of their brand and leaves every other icon grey. Default `neutral`.
   tone?: GlassTone;
   /// How pronounced the glass is, from 0 to 1. Default 0.25.
   strength?: number;

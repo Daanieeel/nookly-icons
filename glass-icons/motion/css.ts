@@ -3,6 +3,7 @@
 import { FRAMES, type Move, type Table } from "./kit.ts";
 import { draw, performer } from "./shared.ts";
 import { arrows } from "./sets/arrows.ts";
+import { brands } from "./sets/brands.ts";
 import { calendar } from "./sets/calendar.ts";
 import { core } from "./sets/core.ts";
 import { devices } from "./sets/devices.ts";
@@ -16,6 +17,7 @@ import { world } from "./sets/world.ts";
 export const MOTIONS: Table = {
   ...core,
   ...arrows,
+  ...brands,
   ...calendar,
   ...devices,
   ...documents,

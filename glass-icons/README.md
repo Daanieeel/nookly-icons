@@ -25,18 +25,31 @@ import { CalendarIcon, FolderIcon, GlassIconProvider } from "@nookly/glass-icons
 
 ## Props
 
-| Prop       | Default     | What it does                                                          |
-| ---------- | ----------- | --------------------------------------------------------------------- |
-| `size`     | `24`        | Width and height.                                                     |
-| `theme`    | `"light"`   | The surface the glass sits on, `"light"` or `"dark"`.                 |
-| `tone`     | `"neutral"` | `"neutral"` is grey, `"color"` is the icon's own colour.              |
-| `color`    |             | A hex colour, or `currentColor` for the text colour around the icon.  |
-| `strength` | `0.25`      | How pronounced the glass is, from 0 to 1.                             |
-| `effects`  |             | The light effects. Default: from 24 pixels up.                        |
-| `title`    |             | Names the icon for screen readers. Without it the icon is decoration. |
+| Prop       | Default     | What it does                                                                                 |
+| ---------- | ----------- | -------------------------------------------------------------------------------------------- |
+| `size`     | `24`        | Width and height.                                                                            |
+| `theme`    | `"light"`   | The surface the glass sits on, `"light"` or `"dark"`.                                        |
+| `tone`     | `"neutral"` | `"neutral"` is grey, `"color"` is the icon's own colour, `"brand"` the logos' brand colours. |
+| `color`    |             | A hex colour, or `currentColor` for the text colour around the icon.                         |
+| `strength` | `0.25`      | How pronounced the glass is, from 0 to 1.                                                    |
+| `effects`  |             | The light effects. Default: from 24 pixels up.                                               |
+| `title`    |             | Names the icon for screen readers. Without it the icon is decoration.                        |
 
 Every other SVG attribute is passed to the `<svg>`. `GlassIconProvider` sets `theme`, `tone`,
 `strength` and `effects` for the icons inside it.
+
+### Logos
+
+`WindowsIcon`, `LinuxIcon` and `AppleLogoIcon` are the logos of the three systems an app runs on.
+With `tone="brand"` every part of the logo is glass in its own brand colour: Windows in its four
+colours, Linux in black, white and yellow, and Apple's mark, which has no colour, in black on a
+light surface and white on a dark one (`theme`). Every other icon stays grey. A `color` that is
+asked for wins over the brand colours.
+
+```tsx
+<WindowsIcon size={32} tone="brand" />
+<LinuxIcon size={32} tone="brand" theme="dark" />
+```
 
 ## Sizes
 
@@ -91,62 +104,60 @@ pointer that can hover, or for someone who asked their system for less motion.
 
 ## Icons
 
-`AlarmClockIcon`, `AppWindowIcon`, `AppleIcon`, `ArchiveIcon`, `ArrowAutofitWidthIcon`, `ArrowBackUpIcon`,
-`ArrowBarToLeftIcon`, `ArrowBarToRightIcon`, `ArrowForwardUpIcon`, `ArrowLeftIcon`,
-`ArrowLineDownIcon`, `ArrowLineLeftIcon`, `ArrowLineRightIcon`, `ArrowLineUpIcon`,
-`ArrowRightIcon`, `ArrowUpRightIcon`, `ArrowsDiffIcon`, `ArrowsMaximizeIcon`,
-`ArrowsMinimizeIcon`, `AtIcon`, `BackpackIcon`, `BanIcon`, `BeerIcon`, `BellIcon`, `BikeIcon`,
-`BinaryTreeIcon`, `BoldIcon`, `BoltIcon`, `BookIcon`, `BookmarkIcon`, `BookmarkPlusIcon`,
-`BoxIcon`, `BreadIcon`, `BriefcaseIcon`, `BulbIcon`, `CakeIcon`, `CalendarIcon`,
-`CalendarBlankIcon`, `CalendarCheckIcon`, `CalendarClockIcon`, `CalendarDotIcon`,
-`CalendarDueIcon`, `CalendarGridIcon`, `CalendarMonthIcon`, `CalendarOffIcon`,
-`CalendarPlusIcon`, `CalendarStatsIcon`, `CalendarUserIcon`, `CalendarWeekIcon`,
-`CalendarXIcon`, `CameraIcon`, `CardsIcon`, `CaretDownIcon`, `CaretRightIcon`, `CategoryIcon`,
-`ChartIcon`, `CheckIcon`, `CheckSquareIcon`, `ChefHatIcon`, `ChevronDownIcon`,
-`ChevronLeftIcon`, `ChevronRightIcon`, `ChevronUpIcon`, `ChipIcon`, `CircleAlertIcon`,
-`CircleCheckIcon`, `CircleDashedIcon`, `CircleDotIcon`, `CircleInfoIcon`, `CircleOffIcon`,
-`CircleXIcon`, `ClipboardIcon`, `ClipboardCheckIcon`, `ClipboardListIcon`, `ClockIcon`,
-`ClockEditIcon`, `ClockPlusIcon`, `CloseIcon`, `CloudIcon`, `CloudCheckIcon`,
-`CloudDownloadIcon`, `CloudOffIcon`, `CloudStormIcon`, `CloudUpIcon`, `CloudXIcon`, `CodeIcon`,
-`CoffeeIcon`, `ColumnInsertLeftIcon`, `ColumnInsertRightIcon`, `ColumnRemoveIcon`,
-`ColumnsIcon`, `CommandIcon`, `ConfettiIcon`, `CopyIcon`, `CopyPlusIcon`, `DashboardIcon`,
-`DatabaseIcon`, `DesktopAlertIcon`, `DesktopIcon`, `DevicesIcon`, `DotIcon`, `DotsIcon`, `DotsVerticalIcon`,
-`DownloadIcon`, `DrumstickIcon`, `EraserIcon`, `ExternalLinkIcon`, `EyeIcon`, `EyeOffIcon`,
-`FeatherIcon`, `FileIcon`, `FileCodeIcon`, `FileDocxIcon`, `FileDownloadIcon`,
-`FileExportIcon`, `FileImportIcon`, `FileOffIcon`, `FilePdfIcon`, `FilePlusIcon`,
-`FileSearchIcon`, `FileSpreadsheetIcon`, `FileTextIcon`, `FileTimeIcon`, `FileUploadIcon`, `FileZipIcon`,
-`FilterIcon`, `FilterOffIcon`, `FingerprintIcon`, `FishIcon`, `FlagIcon`, `FlameIcon`,
-`FloppyIcon`, `FlowerIcon`, `FolderIcon`, `FolderOpenIcon`, `FolderPlusIcon`,
-`FolderSearchIcon`, `FolderShareIcon`, `FootballIcon`, `FriedEggIcon`, `FunctionIcon`,
-`GearIcon`, `GitCompareIcon`, `GraduationCapIcon`, `GridIcon`, `GridPlusIcon`,
-`GripHorizontalIcon`, `GripVerticalIcon`, `HeadingIcon`, `Heading1Icon`, `Heading2Icon`,
-`Heading3Icon`, `Heading4Icon`, `Heading5Icon`, `Heading6Icon`, `HeartIcon`, `HierarchyIcon`,
-`HighlighterIcon`, `HistoryIcon`, `HomeIcon`, `HourglassIcon`, `InboxIcon`, `ItalicIcon`, `KanbanIcon`,
-`KeyIcon`, `KeyboardIcon`, `LaptopIcon`, `LaptopOffIcon`, `LeafIcon`, `LetterCaseIcon`,
-`LineChartIcon`, `LinkIcon`, `LinkPlusIcon`, `ListIcon`, `ListChecksIcon`, `ListDetailsIcon`,
-`ListNumbersIcon`, `LoaderIcon`, `LockIcon`, `LockOpenIcon`, `LogoutIcon`, `MailIcon`, `MailAlertIcon`,
-`MapPinIcon`, `MarkdownIcon`, `MathFractionIcon`, `MathSymbolsIcon`, `MaximizeIcon`,
-`MegaphoneIcon`, `MenuIcon`, `MessagesIcon`, `MinusIcon`, `MobileIcon`, `MoonIcon`,
-`MovieIcon`, `MusicIcon`, `NoteIcon`, `NotebookIcon`, `NumberIcon`, `OctagonAlertIcon`,
-`PaletteIcon`, `PaperPlaneIcon`, `PaperclipIcon`, `PapersIcon`, `PauseIcon`, `PawIcon`, `PencilIcon`,
-`PencilPlusIcon`, `PencilRulerIcon`, `PepperIcon`, `PhotoIcon`, `PigIcon`, `PinIcon`, `PinOffIcon`,
-`PinOutlineIcon`, `PlaneIcon`, `PlantIcon`, `PlayIcon`, `PlugIcon`, `PlusIcon`, `PotIcon`,
-`PresentationIcon`, `ProgressIcon`, `PuzzleIcon`, `QuoteIcon`, `RectangleIcon`,
-`RectangleTallIcon`, `RefreshIcon`, `RegexIcon`, `RepeatIcon`, `RepeatOffIcon`, `ReplaceIcon`,
-`RestoreIcon`, `RobotIcon`, `RocketIcon`, `RouteIcon`, `RowInsertBottomIcon`,
-`RowInsertTopIcon`, `RowRemoveIcon`, `RowsIcon`, `SaladIcon`, `ScaleIcon`, `SchemaIcon`,
-`ScissorsIcon`, `ScreenIcon`, `SearchIcon`, `SeedlingIcon`, `SelectAllIcon`, `SelectorIcon`,
-`SeparatorIcon`, `ServerIcon`, `ShareIcon`, `SheetStackIcon`, `ShieldCheckIcon`,
-`ShieldLockIcon`, `SidebarLeftIcon`, `SidebarLeftCollapseIcon`, `SidebarLeftExpandIcon`,
-`SidebarRightIcon`, `SidebarRightCollapseIcon`, `SidebarRightExpandIcon`, `SlidersIcon`,
+`AlarmClockIcon`, `AppleIcon`, `AppleLogoIcon`, `AppWindowIcon`, `ArchiveIcon`,
+`ArrowAutofitWidthIcon`, `ArrowBackUpIcon`, `ArrowBarToLeftIcon`, `ArrowBarToRightIcon`,
+`ArrowForwardUpIcon`, `ArrowLeftIcon`, `ArrowLineDownIcon`, `ArrowLineLeftIcon`,
+`ArrowLineRightIcon`, `ArrowLineUpIcon`, `ArrowRightIcon`, `ArrowsDiffIcon`, `ArrowsMaximizeIcon`,
+`ArrowsMinimizeIcon`, `ArrowUpRightIcon`, `AtIcon`, `BackpackIcon`, `BanIcon`, `BeerIcon`,
+`BellIcon`, `BikeIcon`, `BinaryTreeIcon`, `BoldIcon`, `BoltIcon`, `BookIcon`, `BookmarkIcon`,
+`BookmarkPlusIcon`, `BoxIcon`, `BreadIcon`, `BriefcaseIcon`, `BulbIcon`, `CakeIcon`,
+`CalendarBlankIcon`, `CalendarCheckIcon`, `CalendarClockIcon`, `CalendarDotIcon`, `CalendarDueIcon`,
+`CalendarGridIcon`, `CalendarIcon`, `CalendarMonthIcon`, `CalendarOffIcon`, `CalendarPlusIcon`,
+`CalendarStatsIcon`, `CalendarUserIcon`, `CalendarWeekIcon`, `CalendarXIcon`, `CameraIcon`,
+`CardsIcon`, `CaretDownIcon`, `CaretRightIcon`, `CategoryIcon`, `ChartIcon`, `CheckIcon`,
+`CheckSquareIcon`, `ChefHatIcon`, `ChevronDownIcon`, `ChevronLeftIcon`, `ChevronRightIcon`,
+`ChevronUpIcon`, `ChipIcon`, `CircleAlertIcon`, `CircleCheckIcon`, `CircleDashedIcon`,
+`CircleDotIcon`, `CircleInfoIcon`, `CircleOffIcon`, `CircleXIcon`, `ClipboardCheckIcon`,
+`ClipboardIcon`, `ClipboardListIcon`, `ClockEditIcon`, `ClockIcon`, `ClockPlusIcon`, `CloseIcon`,
+`CloudCheckIcon`, `CloudDownloadIcon`, `CloudIcon`, `CloudOffIcon`, `CloudStormIcon`, `CloudUpIcon`,
+`CloudXIcon`, `CodeIcon`, `CoffeeIcon`, `ColumnInsertLeftIcon`, `ColumnInsertRightIcon`,
+`ColumnRemoveIcon`, `ColumnsIcon`, `CommandIcon`, `ConfettiIcon`, `CopyIcon`, `CopyPlusIcon`,
+`DashboardIcon`, `DatabaseIcon`, `DesktopAlertIcon`, `DesktopIcon`, `DevicesIcon`, `DotIcon`,
+`DotsIcon`, `DotsVerticalIcon`, `DownloadIcon`, `DrumstickIcon`, `EraserIcon`, `ExternalLinkIcon`,
+`EyeIcon`, `EyeOffIcon`, `FeatherIcon`, `FileCodeIcon`, `FileDocxIcon`, `FileDownloadIcon`,
+`FileExportIcon`, `FileIcon`, `FileImportIcon`, `FileOffIcon`, `FilePdfIcon`, `FilePlusIcon`,
+`FileSearchIcon`, `FileSpreadsheetIcon`, `FileTextIcon`, `FileTimeIcon`, `FileUploadIcon`,
+`FileZipIcon`, `FilterIcon`, `FilterOffIcon`, `FingerprintIcon`, `FishIcon`, `FlagIcon`,
+`FlameIcon`, `FloppyIcon`, `FlowerIcon`, `FolderIcon`, `FolderOpenIcon`, `FolderPlusIcon`,
+`FolderSearchIcon`, `FolderShareIcon`, `FootballIcon`, `FriedEggIcon`, `FunctionIcon`, `GearIcon`,
+`GitCompareIcon`, `GraduationCapIcon`, `GridIcon`, `GridPlusIcon`, `GripHorizontalIcon`,
+`GripVerticalIcon`, `Heading1Icon`, `Heading2Icon`, `Heading3Icon`, `Heading4Icon`, `Heading5Icon`,
+`Heading6Icon`, `HeadingIcon`, `HeartIcon`, `HierarchyIcon`, `HighlighterIcon`, `HistoryIcon`,
+`HomeIcon`, `HourglassIcon`, `InboxIcon`, `ItalicIcon`, `KanbanIcon`, `KeyboardIcon`, `KeyIcon`,
+`LaptopIcon`, `LaptopOffIcon`, `LeafIcon`, `LetterCaseIcon`, `LineChartIcon`, `LinkIcon`,
+`LinkPlusIcon`, `LinuxIcon`, `ListChecksIcon`, `ListDetailsIcon`, `ListIcon`, `ListNumbersIcon`,
+`LoaderIcon`, `LockIcon`, `LockOpenIcon`, `LogoutIcon`, `MailAlertIcon`, `MailIcon`, `MapPinIcon`,
+`MarkdownIcon`, `MathFractionIcon`, `MathSymbolsIcon`, `MaximizeIcon`, `MegaphoneIcon`, `MenuIcon`,
+`MessagesIcon`, `MinusIcon`, `MobileIcon`, `MoonIcon`, `MovieIcon`, `MusicIcon`, `NotebookIcon`,
+`NoteIcon`, `NumberIcon`, `OctagonAlertIcon`, `PaletteIcon`, `PaperclipIcon`, `PaperPlaneIcon`,
+`PapersIcon`, `PauseIcon`, `PawIcon`, `PencilIcon`, `PencilPlusIcon`, `PencilRulerIcon`,
+`PepperIcon`, `PhotoIcon`, `PigIcon`, `PinIcon`, `PinOffIcon`, `PinOutlineIcon`, `PlaneIcon`,
+`PlantIcon`, `PlayIcon`, `PlugIcon`, `PlusIcon`, `PotIcon`, `PresentationIcon`, `ProgressIcon`,
+`PuzzleIcon`, `QuoteIcon`, `RectangleIcon`, `RectangleTallIcon`, `RefreshIcon`, `RegexIcon`,
+`RepeatIcon`, `RepeatOffIcon`, `ReplaceIcon`, `RestoreIcon`, `RobotIcon`, `RocketIcon`, `RouteIcon`,
+`RowInsertBottomIcon`, `RowInsertTopIcon`, `RowRemoveIcon`, `RowsIcon`, `SaladIcon`, `ScaleIcon`,
+`SchemaIcon`, `ScissorsIcon`, `ScreenIcon`, `SearchIcon`, `SeedlingIcon`, `SelectAllIcon`,
+`SelectorIcon`, `SeparatorIcon`, `ServerIcon`, `ShareIcon`, `SheetStackIcon`, `ShieldCheckIcon`,
+`ShieldLockIcon`, `SidebarLeftCollapseIcon`, `SidebarLeftExpandIcon`, `SidebarLeftIcon`,
+`SidebarRightCollapseIcon`, `SidebarRightExpandIcon`, `SidebarRightIcon`, `SlidersIcon`,
 `SmileIcon`, `SnowflakeIcon`, `SoupIcon`, `SparklesIcon`, `SpellcheckIcon`, `SquareCheckIcon`,
-`StackIcon`, `StarIcon`, `StarFilledIcon`, `StarOffIcon`, `SteakIcon`, `StickyNoteIcon`,
-`StrikethroughIcon`, `SubtaskIcon`, `SumIcon`, `SunIcon`, `SwatchIcon`, `TableIcon`,
-`TableOffIcon`, `TableRowIcon`, `TabletIcon`, `TagIcon`, `TagOffIcon`, `TargetIcon`,
-`TargetArrowIcon`, `TerminalIcon`, `TextSizeIcon`, `TimelineIcon`, `TopologyIcon`,
-`TransformIcon`, `TrashIcon`, `TrashXIcon`, `TrophyIcon`, `UnlinkIcon`, `UploadIcon`,
-`UserIcon`, `UserCircleIcon`, `UserMinusIcon`, `UsersIcon`, `WandIcon`, `WarningIcon`,
-`WifiIcon`, `WifiOffIcon`, `WorldIcon`, `WritingIcon`, `ZoomInIcon`, `ZoomOutIcon`.
+`StackIcon`, `StarFilledIcon`, `StarIcon`, `StarOffIcon`, `SteakIcon`, `StickyNoteIcon`,
+`StrikethroughIcon`, `SubtaskIcon`, `SumIcon`, `SunIcon`, `SwatchIcon`, `TableIcon`, `TableOffIcon`,
+`TableRowIcon`, `TabletIcon`, `TagIcon`, `TagOffIcon`, `TargetArrowIcon`, `TargetIcon`,
+`TerminalIcon`, `TextSizeIcon`, `TimelineIcon`, `TopologyIcon`, `TransformIcon`, `TrashIcon`,
+`TrashXIcon`, `TrophyIcon`, `UnlinkIcon`, `UploadIcon`, `UserCircleIcon`, `UserIcon`,
+`UserMinusIcon`, `UsersIcon`, `WandIcon`, `WarningIcon`, `WifiIcon`, `WifiOffIcon`, `WindowsIcon`,
+`WorldIcon`, `WritingIcon`, `ZoomInIcon`, `ZoomOutIcon`.
 
 ## Publishing
 

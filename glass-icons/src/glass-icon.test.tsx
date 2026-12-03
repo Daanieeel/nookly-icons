@@ -2,6 +2,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import * as library from "./index.ts";
 import {
+  AppleLogoIcon,
   CalendarIcon,
   ChartIcon,
   ClockEditIcon,
@@ -25,6 +26,8 @@ import {
   AlarmClockIcon,
   FileTimeIcon,
   HourglassIcon,
+  LinuxIcon,
+  WindowsIcon,
 } from "./index.ts";
 
 afterEach(cleanup);
@@ -478,5 +481,45 @@ describe("an icon in the text colour", () => {
   // What shows behind the glass stops at the glass, not at the cuts in it.
   it("does not let the back shape show through the cuts", () => {
     expect(icon().querySelectorAll("mask[id$='-outside'] circle")).toHaveLength(0);
+  });
+});
+
+describe("the brand tone", () => {
+  const panes = (node: React.ReactElement) =>
+    svgOf(node).querySelectorAll("mask[id$='-inside']").length;
+  const colours = (node: React.ReactElement) =>
+    [...svgOf(node).querySelectorAll("linearGradient[id$='-back'] stop")].map((stop) =>
+      stop.getAttribute("stop-color"),
+    );
+
+  it("draws every part of a logo as glass of its own", () => {
+    expect(panes(<WindowsIcon tone="brand" />)).toBe(4);
+    expect(panes(<LinuxIcon tone="brand" />)).toBe(5);
+    expect(panes(<AppleLogoIcon tone="brand" />)).toBe(1);
+  });
+
+  it("draws a logo in one piece in any other tone", () => {
+    expect(panes(<WindowsIcon />)).toBe(1);
+    expect(panes(<WindowsIcon tone="color" />)).toBe(1);
+  });
+
+  it("gives each pane of Windows its colour", () => {
+    expect(colours(<WindowsIcon tone="brand" />)).toEqual(
+      expect.arrayContaining(["#f25022", "#7fba00", "#00a4ef", "#ffb900"]),
+    );
+  });
+
+  it("follows the surface: the Apple logo is white on a dark one", () => {
+    expect(colours(<AppleLogoIcon tone="brand" />)).toContain("#1d1d1f");
+    expect(colours(<AppleLogoIcon tone="brand" theme="dark" />)).toContain("#f5f5f7");
+  });
+
+  it("lets a colour that is asked for win", () => {
+    expect(panes(<WindowsIcon tone="brand" color="#3b82f6" />)).toBe(1);
+  });
+
+  it("leaves an icon without a brand grey", () => {
+    expect(panes(<FolderIcon tone="brand" />)).toBe(1);
+    expect(colours(<FolderIcon tone="brand" />)).toEqual(colours(<FolderIcon />));
   });
 });

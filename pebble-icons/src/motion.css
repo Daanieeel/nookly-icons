@@ -749,6 +749,56 @@
       --pebble-play: pebble-jelly 0.6s ease-in-out 0.12s;
     }
 
+    .pebble-windows__pane-1 {
+      transform-origin: 6.65px 6.65px;
+      --pebble-play: pebble-boing 0.5s ease-in-out;
+    }
+
+    .pebble-windows__pane-2 {
+      transform-origin: 17.35px 6.65px;
+      --pebble-play: pebble-boing 0.5s ease-in-out 0.07s;
+    }
+
+    .pebble-windows__pane-4 {
+      transform-origin: 17.35px 17.35px;
+      --pebble-play: pebble-boing 0.5s ease-in-out 0.14s;
+    }
+
+    .pebble-windows__pane-3 {
+      transform-origin: 6.65px 17.35px;
+      --pebble-play: pebble-boing 0.5s ease-in-out 0.21s;
+    }
+
+    .pebble-linux__body,
+    .pebble-linux__belly,
+    .pebble-linux__beak,
+    .pebble-linux__eyes {
+      transform-origin: 12px 21px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-linux__foot-l,
+    .pebble-linux__foot-r,
+    .pebble-paw__pad {
+      transform-origin: 12px 22px;
+      --pebble-play: pebble-thud 0.55s ease-in-out;
+    }
+
+    .pebble-apple-logo__body,
+    .pebble-folder-plus__flap,
+    .pebble-folder-search__flap,
+    .pebble-folder-share__flap,
+    .pebble-home__front,
+    .pebble-fried-egg__front {
+      transform-origin: 12px 22px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-apple-logo__leaf {
+      transform-origin: 12.4px 5.2px;
+      --pebble-play: pebble-swell 0.55s ease-in-out;
+    }
+
     .pebble-calendar-blank__mark {
       transform-origin: 12px 13.6px;
       --pebble-play: pebble-boing 0.5s ease-in-out;
@@ -1190,15 +1240,6 @@
     .pebble-file-off__front {
       transform-origin: 10.6px 22.4px;
       --pebble-play: pebble-shake 0.6s ease-in-out;
-    }
-
-    .pebble-folder-plus__flap,
-    .pebble-folder-search__flap,
-    .pebble-folder-share__flap,
-    .pebble-home__front,
-    .pebble-fried-egg__front {
-      transform-origin: 12px 22px;
-      --pebble-play: pebble-jelly 0.6s ease-in-out;
     }
 
     .pebble-folder-plus__mark {
@@ -2680,11 +2721,6 @@
       --pebble-play: pebble-puff 0.65s ease-in-out;
     }
 
-    .pebble-paw__pad {
-      transform-origin: 12px 22px;
-      --pebble-play: pebble-thud 0.55s ease-in-out;
-    }
-
     .pebble-paw__toe-1 {
       transform-origin: 4.2px 10.4px;
       --pebble-play: pebble-pop 0.5s ease-in-out 0.12s;
@@ -3110,6 +3146,45 @@
   }
   100% {
     transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes pebble-boing {
+  0% {
+    transform: scale(1, 1);
+  }
+  35% {
+    transform: scale(calc(1 + var(--pebble-spring) * 0.28), calc(1 + var(--pebble-spring) * -0.1));
+  }
+  65% {
+    transform: scale(calc(1 + var(--pebble-spring) * -0.07), calc(1 + var(--pebble-spring) * 0.1));
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes pebble-swell {
+  0% {
+    transform: scale(1, 1);
+  }
+  25% {
+    transform: scale(
+      calc(1 + var(--pebble-spring) * -0.16),
+      calc(1 + var(--pebble-spring) * -0.16)
+    );
+  }
+  58% {
+    transform: scale(calc(1 + var(--pebble-spring) * 0.14), calc(1 + var(--pebble-spring) * 0.14));
+  }
+  80% {
+    transform: scale(
+      calc(1 + var(--pebble-spring) * -0.04),
+      calc(1 + var(--pebble-spring) * -0.04)
+    );
+  }
+  100% {
+    transform: scale(1, 1);
   }
 }
 
@@ -3868,30 +3943,6 @@
   }
 }
 
-@keyframes pebble-swell {
-  0% {
-    transform: scale(1, 1);
-  }
-  25% {
-    transform: scale(
-      calc(1 + var(--pebble-spring) * -0.16),
-      calc(1 + var(--pebble-spring) * -0.16)
-    );
-  }
-  58% {
-    transform: scale(calc(1 + var(--pebble-spring) * 0.14), calc(1 + var(--pebble-spring) * 0.14));
-  }
-  80% {
-    transform: scale(
-      calc(1 + var(--pebble-spring) * -0.04),
-      calc(1 + var(--pebble-spring) * -0.04)
-    );
-  }
-  100% {
-    transform: scale(1, 1);
-  }
-}
-
 @keyframes pebble-scan {
   0% {
     transform: translate(0, 0) rotate(0) scale(1, 1);
@@ -4019,21 +4070,6 @@
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes pebble-boing {
-  0% {
-    transform: scale(1, 1);
-  }
-  35% {
-    transform: scale(calc(1 + var(--pebble-spring) * 0.28), calc(1 + var(--pebble-spring) * -0.1));
-  }
-  65% {
-    transform: scale(calc(1 + var(--pebble-spring) * -0.07), calc(1 + var(--pebble-spring) * 0.1));
-  }
-  100% {
-    transform: scale(1, 1);
   }
 }
 

@@ -3,7 +3,7 @@
 
 import { useId } from "react";
 import { type PebbleIcon, type PebbleIconProps, IconFrame } from "./frame.tsx";
-import { AREA, Movable, type Part, Parts, layered } from "./parts.tsx";
+import { AREA, Movable, type Part, Parts, type Surface, layered } from "./parts.tsx";
 
 /// A sign in a round badge on the lower right corner.
 export interface Sign {
@@ -23,6 +23,9 @@ export interface Drawing {
   hole?: Part[];
   /// Details cut through everything.
   mark?: Part[];
+  /// Drawn over everything in the brand tone only, in colours of its own: what the logo has in
+  /// places that are cut out of the icon.
+  inlay?: Part[];
   /// A line on top of the mark.
   over?: string;
   overWidth?: number;
@@ -69,7 +72,19 @@ const by = (id: string, used: boolean) => (used ? `url(#${id})` : undefined);
 function Picture({ drawing, ...props }: PebbleIconProps & { drawing: Drawing }) {
   // React's ids carry punctuation that `url(#…)` can't hold.
   const id = `pebble-${useId().replace(/[^\w-]/g, "")}`;
-  const { back = [], front, hole = [], mark = [], over, overWidth = 1.9, overMove, badge } = drawing;
+  const {
+    back = [],
+    front,
+    hole = [],
+    mark = [],
+    inlay = [],
+    over,
+    overWidth = 1.9,
+    overMove,
+    badge,
+  } = drawing;
+  const { tone, theme, ...rest } = props;
+  const brand: Surface | undefined = tone === "brand" ? (theme ?? "light") : undefined;
   const icon = drawing.name;
   const holes = `${id}-hole`;
   const marks = `${id}-mark`;
@@ -96,13 +111,14 @@ function Picture({ drawing, ...props }: PebbleIconProps & { drawing: Drawing }) 
         {sheets.map((sheet, at) => (
           // oxlint-disable-next-line react/no-array-index-key
           <g key={at} mask={by(`${id}-behind-${at}`, true)}>
-            <Parts icon={icon} parts={sheet} paint={INK} />
+            <Parts icon={icon} parts={sheet} paint={INK} brand={brand} />
           </g>
         ))}
         <g mask={by(holes, hole.length > 0)}>
-          <Parts icon={icon} parts={front} paint={INK} />
+          <Parts icon={icon} parts={front} paint={INK} brand={brand} />
         </g>
       </g>
+      {brand && inlay.length > 0 && <Parts icon={icon} parts={inlay} paint={INK} brand={brand} />}
       {over && (
         <Movable icon={icon} move={overMove}>
           <path
@@ -118,7 +134,7 @@ function Picture({ drawing, ...props }: PebbleIconProps & { drawing: Drawing }) 
     </>
   );
 
-  const { size, title, ...svg } = props;
+  const { size, title, ...svg } = rest;
   return (
     <IconFrame {...svg} size={size} title={title} name={drawing.name}>
       {badge ? (
@@ -160,6 +176,7 @@ function movable(drawing: Drawing): Drawing {
     front: layered("front", drawing.front),
     hole: drawing.hole && layered("front", drawing.hole),
     mark: drawing.mark && layered("mark", drawing.mark),
+    inlay: drawing.inlay && layered("mark", drawing.inlay),
     overMove: drawing.over && (drawing.overMove ?? "over"),
   };
 }

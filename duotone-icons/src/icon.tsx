@@ -3,7 +3,7 @@
 
 import { useId } from "react";
 import { type DuotoneIcon, type DuotoneIconProps, IconFrame } from "./frame.tsx";
-import { AREA, Movable, type Part, Parts, layered } from "./parts.tsx";
+import { AREA, Movable, type Part, Parts, type Surface, layered } from "./parts.tsx";
 
 /// A sign in a round badge on the lower right corner.
 export interface Sign {
@@ -51,7 +51,17 @@ const by = (id: string, used: boolean) => (used ? `url(#${id})` : undefined);
 /// overlap the tint is no stronger, and an outline stops where it runs into another part, so
 /// only the outline of the whole shape is drawn. A line is only ever a stroke, and a shape's
 /// outline stops where a line runs into it, so a shaft flows into its arrowhead.
-function Layer({ icon, id, parts }: { icon: string; id: string; parts: readonly Part[] }) {
+function Layer({
+  icon,
+  id,
+  parts,
+  brand,
+}: {
+  icon: string;
+  id: string;
+  parts: readonly Part[];
+  brand?: Surface;
+}) {
   const shapes = parts.filter((part) => part.kind !== "line");
   const lines = parts.filter((part) => part.kind === "line");
   const joined = shapes.length + lines.length > 1;
@@ -74,15 +84,15 @@ function Layer({ icon, id, parts }: { icon: string; id: string; parts: readonly 
         </defs>
       )}
       <g opacity={TINT}>
-        <Parts icon={icon} parts={shapes} paint={{ fill: "currentColor" }} />
+        <Parts icon={icon} parts={shapes} paint={{ fill: "currentColor" }} brand={brand} />
       </g>
       {shapes.map((part, at) => (
         // oxlint-disable-next-line react/no-array-index-key
         <g key={at} mask={by(`${id}-${at}`, joined)}>
-          <Parts icon={icon} parts={[part]} paint={OUTLINED} />
+          <Parts icon={icon} parts={[part]} paint={OUTLINED} brand={brand} />
         </g>
       ))}
-      <Parts icon={icon} parts={lines} paint={OUTLINED} />
+      <Parts icon={icon} parts={lines} paint={OUTLINED} brand={brand} />
     </>
   );
 }
@@ -90,7 +100,18 @@ function Layer({ icon, id, parts }: { icon: string; id: string; parts: readonly 
 function Picture({ drawing, ...props }: DuotoneIconProps & { drawing: Drawing }) {
   // React's ids carry punctuation that `url(#…)` can't hold.
   const id = `duotone-${useId().replace(/[^\w-]/g, "")}`;
-  const { back = [], front, hole = [], mark = [], over, overWidth = 1.9, overMove, badge } = drawing;
+  const {
+    back = [],
+    front,
+    hole = [],
+    mark = [],
+    over,
+    overWidth = 1.9,
+    overMove,
+    badge,
+  } = drawing;
+  const { tone, theme, ...rest } = props;
+  const brand: Surface | undefined = tone === "brand" ? (theme ?? "light") : undefined;
   const icon = drawing.name;
   const holes = `${id}-hole`;
   const clear = `${id}-clear`;
@@ -124,11 +145,11 @@ function Picture({ drawing, ...props }: DuotoneIconProps & { drawing: Drawing })
       {sheets.map((sheet, at) => (
         // oxlint-disable-next-line react/no-array-index-key
         <g key={at} mask={by(`${id}-behind-${at}`, true)}>
-          <Layer icon={icon} id={`${id}-sheet-${at}`} parts={sheet} />
+          <Layer icon={icon} id={`${id}-sheet-${at}`} parts={sheet} brand={brand} />
         </g>
       ))}
       <g mask={by(holes, hole.length > 0)}>
-        <Layer icon={icon} id={`${id}-front`} parts={front} />
+        <Layer icon={icon} id={`${id}-front`} parts={front} brand={brand} />
       </g>
       {outlined.length > 0 && <Parts icon={icon} parts={outlined} paint={OUTLINED} />}
       {mark.length > 0 && <Parts icon={icon} parts={mark} paint={SOLID} />}
@@ -147,7 +168,7 @@ function Picture({ drawing, ...props }: DuotoneIconProps & { drawing: Drawing })
     </>
   );
 
-  const { size, title, ...svg } = props;
+  const { size, title, ...svg } = rest;
   return (
     <IconFrame {...svg} size={size} title={title} name={drawing.name}>
       <g opacity={SOFTNESS}>

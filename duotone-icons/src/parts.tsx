@@ -6,6 +6,15 @@ import type { ReactNode } from "react";
 /// The area masks work on, wide enough for shapes that reach past the grid.
 export const AREA = { x: -5, y: -5, width: 34, height: 34 };
 
+/// A colour for the brand tone: one for every surface, or one for a light and one for a dark one.
+export type Colour = string | readonly [light: string, dark: string];
+
+/// The surface a brand coloured icon sits on.
+export type Surface = "light" | "dark";
+
+const colourOn = (colour: Colour, surface: Surface) =>
+  typeof colour === "string" ? colour : colour[surface === "dark" ? 1 : 0];
+
 export type Part = (
   | {
       kind: "rect";
@@ -26,6 +35,8 @@ export type Part = (
   opacity?: number;
   /// Names a part that can move on its own, for `motion.css`.
   move?: string;
+  /// What colour the part has in the brand tone. Without one it keeps the colour of the icon.
+  brand?: Colour;
 };
 
 export const rect = (
@@ -56,6 +67,10 @@ export const line = (d: string, width: number, transform?: string): Part => ({
 
 /// The same part as a sheet of its own.
 export const sheer = (opacity: number, part: Part): Part => ({ ...part, opacity });
+
+/// The same shapes in the colour they have in the brand tone.
+export const branded = (colour: Colour, parts: Part[]): Part[] =>
+  parts.map((part) => ({ ...part, brand: colour }));
 
 /// The same shapes as one part that can move, named for `motion.css`.
 export const moving = (move: string, parts: Part[]): Part[] =>
@@ -107,10 +122,31 @@ export interface Paint {
   strokeWidth?: number;
 }
 
-function Drawn({ part, paint, grow }: { part: Part; paint: Paint; grow: number }) {
-  const { fill, fillOpacity, stroke, strokeWidth } = paint;
+function Drawn({
+  part,
+  paint,
+  grow,
+  brand,
+}: {
+  part: Part;
+  paint: Paint;
+  grow: number;
+  brand?: Surface;
+}) {
+  // Only what is painted in the icon's own colour takes the brand colour: masks stay as they are.
+  const own = brand && part.brand ? colourOn(part.brand, brand) : undefined;
+  const fill = own && paint.fill === "currentColor" ? own : paint.fill;
+  const { fillOpacity, strokeWidth } = paint;
+  const stroke = own && paint.stroke === "currentColor" ? own : paint.stroke;
   const { transform } = part;
-  const shape = { fill, fillOpacity, stroke, strokeWidth, strokeLinejoin: "round" as const, transform };
+  const shape = {
+    fill,
+    fillOpacity,
+    stroke,
+    strokeWidth,
+    strokeLinejoin: "round" as const,
+    transform,
+  };
   switch (part.kind) {
     case "rect":
       return (
@@ -146,17 +182,20 @@ function Drawn({ part, paint, grow }: { part: Part; paint: Paint; grow: number }
 
 /// Parts in one paint. A line is a stroke in the paint's `stroke`, or else its `fill`; `grow`
 /// makes it that much wider, for a mask that has to reach past an outline. A part that can
-/// move sits in a group of its own.
+/// move sits in a group of its own. With a `brand` surface, parts that have a brand colour
+/// are painted in it.
 export function Parts({
   icon,
   parts,
   paint,
   grow = 0,
+  brand,
 }: {
   icon: string;
   parts: readonly Part[];
   paint: Paint;
   grow?: number;
+  brand?: Surface;
 }) {
   return together(parts).map((run, index) => (
     // A drawing never changes, so a shape's place in it is its identity.
@@ -164,7 +203,7 @@ export function Parts({
     <Movable key={index} icon={icon} move={run[0].move}>
       {run.map((part, at) => (
         // oxlint-disable-next-line react/no-array-index-key
-        <Drawn key={at} part={part} paint={paint} grow={grow} />
+        <Drawn key={at} part={part} paint={paint} grow={grow} brand={brand} />
       ))}
     </Movable>
   ));

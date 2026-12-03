@@ -6,6 +6,7 @@ import * as library from "../src/index.ts";
 import { FRAMES, type Move, type Table } from "./kit.ts";
 import { draw, jelly, performer } from "./shared.ts";
 import { arrows } from "./sets/arrows.ts";
+import { brands } from "./sets/brands.ts";
 import { calendar } from "./sets/calendar.ts";
 import { core } from "./sets/core.ts";
 import { devices } from "./sets/devices.ts";
@@ -19,6 +20,7 @@ import { world } from "./sets/world.ts";
 export const MOTIONS: Table = {
   ...core,
   ...arrows,
+  ...brands,
   ...calendar,
   ...devices,
   ...documents,
@@ -69,7 +71,9 @@ function rules(motions: [string, Move[]][]): string[] {
       parts: move.parts.filter((part) => has.has(`${icon}__${part}`)),
     }));
     const moves = there.filter((move) => move.parts.length > 0);
-    const acts = moves.some((move) => move.lines.some((line) => /^--pebble-(play|shape): /.test(line)));
+    const acts = moves.some((move) =>
+      move.lines.some((line) => /^--pebble-(play|shape): /.test(line)),
+    );
     if (!acts && has.has(`${icon}__front`)) moves.push(jelly("front"));
     for (const { parts, lines, child } of moves) {
       const key = lines.join("\n");
