@@ -5,6 +5,8 @@ no dependencies, and no stylesheet unless the icons should move.
 
 ![Glass icons in motion, on a light and a dark surface](https://raw.githubusercontent.com/Daanieeel/nookly-icons/main/glass-icons/assets/motion.gif)
 
+**[Browse all icons at nookly.work →](https://nookly.work/open-source/glass-icons)**
+
 ```bash
 npm install @nookly/glass-icons
 ```

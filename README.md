@@ -9,6 +9,10 @@ separately. Run a pack's scripts from its directory, or with `bun run --cwd <pac
 | [`@nookly/pebble-icons`](./pebble-icons)       | Flat, solid, smooth shapes in one colour. Layers are split by a thin gap and details are cut through.    |
 | [`@nookly/duotone-icons`](./duotone-icons)     | The pebble set as an outline round a lightly tinted fill, in one colour. Quieter, for lists and toolbars. |
 
+Browse every icon: [glass-icons](https://nookly.work/open-source/glass-icons),
+[pebble-icons](https://nookly.work/open-source/pebble-icons) and
+[duotone-icons](https://nookly.work/open-source/duotone-icons).
+
 `pebble-icons` and `duotone-icons` are drawn from the same shapes, with every corner rounded, so a
 product can use one for navigation and the other for dense lists and still feel like one set. They
 take the text colour around them, so there is nothing to theme.

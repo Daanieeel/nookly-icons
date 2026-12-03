@@ -5,6 +5,8 @@ fill. Plain SVG, no dependencies and no stylesheet.
 
 ![The same icons in motion, on a light and a dark surface](https://raw.githubusercontent.com/Daanieeel/nookly-icons/main/duotone-icons/assets/motion.gif)
 
+**[Browse all icons at nookly.work →](https://nookly.work/open-source/duotone-icons)**
+
 ```bash
 npm install @nookly/duotone-icons
 ```
