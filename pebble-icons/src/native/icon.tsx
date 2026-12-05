@@ -6,7 +6,10 @@ import { useId } from "react";
 import { Circle, Defs, G, Mask, Path, Rect } from "react-native-svg";
 import { BADGE, type Drawing, GAP, defineDrawing, movable } from "../drawing.ts";
 import { plan } from "../plan.ts";
+import { DanceContext, type Dance, useDancer } from "./dance.ts";
 import { type PebbleIcon, type PebbleIconProps, IconFrame } from "./frame.tsx";
+import { FRAMES } from "./motion/frames.ts";
+import { prefersLessMotion } from "./reduced-motion.ts";
 import { AREA, Movable, type Part, Parts } from "./parts.tsx";
 
 export type { Drawing, Sign } from "../drawing.ts";
@@ -31,11 +34,16 @@ function Cut({ id, parts, around = 0 }: { id: string; parts: readonly Part[]; ar
 
 const by = (id: string, used: boolean) => (used ? `url(#${id})` : undefined);
 
-function Picture({ drawing, ...props }: PebbleIconProps & { drawing: Drawing }) {
+function Picture({
+  drawing,
+  dance,
+  ...props
+}: PebbleIconProps & { drawing: Drawing; dance?: Dance }) {
   // React's ids carry punctuation that `url(#…)` can't hold.
   const id = `pebble-${useId().replace(/[^\w-]/g, "")}`;
   const { over, overWidth = 1.9, overMove, badge } = drawing;
-  const { tone, theme, ...rest } = props;
+  const { tone, theme, pressed, ...rest } = props;
+  const dancer = useDancer(dance, pressed, FRAMES, prefersLessMotion);
   const { front, hole, mark, inlay, brand, sheets, inFront } = plan(drawing, tone, theme);
   const holes = `${id}-hole`;
   const marks = `${id}-mark`;
@@ -83,43 +91,46 @@ function Picture({ drawing, ...props }: PebbleIconProps & { drawing: Drawing }) 
   const { size, title, ...svg } = rest;
   return (
     <IconFrame {...svg} size={size} title={title} name={drawing.name}>
-      {badge ? (
-        <>
-          <Defs>
-            <Mask id={clear} maskUnits="userSpaceOnUse" {...AREA}>
-              <Rect {...AREA} fill="#fff" />
-              <Circle cx={BADGE.cx} cy={BADGE.cy} r={BADGE.clear} fill="#000" />
-            </Mask>
-            <Mask id={sign} maskUnits="userSpaceOnUse" {...AREA}>
-              <Rect {...AREA} fill="#fff" />
-              <Path
-                d={badge.sign}
-                fill="#000"
-                stroke="#000"
-                strokeWidth={badge.width ?? 2.5}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </Mask>
-          </Defs>
-          <G mask={by(clear, true)}>{picture}</G>
-          <Movable move="badge">
-            <G mask={by(sign, true)}>
-              <Circle cx={BADGE.cx} cy={BADGE.cy} r={BADGE.r} fill="currentColor" />
-            </G>
-          </Movable>
-        </>
-      ) : (
-        picture
-      )}
+      <DanceContext.Provider value={dancer}>
+        {badge ? (
+          <>
+            <Defs>
+              <Mask id={clear} maskUnits="userSpaceOnUse" {...AREA}>
+                <Rect {...AREA} fill="#fff" />
+                <Circle cx={BADGE.cx} cy={BADGE.cy} r={BADGE.clear} fill="#000" />
+              </Mask>
+              <Mask id={sign} maskUnits="userSpaceOnUse" {...AREA}>
+                <Rect {...AREA} fill="#fff" />
+                <Path
+                  d={badge.sign}
+                  fill="#000"
+                  stroke="#000"
+                  strokeWidth={badge.width ?? 2.5}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </Mask>
+            </Defs>
+            <G mask={by(clear, true)}>{picture}</G>
+            <Movable move="badge">
+              <G mask={by(sign, true)}>
+                <Circle cx={BADGE.cx} cy={BADGE.cy} r={BADGE.r} fill="currentColor" />
+              </G>
+            </Movable>
+          </>
+        ) : (
+          picture
+        )}
+      </DanceContext.Provider>
     </IconFrame>
   );
 }
 
-export function createPebbleIcon(source: Drawing): PebbleIcon {
+/// A component for a drawing. `dance` is what its parts do when it is pressed.
+export function createPebbleIcon(source: Drawing, dance?: Dance): PebbleIcon {
   const drawing = movable(source);
   function Icon(props: PebbleIconProps) {
-    return <Picture {...props} drawing={drawing} />;
+    return <Picture {...props} drawing={drawing} dance={dance} />;
   }
   Icon.displayName = `PebbleIcon(${drawing.name})`;
   return Icon;

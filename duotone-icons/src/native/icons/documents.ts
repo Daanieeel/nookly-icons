@@ -1,41 +1,135 @@
 /// Written by `bun run entries` from `drawings/documents.ts`. Do not edit it by hand.
 
 import * as drawings from "../../drawings/documents.ts";
+import * as dances from "../motion/documents.ts";
 import { createDuotoneIcon } from "../icon.tsx";
 
-export const ArchiveIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ArchiveIcon);
-export const BookmarkPlusIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BookmarkPlusIcon);
-export const BoxIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BoxIcon);
-export const ClipboardIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ClipboardIcon);
-export const ClipboardListIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ClipboardListIcon);
-export const CopyIcon = /* @__PURE__ */ createDuotoneIcon(drawings.CopyIcon);
-export const CopyPlusIcon = /* @__PURE__ */ createDuotoneIcon(drawings.CopyPlusIcon);
-export const FeatherIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FeatherIcon);
-export const FileCodeIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FileCodeIcon);
-export const FileDocxIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FileDocxIcon);
-export const FileDownloadIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FileDownloadIcon);
-export const FileExportIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FileExportIcon);
-export const FileOffIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FileOffIcon);
-export const FilePdfIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FilePdfIcon);
-export const FilePlusIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FilePlusIcon);
-export const FileSearchIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FileSearchIcon);
-export const FileSpreadsheetIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FileSpreadsheetIcon);
-export const FileTextIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FileTextIcon);
-export const FileTimeIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FileTimeIcon);
-export const FileUploadIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FileUploadIcon);
-export const FileZipIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FileZipIcon);
-export const FolderOpenIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FolderOpenIcon);
-export const FolderPlusIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FolderPlusIcon);
-export const FolderSearchIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FolderSearchIcon);
-export const FolderShareIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FolderShareIcon);
-export const InboxIcon = /* @__PURE__ */ createDuotoneIcon(drawings.InboxIcon);
-export const MailAlertIcon = /* @__PURE__ */ createDuotoneIcon(drawings.MailAlertIcon);
-export const MailIcon = /* @__PURE__ */ createDuotoneIcon(drawings.MailIcon);
-export const MarkdownIcon = /* @__PURE__ */ createDuotoneIcon(drawings.MarkdownIcon);
-export const NotebookIcon = /* @__PURE__ */ createDuotoneIcon(drawings.NotebookIcon);
-export const PapersIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PapersIcon);
-export const PencilPlusIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PencilPlusIcon);
-export const SheetStackIcon = /* @__PURE__ */ createDuotoneIcon(drawings.SheetStackIcon);
-export const SquareCheckIcon = /* @__PURE__ */ createDuotoneIcon(drawings.SquareCheckIcon);
-export const StickyNoteIcon = /* @__PURE__ */ createDuotoneIcon(drawings.StickyNoteIcon);
-export const WritingIcon = /* @__PURE__ */ createDuotoneIcon(drawings.WritingIcon);
+export const ArchiveIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ArchiveIcon,
+  dances.ArchiveIcon,
+);
+export const BookmarkPlusIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.BookmarkPlusIcon,
+  dances.BookmarkPlusIcon,
+);
+export const BoxIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BoxIcon, dances.BoxIcon);
+export const ClipboardIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ClipboardIcon,
+  dances.ClipboardIcon,
+);
+export const ClipboardListIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ClipboardListIcon,
+  dances.ClipboardListIcon,
+);
+export const CopyIcon = /* @__PURE__ */ createDuotoneIcon(drawings.CopyIcon, dances.CopyIcon);
+export const CopyPlusIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.CopyPlusIcon,
+  dances.CopyPlusIcon,
+);
+export const FeatherIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.FeatherIcon,
+  dances.FeatherIcon,
+);
+export const FileCodeIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.FileCodeIcon,
+  dances.FileCodeIcon,
+);
+export const FileDocxIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.FileDocxIcon,
+  dances.FileDocxIcon,
+);
+export const FileDownloadIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.FileDownloadIcon,
+  dances.FileDownloadIcon,
+);
+export const FileExportIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.FileExportIcon,
+  dances.FileExportIcon,
+);
+export const FileOffIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.FileOffIcon,
+  dances.FileOffIcon,
+);
+export const FilePdfIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.FilePdfIcon,
+  dances.FilePdfIcon,
+);
+export const FilePlusIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.FilePlusIcon,
+  dances.FilePlusIcon,
+);
+export const FileSearchIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.FileSearchIcon,
+  dances.FileSearchIcon,
+);
+export const FileSpreadsheetIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.FileSpreadsheetIcon,
+  dances.FileSpreadsheetIcon,
+);
+export const FileTextIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.FileTextIcon,
+  dances.FileTextIcon,
+);
+export const FileTimeIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.FileTimeIcon,
+  dances.FileTimeIcon,
+);
+export const FileUploadIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.FileUploadIcon,
+  dances.FileUploadIcon,
+);
+export const FileZipIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.FileZipIcon,
+  dances.FileZipIcon,
+);
+export const FolderOpenIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.FolderOpenIcon,
+  dances.FolderOpenIcon,
+);
+export const FolderPlusIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.FolderPlusIcon,
+  dances.FolderPlusIcon,
+);
+export const FolderSearchIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.FolderSearchIcon,
+  dances.FolderSearchIcon,
+);
+export const FolderShareIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.FolderShareIcon,
+  dances.FolderShareIcon,
+);
+export const InboxIcon = /* @__PURE__ */ createDuotoneIcon(drawings.InboxIcon, dances.InboxIcon);
+export const MailAlertIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.MailAlertIcon,
+  dances.MailAlertIcon,
+);
+export const MailIcon = /* @__PURE__ */ createDuotoneIcon(drawings.MailIcon, dances.MailIcon);
+export const MarkdownIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.MarkdownIcon,
+  dances.MarkdownIcon,
+);
+export const NotebookIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.NotebookIcon,
+  dances.NotebookIcon,
+);
+export const PapersIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PapersIcon, dances.PapersIcon);
+export const PencilPlusIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.PencilPlusIcon,
+  dances.PencilPlusIcon,
+);
+export const SheetStackIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.SheetStackIcon,
+  dances.SheetStackIcon,
+);
+export const SquareCheckIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.SquareCheckIcon,
+  dances.SquareCheckIcon,
+);
+export const StickyNoteIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.StickyNoteIcon,
+  dances.StickyNoteIcon,
+);
+export const WritingIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.WritingIcon,
+  dances.WritingIcon,
+);

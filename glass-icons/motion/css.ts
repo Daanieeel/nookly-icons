@@ -119,7 +119,11 @@ const HEAD = `/* Small cartoon motions, one per icon: parts squash, stretch, hop
     }
 `;
 
+/// The motion of every drawing, by its name: what both the stylesheet and the phone are
+/// written from.
+export const motions = (): [string, Move[]][] => Object.entries(MOTIONS);
+
 export function motionCss(): string {
-  const all = [...shared(), ...rules(Object.entries(MOTIONS))];
+  const all = [...shared(), ...rules(motions())];
   return `${HEAD}\n${all.join("\n\n")}\n  }\n}\n\n${[...FRAMES.values()].join("\n\n")}\n`;
 }

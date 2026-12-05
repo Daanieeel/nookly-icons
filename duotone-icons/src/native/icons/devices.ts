@@ -1,25 +1,53 @@
 /// Written by `bun run entries` from `drawings/devices.ts`. Do not edit it by hand.
 
 import * as drawings from "../../drawings/devices.ts";
+import * as dances from "../motion/devices.ts";
 import { createDuotoneIcon } from "../icon.tsx";
 
-export const AppWindowIcon = /* @__PURE__ */ createDuotoneIcon(drawings.AppWindowIcon);
-export const CameraIcon = /* @__PURE__ */ createDuotoneIcon(drawings.CameraIcon);
-export const ChipIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ChipIcon);
-export const CloudDownloadIcon = /* @__PURE__ */ createDuotoneIcon(drawings.CloudDownloadIcon);
-export const DatabaseIcon = /* @__PURE__ */ createDuotoneIcon(drawings.DatabaseIcon);
-export const DesktopAlertIcon = /* @__PURE__ */ createDuotoneIcon(drawings.DesktopAlertIcon);
-export const DesktopIcon = /* @__PURE__ */ createDuotoneIcon(drawings.DesktopIcon);
-export const DevicesIcon = /* @__PURE__ */ createDuotoneIcon(drawings.DevicesIcon);
-export const FloppyIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FloppyIcon);
-export const KeyboardIcon = /* @__PURE__ */ createDuotoneIcon(drawings.KeyboardIcon);
-export const LaptopIcon = /* @__PURE__ */ createDuotoneIcon(drawings.LaptopIcon);
-export const LaptopOffIcon = /* @__PURE__ */ createDuotoneIcon(drawings.LaptopOffIcon);
-export const MobileIcon = /* @__PURE__ */ createDuotoneIcon(drawings.MobileIcon);
-export const MovieIcon = /* @__PURE__ */ createDuotoneIcon(drawings.MovieIcon);
-export const MusicIcon = /* @__PURE__ */ createDuotoneIcon(drawings.MusicIcon);
-export const PhotoIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PhotoIcon);
-export const PlugIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PlugIcon);
-export const ServerIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ServerIcon);
-export const TabletIcon = /* @__PURE__ */ createDuotoneIcon(drawings.TabletIcon);
-export const TerminalIcon = /* @__PURE__ */ createDuotoneIcon(drawings.TerminalIcon);
+export const AppWindowIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.AppWindowIcon,
+  dances.AppWindowIcon,
+);
+export const CameraIcon = /* @__PURE__ */ createDuotoneIcon(drawings.CameraIcon, dances.CameraIcon);
+export const ChipIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ChipIcon, dances.ChipIcon);
+export const CloudDownloadIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.CloudDownloadIcon,
+  dances.CloudDownloadIcon,
+);
+export const DatabaseIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.DatabaseIcon,
+  dances.DatabaseIcon,
+);
+export const DesktopAlertIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.DesktopAlertIcon,
+  dances.DesktopAlertIcon,
+);
+export const DesktopIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.DesktopIcon,
+  dances.DesktopIcon,
+);
+export const DevicesIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.DevicesIcon,
+  dances.DevicesIcon,
+);
+export const FloppyIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FloppyIcon, dances.FloppyIcon);
+export const KeyboardIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.KeyboardIcon,
+  dances.KeyboardIcon,
+);
+export const LaptopIcon = /* @__PURE__ */ createDuotoneIcon(drawings.LaptopIcon, dances.LaptopIcon);
+export const LaptopOffIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.LaptopOffIcon,
+  dances.LaptopOffIcon,
+);
+export const MobileIcon = /* @__PURE__ */ createDuotoneIcon(drawings.MobileIcon, dances.MobileIcon);
+export const MovieIcon = /* @__PURE__ */ createDuotoneIcon(drawings.MovieIcon, dances.MovieIcon);
+export const MusicIcon = /* @__PURE__ */ createDuotoneIcon(drawings.MusicIcon, dances.MusicIcon);
+export const PhotoIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PhotoIcon, dances.PhotoIcon);
+export const PlugIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PlugIcon, dances.PlugIcon);
+export const ServerIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ServerIcon, dances.ServerIcon);
+export const TabletIcon = /* @__PURE__ */ createDuotoneIcon(drawings.TabletIcon, dances.TabletIcon);
+export const TerminalIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.TerminalIcon,
+  dances.TerminalIcon,
+);

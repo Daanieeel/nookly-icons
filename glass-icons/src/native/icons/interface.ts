@@ -1,50 +1,120 @@
 /// Written by `bun run entries` from `drawings/interface.ts`. Do not edit it by hand.
 
 import * as drawings from "../../drawings/interface.ts";
+import * as dances from "../motion/interface.ts";
 import { createGlassIcon } from "../glass-icon.tsx";
 
-export const BellIcon = /* @__PURE__ */ createGlassIcon(drawings.BellIcon);
-export const BoltIcon = /* @__PURE__ */ createGlassIcon(drawings.BoltIcon);
-export const BulbIcon = /* @__PURE__ */ createGlassIcon(drawings.BulbIcon);
-export const CategoryIcon = /* @__PURE__ */ createGlassIcon(drawings.CategoryIcon);
-export const CircleAlertIcon = /* @__PURE__ */ createGlassIcon(drawings.CircleAlertIcon);
-export const CircleCheckIcon = /* @__PURE__ */ createGlassIcon(drawings.CircleCheckIcon);
-export const CircleInfoIcon = /* @__PURE__ */ createGlassIcon(drawings.CircleInfoIcon);
-export const CircleXIcon = /* @__PURE__ */ createGlassIcon(drawings.CircleXIcon);
-export const ConfettiIcon = /* @__PURE__ */ createGlassIcon(drawings.ConfettiIcon);
-export const EraserIcon = /* @__PURE__ */ createGlassIcon(drawings.EraserIcon);
-export const EyeIcon = /* @__PURE__ */ createGlassIcon(drawings.EyeIcon);
-export const EyeOffIcon = /* @__PURE__ */ createGlassIcon(drawings.EyeOffIcon);
-export const FilterIcon = /* @__PURE__ */ createGlassIcon(drawings.FilterIcon);
-export const FilterOffIcon = /* @__PURE__ */ createGlassIcon(drawings.FilterOffIcon);
-export const FlagIcon = /* @__PURE__ */ createGlassIcon(drawings.FlagIcon);
-export const HeartIcon = /* @__PURE__ */ createGlassIcon(drawings.HeartIcon);
-export const HighlighterIcon = /* @__PURE__ */ createGlassIcon(drawings.HighlighterIcon);
-export const KeyIcon = /* @__PURE__ */ createGlassIcon(drawings.KeyIcon);
-export const LineChartIcon = /* @__PURE__ */ createGlassIcon(drawings.LineChartIcon);
-export const LockIcon = /* @__PURE__ */ createGlassIcon(drawings.LockIcon);
-export const LockOpenIcon = /* @__PURE__ */ createGlassIcon(drawings.LockOpenIcon);
-export const MegaphoneIcon = /* @__PURE__ */ createGlassIcon(drawings.MegaphoneIcon);
-export const MessagesIcon = /* @__PURE__ */ createGlassIcon(drawings.MessagesIcon);
-export const OctagonAlertIcon = /* @__PURE__ */ createGlassIcon(drawings.OctagonAlertIcon);
-export const PaletteIcon = /* @__PURE__ */ createGlassIcon(drawings.PaletteIcon);
-export const PaperPlaneIcon = /* @__PURE__ */ createGlassIcon(drawings.PaperPlaneIcon);
-export const PinOffIcon = /* @__PURE__ */ createGlassIcon(drawings.PinOffIcon);
-export const PresentationIcon = /* @__PURE__ */ createGlassIcon(drawings.PresentationIcon);
-export const PuzzleIcon = /* @__PURE__ */ createGlassIcon(drawings.PuzzleIcon);
-export const RobotIcon = /* @__PURE__ */ createGlassIcon(drawings.RobotIcon);
-export const ShieldCheckIcon = /* @__PURE__ */ createGlassIcon(drawings.ShieldCheckIcon);
-export const ShieldLockIcon = /* @__PURE__ */ createGlassIcon(drawings.ShieldLockIcon);
-export const SmileIcon = /* @__PURE__ */ createGlassIcon(drawings.SmileIcon);
-export const SparklesIcon = /* @__PURE__ */ createGlassIcon(drawings.SparklesIcon);
-export const StarFilledIcon = /* @__PURE__ */ createGlassIcon(drawings.StarFilledIcon);
-export const StarOffIcon = /* @__PURE__ */ createGlassIcon(drawings.StarOffIcon);
-export const SwatchIcon = /* @__PURE__ */ createGlassIcon(drawings.SwatchIcon);
-export const TagIcon = /* @__PURE__ */ createGlassIcon(drawings.TagIcon);
-export const TagOffIcon = /* @__PURE__ */ createGlassIcon(drawings.TagOffIcon);
-export const TrashXIcon = /* @__PURE__ */ createGlassIcon(drawings.TrashXIcon);
-export const TrophyIcon = /* @__PURE__ */ createGlassIcon(drawings.TrophyIcon);
-export const UserCircleIcon = /* @__PURE__ */ createGlassIcon(drawings.UserCircleIcon);
-export const UserIcon = /* @__PURE__ */ createGlassIcon(drawings.UserIcon);
-export const UserMinusIcon = /* @__PURE__ */ createGlassIcon(drawings.UserMinusIcon);
-export const UsersIcon = /* @__PURE__ */ createGlassIcon(drawings.UsersIcon);
+export const BellIcon = /* @__PURE__ */ createGlassIcon(drawings.BellIcon, dances.BellIcon);
+export const BoltIcon = /* @__PURE__ */ createGlassIcon(drawings.BoltIcon, dances.BoltIcon);
+export const BulbIcon = /* @__PURE__ */ createGlassIcon(drawings.BulbIcon, dances.BulbIcon);
+export const CategoryIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.CategoryIcon,
+  dances.CategoryIcon,
+);
+export const CircleAlertIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.CircleAlertIcon,
+  dances.CircleAlertIcon,
+);
+export const CircleCheckIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.CircleCheckIcon,
+  dances.CircleCheckIcon,
+);
+export const CircleInfoIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.CircleInfoIcon,
+  dances.CircleInfoIcon,
+);
+export const CircleXIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.CircleXIcon,
+  dances.CircleXIcon,
+);
+export const ConfettiIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.ConfettiIcon,
+  dances.ConfettiIcon,
+);
+export const EraserIcon = /* @__PURE__ */ createGlassIcon(drawings.EraserIcon, dances.EraserIcon);
+export const EyeIcon = /* @__PURE__ */ createGlassIcon(drawings.EyeIcon, dances.EyeIcon);
+export const EyeOffIcon = /* @__PURE__ */ createGlassIcon(drawings.EyeOffIcon, dances.EyeOffIcon);
+export const FilterIcon = /* @__PURE__ */ createGlassIcon(drawings.FilterIcon, dances.FilterIcon);
+export const FilterOffIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.FilterOffIcon,
+  dances.FilterOffIcon,
+);
+export const FlagIcon = /* @__PURE__ */ createGlassIcon(drawings.FlagIcon, dances.FlagIcon);
+export const HeartIcon = /* @__PURE__ */ createGlassIcon(drawings.HeartIcon, dances.HeartIcon);
+export const HighlighterIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.HighlighterIcon,
+  dances.HighlighterIcon,
+);
+export const KeyIcon = /* @__PURE__ */ createGlassIcon(drawings.KeyIcon, dances.KeyIcon);
+export const LineChartIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.LineChartIcon,
+  dances.LineChartIcon,
+);
+export const LockIcon = /* @__PURE__ */ createGlassIcon(drawings.LockIcon, dances.LockIcon);
+export const LockOpenIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.LockOpenIcon,
+  dances.LockOpenIcon,
+);
+export const MegaphoneIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.MegaphoneIcon,
+  dances.MegaphoneIcon,
+);
+export const MessagesIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.MessagesIcon,
+  dances.MessagesIcon,
+);
+export const OctagonAlertIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.OctagonAlertIcon,
+  dances.OctagonAlertIcon,
+);
+export const PaletteIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.PaletteIcon,
+  dances.PaletteIcon,
+);
+export const PaperPlaneIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.PaperPlaneIcon,
+  dances.PaperPlaneIcon,
+);
+export const PinOffIcon = /* @__PURE__ */ createGlassIcon(drawings.PinOffIcon, dances.PinOffIcon);
+export const PresentationIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.PresentationIcon,
+  dances.PresentationIcon,
+);
+export const PuzzleIcon = /* @__PURE__ */ createGlassIcon(drawings.PuzzleIcon, dances.PuzzleIcon);
+export const RobotIcon = /* @__PURE__ */ createGlassIcon(drawings.RobotIcon, dances.RobotIcon);
+export const ShieldCheckIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.ShieldCheckIcon,
+  dances.ShieldCheckIcon,
+);
+export const ShieldLockIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.ShieldLockIcon,
+  dances.ShieldLockIcon,
+);
+export const SmileIcon = /* @__PURE__ */ createGlassIcon(drawings.SmileIcon, dances.SmileIcon);
+export const SparklesIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.SparklesIcon,
+  dances.SparklesIcon,
+);
+export const StarFilledIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.StarFilledIcon,
+  dances.StarFilledIcon,
+);
+export const StarOffIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.StarOffIcon,
+  dances.StarOffIcon,
+);
+export const SwatchIcon = /* @__PURE__ */ createGlassIcon(drawings.SwatchIcon, dances.SwatchIcon);
+export const TagIcon = /* @__PURE__ */ createGlassIcon(drawings.TagIcon, dances.TagIcon);
+export const TagOffIcon = /* @__PURE__ */ createGlassIcon(drawings.TagOffIcon, dances.TagOffIcon);
+export const TrashXIcon = /* @__PURE__ */ createGlassIcon(drawings.TrashXIcon, dances.TrashXIcon);
+export const TrophyIcon = /* @__PURE__ */ createGlassIcon(drawings.TrophyIcon, dances.TrophyIcon);
+export const UserCircleIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.UserCircleIcon,
+  dances.UserCircleIcon,
+);
+export const UserIcon = /* @__PURE__ */ createGlassIcon(drawings.UserIcon, dances.UserIcon);
+export const UserMinusIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.UserMinusIcon,
+  dances.UserMinusIcon,
+);
+export const UsersIcon = /* @__PURE__ */ createGlassIcon(drawings.UsersIcon, dances.UsersIcon);

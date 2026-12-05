@@ -1,50 +1,120 @@
 /// Written by `bun run entries` from `drawings/interface.ts`. Do not edit it by hand.
 
 import * as drawings from "../../drawings/interface.ts";
+import * as dances from "../motion/interface.ts";
 import { createPebbleIcon } from "../icon.tsx";
 
-export const BellIcon = /* @__PURE__ */ createPebbleIcon(drawings.BellIcon);
-export const BoltIcon = /* @__PURE__ */ createPebbleIcon(drawings.BoltIcon);
-export const BulbIcon = /* @__PURE__ */ createPebbleIcon(drawings.BulbIcon);
-export const CategoryIcon = /* @__PURE__ */ createPebbleIcon(drawings.CategoryIcon);
-export const CircleAlertIcon = /* @__PURE__ */ createPebbleIcon(drawings.CircleAlertIcon);
-export const CircleCheckIcon = /* @__PURE__ */ createPebbleIcon(drawings.CircleCheckIcon);
-export const CircleInfoIcon = /* @__PURE__ */ createPebbleIcon(drawings.CircleInfoIcon);
-export const CircleXIcon = /* @__PURE__ */ createPebbleIcon(drawings.CircleXIcon);
-export const ConfettiIcon = /* @__PURE__ */ createPebbleIcon(drawings.ConfettiIcon);
-export const EraserIcon = /* @__PURE__ */ createPebbleIcon(drawings.EraserIcon);
-export const EyeIcon = /* @__PURE__ */ createPebbleIcon(drawings.EyeIcon);
-export const EyeOffIcon = /* @__PURE__ */ createPebbleIcon(drawings.EyeOffIcon);
-export const FilterIcon = /* @__PURE__ */ createPebbleIcon(drawings.FilterIcon);
-export const FilterOffIcon = /* @__PURE__ */ createPebbleIcon(drawings.FilterOffIcon);
-export const FlagIcon = /* @__PURE__ */ createPebbleIcon(drawings.FlagIcon);
-export const HeartIcon = /* @__PURE__ */ createPebbleIcon(drawings.HeartIcon);
-export const HighlighterIcon = /* @__PURE__ */ createPebbleIcon(drawings.HighlighterIcon);
-export const KeyIcon = /* @__PURE__ */ createPebbleIcon(drawings.KeyIcon);
-export const LineChartIcon = /* @__PURE__ */ createPebbleIcon(drawings.LineChartIcon);
-export const LockIcon = /* @__PURE__ */ createPebbleIcon(drawings.LockIcon);
-export const LockOpenIcon = /* @__PURE__ */ createPebbleIcon(drawings.LockOpenIcon);
-export const MegaphoneIcon = /* @__PURE__ */ createPebbleIcon(drawings.MegaphoneIcon);
-export const MessagesIcon = /* @__PURE__ */ createPebbleIcon(drawings.MessagesIcon);
-export const OctagonAlertIcon = /* @__PURE__ */ createPebbleIcon(drawings.OctagonAlertIcon);
-export const PaletteIcon = /* @__PURE__ */ createPebbleIcon(drawings.PaletteIcon);
-export const PaperPlaneIcon = /* @__PURE__ */ createPebbleIcon(drawings.PaperPlaneIcon);
-export const PinOffIcon = /* @__PURE__ */ createPebbleIcon(drawings.PinOffIcon);
-export const PresentationIcon = /* @__PURE__ */ createPebbleIcon(drawings.PresentationIcon);
-export const PuzzleIcon = /* @__PURE__ */ createPebbleIcon(drawings.PuzzleIcon);
-export const RobotIcon = /* @__PURE__ */ createPebbleIcon(drawings.RobotIcon);
-export const ShieldCheckIcon = /* @__PURE__ */ createPebbleIcon(drawings.ShieldCheckIcon);
-export const ShieldLockIcon = /* @__PURE__ */ createPebbleIcon(drawings.ShieldLockIcon);
-export const SmileIcon = /* @__PURE__ */ createPebbleIcon(drawings.SmileIcon);
-export const SparklesIcon = /* @__PURE__ */ createPebbleIcon(drawings.SparklesIcon);
-export const StarFilledIcon = /* @__PURE__ */ createPebbleIcon(drawings.StarFilledIcon);
-export const StarOffIcon = /* @__PURE__ */ createPebbleIcon(drawings.StarOffIcon);
-export const SwatchIcon = /* @__PURE__ */ createPebbleIcon(drawings.SwatchIcon);
-export const TagIcon = /* @__PURE__ */ createPebbleIcon(drawings.TagIcon);
-export const TagOffIcon = /* @__PURE__ */ createPebbleIcon(drawings.TagOffIcon);
-export const TrashXIcon = /* @__PURE__ */ createPebbleIcon(drawings.TrashXIcon);
-export const TrophyIcon = /* @__PURE__ */ createPebbleIcon(drawings.TrophyIcon);
-export const UserCircleIcon = /* @__PURE__ */ createPebbleIcon(drawings.UserCircleIcon);
-export const UserIcon = /* @__PURE__ */ createPebbleIcon(drawings.UserIcon);
-export const UserMinusIcon = /* @__PURE__ */ createPebbleIcon(drawings.UserMinusIcon);
-export const UsersIcon = /* @__PURE__ */ createPebbleIcon(drawings.UsersIcon);
+export const BellIcon = /* @__PURE__ */ createPebbleIcon(drawings.BellIcon, dances.BellIcon);
+export const BoltIcon = /* @__PURE__ */ createPebbleIcon(drawings.BoltIcon, dances.BoltIcon);
+export const BulbIcon = /* @__PURE__ */ createPebbleIcon(drawings.BulbIcon, dances.BulbIcon);
+export const CategoryIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.CategoryIcon,
+  dances.CategoryIcon,
+);
+export const CircleAlertIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.CircleAlertIcon,
+  dances.CircleAlertIcon,
+);
+export const CircleCheckIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.CircleCheckIcon,
+  dances.CircleCheckIcon,
+);
+export const CircleInfoIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.CircleInfoIcon,
+  dances.CircleInfoIcon,
+);
+export const CircleXIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.CircleXIcon,
+  dances.CircleXIcon,
+);
+export const ConfettiIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.ConfettiIcon,
+  dances.ConfettiIcon,
+);
+export const EraserIcon = /* @__PURE__ */ createPebbleIcon(drawings.EraserIcon, dances.EraserIcon);
+export const EyeIcon = /* @__PURE__ */ createPebbleIcon(drawings.EyeIcon, dances.EyeIcon);
+export const EyeOffIcon = /* @__PURE__ */ createPebbleIcon(drawings.EyeOffIcon, dances.EyeOffIcon);
+export const FilterIcon = /* @__PURE__ */ createPebbleIcon(drawings.FilterIcon, dances.FilterIcon);
+export const FilterOffIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.FilterOffIcon,
+  dances.FilterOffIcon,
+);
+export const FlagIcon = /* @__PURE__ */ createPebbleIcon(drawings.FlagIcon, dances.FlagIcon);
+export const HeartIcon = /* @__PURE__ */ createPebbleIcon(drawings.HeartIcon, dances.HeartIcon);
+export const HighlighterIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.HighlighterIcon,
+  dances.HighlighterIcon,
+);
+export const KeyIcon = /* @__PURE__ */ createPebbleIcon(drawings.KeyIcon, dances.KeyIcon);
+export const LineChartIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.LineChartIcon,
+  dances.LineChartIcon,
+);
+export const LockIcon = /* @__PURE__ */ createPebbleIcon(drawings.LockIcon, dances.LockIcon);
+export const LockOpenIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.LockOpenIcon,
+  dances.LockOpenIcon,
+);
+export const MegaphoneIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.MegaphoneIcon,
+  dances.MegaphoneIcon,
+);
+export const MessagesIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.MessagesIcon,
+  dances.MessagesIcon,
+);
+export const OctagonAlertIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.OctagonAlertIcon,
+  dances.OctagonAlertIcon,
+);
+export const PaletteIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.PaletteIcon,
+  dances.PaletteIcon,
+);
+export const PaperPlaneIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.PaperPlaneIcon,
+  dances.PaperPlaneIcon,
+);
+export const PinOffIcon = /* @__PURE__ */ createPebbleIcon(drawings.PinOffIcon, dances.PinOffIcon);
+export const PresentationIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.PresentationIcon,
+  dances.PresentationIcon,
+);
+export const PuzzleIcon = /* @__PURE__ */ createPebbleIcon(drawings.PuzzleIcon, dances.PuzzleIcon);
+export const RobotIcon = /* @__PURE__ */ createPebbleIcon(drawings.RobotIcon, dances.RobotIcon);
+export const ShieldCheckIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.ShieldCheckIcon,
+  dances.ShieldCheckIcon,
+);
+export const ShieldLockIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.ShieldLockIcon,
+  dances.ShieldLockIcon,
+);
+export const SmileIcon = /* @__PURE__ */ createPebbleIcon(drawings.SmileIcon, dances.SmileIcon);
+export const SparklesIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.SparklesIcon,
+  dances.SparklesIcon,
+);
+export const StarFilledIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.StarFilledIcon,
+  dances.StarFilledIcon,
+);
+export const StarOffIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.StarOffIcon,
+  dances.StarOffIcon,
+);
+export const SwatchIcon = /* @__PURE__ */ createPebbleIcon(drawings.SwatchIcon, dances.SwatchIcon);
+export const TagIcon = /* @__PURE__ */ createPebbleIcon(drawings.TagIcon, dances.TagIcon);
+export const TagOffIcon = /* @__PURE__ */ createPebbleIcon(drawings.TagOffIcon, dances.TagOffIcon);
+export const TrashXIcon = /* @__PURE__ */ createPebbleIcon(drawings.TrashXIcon, dances.TrashXIcon);
+export const TrophyIcon = /* @__PURE__ */ createPebbleIcon(drawings.TrophyIcon, dances.TrophyIcon);
+export const UserCircleIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.UserCircleIcon,
+  dances.UserCircleIcon,
+);
+export const UserIcon = /* @__PURE__ */ createPebbleIcon(drawings.UserIcon, dances.UserIcon);
+export const UserMinusIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.UserMinusIcon,
+  dances.UserMinusIcon,
+);
+export const UsersIcon = /* @__PURE__ */ createPebbleIcon(drawings.UsersIcon, dances.UsersIcon);

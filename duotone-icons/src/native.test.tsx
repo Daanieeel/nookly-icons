@@ -254,7 +254,7 @@ describe("what each entry reaches", () => {
     expect(phone.files.length).toBeGreaterThan(25);
     for (const name of phone.packages) {
       expect(name, "a package of the native entry").toMatch(
-        /^(react|react\/jsx-runtime|react-native-svg)$/,
+        /^(react|react\/jsx-runtime|react-native-svg|react-native)$/,
       );
     }
     for (const file of phone.files) {
@@ -308,7 +308,7 @@ describe("tree shaking", () => {
   it("makes an icon from one drawing, so importing one does not draw the others", () => {
     const source = readFileSync(join(root, "native", "icons", "core.ts"), "utf8");
     expect(source).toMatch(/^import \* as drawings from "\.\.\/\.\.\/drawings\/core\.ts";$/m);
-    expect(source).toMatch(/createDuotoneIcon\(drawings\.CalendarIcon\)/);
+    expect(source).toMatch(/createDuotoneIcon\(\s*drawings\.CalendarIcon/);
   });
 });
 

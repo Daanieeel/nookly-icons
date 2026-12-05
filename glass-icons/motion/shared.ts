@@ -216,10 +216,17 @@ export const spinning = (
   parts: string | string[],
   { at, time = 1 }: { at?: At; time?: number } = {},
 ): Move => {
-  const name = raw("round", [
-    ["from", ["transform: rotate(0deg)"]],
-    ["to", ["transform: rotate(360deg)"]],
-  ]);
+  const name = raw(
+    "round",
+    [
+      ["from", ["transform: rotate(0deg)"]],
+      ["to", ["transform: rotate(360deg)"]],
+    ],
+    [
+      [0, { r: [0, 0] }],
+      [1, { r: [360, 0] }],
+    ],
+  );
   return move(parts, play(name, { time, ease: "linear", loop: true }), { at });
 };
 
@@ -254,17 +261,29 @@ export const drawAlong = (
     m.lines.find((line) => line.startsWith("--glass-play: "))?.slice("--glass-play: ".length) ?? "";
   const rest = other.lines.filter((line) => !line.startsWith("--glass-play: "));
   return {
+    ...other,
     parts: [parts],
     lines: [...rest, `--glass-play: ${performance(written)}, ${performance(other)}`],
+    acts: [...(written.acts ?? []), ...(other.acts ?? [])],
   };
 };
 
 /// Blinks on and off.
 export const blink = (parts: string, { delay = 0.1 }: { delay?: number } = {}): Move => {
-  const name = raw("blink", [
-    ["0%, 50%, 100%", ["opacity: 1"]],
-    ["25%, 75%", ["opacity: 0"]],
-  ]);
+  const name = raw(
+    "blink",
+    [
+      ["0%, 50%, 100%", ["opacity: 1"]],
+      ["25%, 75%", ["opacity: 0"]],
+    ],
+    [
+      [0, { o: [1, 0] }],
+      [0.25, { o: [0, 0] }],
+      [0.5, { o: [1, 0] }],
+      [0.75, { o: [0, 0] }],
+      [1, { o: [1, 0] }],
+    ],
+  );
   return move(parts, play(name, { time: 0.8, ease: "steps(1)", delay, times: 2 }));
 };
 
@@ -291,11 +310,19 @@ export const beat = performer("beat", 0.75, [
 export const steam = (parts: string, { at, delay = 0 }: { at: At; delay?: number }): Move => {
   const size = (x: number, y: number) =>
     `scale(calc(1 + var(--glass-spring) * ${x}), calc(1 + var(--glass-spring) * ${y}))`;
-  const name = raw("steam", [
-    ["0%", ["opacity: 0", `transform: translateY(2px) ${size(-0.2, -0.45)}`]],
-    ["30%", ["opacity: 1"]],
-    ["100%", ["opacity: 0", `transform: translateY(-3.6px) ${size(0.2, 0.3)}`]],
-  ]);
+  const name = raw(
+    "steam",
+    [
+      ["0%", ["opacity: 0", `transform: translateY(2px) ${size(-0.2, -0.45)}`]],
+      ["30%", ["opacity: 1"]],
+      ["100%", ["opacity: 0", `transform: translateY(-3.6px) ${size(0.2, 0.3)}`]],
+    ],
+    [
+      [0, { o: [0, 0], y: [2, 0], sx: [1, -0.2], sy: [1, -0.45] }],
+      [0.3, { o: [1, 0] }],
+      [1, { o: [0, 0], y: [-3.6, 0], sx: [1, 0.2], sy: [1, 0.3] }],
+    ],
+  );
   return move(parts, play(name, { time: 1.1, ease: "ease-out", delay, loop: true }), { at });
 };
 

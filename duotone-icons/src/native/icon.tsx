@@ -14,7 +14,10 @@ import {
   movable,
 } from "../drawing.ts";
 import { layerOf, plan } from "../plan.ts";
+import { DanceContext, type Dance, useDancer } from "./dance.ts";
 import { type DuotoneIcon, type DuotoneIconProps, IconFrame } from "./frame.tsx";
+import { FRAMES } from "./motion/frames.ts";
+import { prefersLessMotion } from "./reduced-motion.ts";
 import { AREA, Movable, type Part, Parts, type Surface } from "./parts.tsx";
 
 export type { Drawing, Sign } from "../drawing.ts";
@@ -60,11 +63,16 @@ function Layer({ id, parts, brand }: { id: string; parts: readonly Part[]; brand
   );
 }
 
-function Picture({ drawing, ...props }: DuotoneIconProps & { drawing: Drawing }) {
+function Picture({
+  drawing,
+  dance,
+  ...props
+}: DuotoneIconProps & { drawing: Drawing; dance?: Dance }) {
   // React's ids carry punctuation that `url(#…)` can't hold.
   const id = `duotone-${useId().replace(/[^\w-]/g, "")}`;
   const { over, overWidth = 1.9, overMove, badge } = drawing;
-  const { tone, theme, ...rest } = props;
+  const { tone, theme, pressed, ...rest } = props;
+  const dancer = useDancer(dance, pressed, FRAMES, prefersLessMotion);
   const { front, hole, mark, outlined, brand, sheets, inFront } = plan(drawing, tone, theme);
   const holes = `${id}-hole`;
   const clear = `${id}-clear`;
@@ -116,48 +124,51 @@ function Picture({ drawing, ...props }: DuotoneIconProps & { drawing: Drawing })
   const { size, title, ...svg } = rest;
   return (
     <IconFrame {...svg} size={size} title={title} name={drawing.name}>
-      <G opacity={SOFTNESS}>
-        {badge ? (
-          <>
-            <Defs>
-              <Mask id={clear} maskUnits="userSpaceOnUse" {...AREA}>
-                <Rect {...AREA} fill="#fff" />
-                <Circle cx={BADGE.cx} cy={BADGE.cy} r={BADGE.clear} fill="#000" />
-              </Mask>
-            </Defs>
-            <G mask={by(clear, true)}>{picture}</G>
-            <Movable move="badge">
-              <Circle
-                cx={BADGE.cx}
-                cy={BADGE.cy}
-                r={BADGE.r}
-                fill="currentColor"
-                fillOpacity={TINT}
-                stroke="currentColor"
-                strokeWidth={OUTLINE}
-              />
-              <Path
-                d={badge.sign}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={Math.min(badge.width ?? 2.5, 2)}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </Movable>
-          </>
-        ) : (
-          picture
-        )}
-      </G>
+      <DanceContext.Provider value={dancer}>
+        <G opacity={SOFTNESS}>
+          {badge ? (
+            <>
+              <Defs>
+                <Mask id={clear} maskUnits="userSpaceOnUse" {...AREA}>
+                  <Rect {...AREA} fill="#fff" />
+                  <Circle cx={BADGE.cx} cy={BADGE.cy} r={BADGE.clear} fill="#000" />
+                </Mask>
+              </Defs>
+              <G mask={by(clear, true)}>{picture}</G>
+              <Movable move="badge">
+                <Circle
+                  cx={BADGE.cx}
+                  cy={BADGE.cy}
+                  r={BADGE.r}
+                  fill="currentColor"
+                  fillOpacity={TINT}
+                  stroke="currentColor"
+                  strokeWidth={OUTLINE}
+                />
+                <Path
+                  d={badge.sign}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={Math.min(badge.width ?? 2.5, 2)}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </Movable>
+            </>
+          ) : (
+            picture
+          )}
+        </G>
+      </DanceContext.Provider>
     </IconFrame>
   );
 }
 
-export function createDuotoneIcon(source: Drawing): DuotoneIcon {
+/// A component for a drawing. `dance` is what its parts do when it is pressed.
+export function createDuotoneIcon(source: Drawing, dance?: Dance): DuotoneIcon {
   const drawing = movable(source);
   function Icon(props: DuotoneIconProps) {
-    return <Picture {...props} drawing={drawing} />;
+    return <Picture {...props} drawing={drawing} dance={dance} />;
   }
   Icon.displayName = `DuotoneIcon(${drawing.name})`;
   return Icon;

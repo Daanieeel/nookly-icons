@@ -59,12 +59,11 @@ function shared(): string[] {
 const rule = (selectors: string[], lines: string[]) =>
   `    ${selectors.join(",\n    ")} {\n${lines.map((line) => `      ${line};\n`).join("")}    }`;
 
-/// The rules of the drawings. Parts that are told the same are told it in one rule. A part is
-/// named by one class, so a page full of icons costs no more to style than without motion.
-function rules(motions: [string, Move[]][]): string[] {
+/// The motion of every drawing, by its name, for the parts it really has. What both the
+/// stylesheet and the phone are written from.
+export function motions(): [string, Move[]][] {
   const has = drawn();
-  const told = new Map<string, { selectors: string[]; lines: string[] }>();
-  for (const [icon, all] of motions) {
+  return Object.entries(MOTIONS).map(([icon, all]) => {
     // A drawing that is left with nothing to do gives the whole front a jelly wobble.
     const there = all.map((move) => ({
       ...move,
@@ -75,6 +74,15 @@ function rules(motions: [string, Move[]][]): string[] {
       move.lines.some((line) => /^--duotone-(play|shape): /.test(line)),
     );
     if (!acts && has.has(`${icon}__front`)) moves.push(jelly("front"));
+    return [icon, moves];
+  });
+}
+
+/// The rules of the drawings. Parts that are told the same are told it in one rule. A part is
+/// named by one class, so a page full of icons costs no more to style than without motion.
+function rules(all: [string, Move[]][]): string[] {
+  const told = new Map<string, { selectors: string[]; lines: string[] }>();
+  for (const [icon, moves] of all) {
     for (const { parts, lines, child } of moves) {
       const key = lines.join("\n");
       const same = told.get(key) ?? { selectors: [], lines };
@@ -146,6 +154,6 @@ const HEAD = `/* Small cartoon motions, one per icon: parts squash, stretch, hop
 `;
 
 export function motionCss(): string {
-  const all = [...shared(), ...rules(Object.entries(MOTIONS))];
+  const all = [...shared(), ...rules(motions())];
   return `${HEAD}\n${all.join("\n\n")}\n  }\n}\n\n${[...FRAMES.values()].join("\n\n")}\n`;
 }

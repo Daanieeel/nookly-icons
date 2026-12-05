@@ -18,6 +18,10 @@ export interface GlassIconProps
   color?: string;
   /// Names the icon for screen readers. Without it the icon counts as decoration.
   title?: string;
+  /// Moves the icon the way it moves on hover on the web, while it is `true`: its parts squash,
+  /// swing or hop, and keep a pose until it is `false` again. Pass the `pressed` of a
+  /// `Pressable`. Without it (not even `false`) the icon never moves, and costs nothing for it.
+  pressed?: boolean;
 }
 
 export type GlassIcon = FunctionComponent<GlassIconProps>;

@@ -20,6 +20,20 @@ export interface Pose {
   along?: number;
 }
 
+/// The channels a performance moves, as the phone's runner knows them. `o` is opacity, which
+/// keyframes written by hand can use, and a transform can't.
+export type NativeChannel = Exclude<keyof Pose, "s"> | "o";
+
+/// A channel's value as where it lies, and how far it bounces from there. The spring scales
+/// the bounce: the value is `base + spring * away`.
+export type Bounce = [base: number, away: number];
+
+/// What a keyframes block does, as numbers, for a runner that has no stylesheet.
+export type Keyframes = [at: number, channels: Partial<Record<NativeChannel, Bounce>>][];
+
+/// Every keyframes block written so far, as numbers, by name.
+export const NATIVE_FRAMES = new Map<string, Keyframes>();
+
 export type Stop = [at: string, pose: Pose];
 
 const SPRING = "var(--glass-spring)";
@@ -112,14 +126,29 @@ function define(name: string, text: string): string {
   return name;
 }
 
-/// Keyframes written out by hand, for what is no transform.
-export const raw = (name: string, stops: [string, string[]][]) => define(name, block(name, stops));
+/// Keyframes written out by hand, for what is no transform. `numbers` says the same for a
+/// runner without a stylesheet; without it the keyframes are for the web only.
+export function raw(name: string, stops: [string, string[]][], numbers?: Keyframes): string {
+  if (numbers) NATIVE_FRAMES.set(name, numbers);
+  return define(name, block(name, stops));
+}
 
 /// A bouncing motion. The first two stops (rest and the wind up) are measured from where it
 /// starts, the others from where it ends. All that lies in between is bounce.
 export function frames(name: string, ...stops: Stop[]): string {
   const poses = stops.map(([, pose]) => filled(pose));
   const used = channels(poses);
+  NATIVE_FRAMES.set(
+    name,
+    stops.map(([at], index) => {
+      const base = index <= 1 ? poses[0] : poses[poses.length - 1];
+      const numbers: Partial<Record<NativeChannel, Bounce>> = {};
+      for (const c of used) {
+        numbers[c] = [base[c], Math.round((poses[index][c] - base[c]) * 10000) / 10000];
+      }
+      return [Number.parseFloat(at) / 100, numbers];
+    }),
+  );
   return raw(
     name,
     stops.map(([at], index) => {
@@ -141,10 +170,13 @@ export interface Timing {
   fill?: "both";
 }
 
+/// What `play` wrote, by the text it wrote, so a move can tell what it performs.
+export const PLAYS = new Map<string, Act>();
+
 /// One performance of some keyframes, as a value of the `animation` property.
 export function play(name: string, timing: Timing = {}): string {
   const { time = 0.6, delay = 0, loop, ease = "ease-in-out", times, fill } = timing;
-  const parts = [
+  const written = [
     `glass-${name}`,
     `${time}s`,
     ease,
@@ -152,8 +184,21 @@ export function play(name: string, timing: Timing = {}): string {
     loop ? "infinite" : "",
     times ? String(times) : "",
     fill ?? "",
-  ];
-  return parts.filter(Boolean).join(" ");
+  ]
+    .filter(Boolean)
+    .join(" ");
+  PLAYS.set(written, { frames: name, time, delay, loop, ease, times });
+  return written;
+}
+
+/// One performance of some keyframes, as numbers.
+export interface Act {
+  frames: string;
+  time: number;
+  delay: number;
+  loop?: boolean;
+  ease: string;
+  times?: number;
 }
 
 /// What one or more parts of a drawing do.
@@ -162,6 +207,11 @@ export interface Move {
   lines: string[];
   /// The element inside the part that the lines are for.
   child?: string;
+  /// The same, for a runner without a stylesheet: what the part performs, where it turns and
+  /// grows from, and the pose it keeps while pressed.
+  acts?: Act[];
+  at?: [number, number];
+  hold?: Pose;
 }
 
 export interface Options {
@@ -191,8 +241,10 @@ export function move(
   const lines: string[] = [];
   if (at) lines.push(`transform-origin: ${at[0]}px ${at[1]}px`);
   if (hold) lines.push(`transform: ${held(hold)}`);
-  lines.push(`--glass-play: ${[performance].flat().join(", ")}`);
-  return { parts: [parts].flat(), lines };
+  const played = [performance].flat();
+  lines.push(`--glass-play: ${played.join(", ")}`);
+  const acts = played.flatMap((text) => PLAYS.get(text) ?? []);
+  return { parts: [parts].flat(), lines, acts, at, hold };
 }
 
 /// The motions of a family of drawings, by the name of each drawing.

@@ -1,6 +1,6 @@
 /// The motions of `src/icons/world.ts`.
 
-import { type Table, move, play, raw } from "../kit.ts";
+import { type Keyframes, type Table, move, play, raw } from "../kit.ts";
 import {
   boing,
   buzz,
@@ -71,12 +71,27 @@ const lift = performer("lift-off", 0.8, [
 function flicker(part: string, at: [number, number], { delay = 0, name = "flicker" } = {}) {
   const pose = (sx: number, sy: number, skew: number) =>
     `transform: skewX(calc(var(--glass-spring) * ${skew}deg)) scale(calc(1 + var(--glass-spring) * ${sx}), calc(1 + var(--glass-spring) * ${sy}))`;
-  raw(name, [
-    ["0%, 100%", [pose(0, 0, 0)]],
-    ["22%", [pose(-0.1, 0.18, -7)]],
-    ["46%", [pose(0.1, -0.12, 5)]],
-    ["72%", [pose(-0.06, 0.1, -4)]],
-  ]);
+  const bend = (sx: number, sy: number, skew: number): Keyframes[number][1] => ({
+    kx: [0, skew],
+    sx: [1, sx],
+    sy: [1, sy],
+  });
+  raw(
+    name,
+    [
+      ["0%, 100%", [pose(0, 0, 0)]],
+      ["22%", [pose(-0.1, 0.18, -7)]],
+      ["46%", [pose(0.1, -0.12, 5)]],
+      ["72%", [pose(-0.06, 0.1, -4)]],
+    ],
+    [
+      [0, bend(0, 0, 0)],
+      [0.22, bend(-0.1, 0.18, -7)],
+      [0.46, bend(0.1, -0.12, 5)],
+      [0.72, bend(-0.06, 0.1, -4)],
+      [1, bend(0, 0, 0)],
+    ],
+  );
   return move(part, play(name, { time: 0.6, delay, loop: true }), { at });
 }
 

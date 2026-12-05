@@ -24,6 +24,9 @@ import { type Drawing, defineDrawing, movable } from "../drawing.ts";
 import type { Look } from "../palette.ts";
 import { plan } from "../plan.ts";
 import { Badged } from "./badge.tsx";
+import { DanceContext, type Dance, useDancer } from "./dance.ts";
+import { FRAMES } from "./motion/frames.ts";
+import { prefersLessMotion } from "./reduced-motion.ts";
 import {
   type GlassIcon,
   type GlassIconProps,
@@ -303,11 +306,16 @@ function GlassDrawing({
 }
 
 /// A drawing as glass, the same at every size.
-function Picture({ drawing, ...props }: GlassIconProps & { drawing: Drawing }) {
+function Picture({
+  drawing,
+  dance,
+  ...props
+}: GlassIconProps & { drawing: Drawing; dance?: Dance }) {
   const defaults = useContext(GlassContext);
   // React's ids carry punctuation that `url(#…)` can't hold.
   const id = `glass-${useId().replace(/[^\w-]/g, "")}`;
-  const { theme, tone, strength, effects, color, size = 24, ...svg } = ownProps(props);
+  const { theme, tone, strength, effects, color, size = 24, pressed, ...svg } = ownProps(props);
+  const dancer = useDancer(dance, pressed, FRAMES, prefersLessMotion);
   const { lit, look, layers } = plan(
     drawing,
     { theme, tone, strength, effects, color, size },
@@ -329,21 +337,24 @@ function Picture({ drawing, ...props }: GlassIconProps & { drawing: Drawing }) {
   ));
   return (
     <IconFrame {...svg} size={size} name={drawing.name}>
-      {drawing.badge ? (
-        <Badged id={id} badge={drawing.badge} paint={look.badge}>
-          {picture}
-        </Badged>
-      ) : (
-        picture
-      )}
+      <DanceContext.Provider value={dancer}>
+        {drawing.badge ? (
+          <Badged id={id} badge={drawing.badge} paint={look.badge}>
+            {picture}
+          </Badged>
+        ) : (
+          picture
+        )}
+      </DanceContext.Provider>
     </IconFrame>
   );
 }
 
-export function createGlassIcon(source: Drawing): GlassIcon {
+/// A component for a drawing. `dance` is what its parts do when it is pressed.
+export function createGlassIcon(source: Drawing, dance?: Dance): GlassIcon {
   const drawing = movable(source);
   function Icon(props: GlassIconProps) {
-    return <Picture {...props} drawing={drawing} />;
+    return <Picture {...props} drawing={drawing} dance={dance} />;
   }
   Icon.displayName = `GlassIcon(${drawing.name})`;
   return Icon;

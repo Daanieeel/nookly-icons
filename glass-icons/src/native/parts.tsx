@@ -1,9 +1,10 @@
 /// Draws the parts of a drawing with `react-native-svg`. The parts themselves are data, in
 /// `../geometry.ts`, the web's own.
 
-import type { ReactNode } from "react";
+import { type ReactNode, useContext } from "react";
 import { Circle, G, Path, Rect } from "react-native-svg";
 import { type Part, together } from "../geometry.ts";
+import { DanceContext } from "./dance.ts";
 
 export * from "../geometry.ts";
 
@@ -11,9 +12,17 @@ export * from "../geometry.ts";
 /// they all move together. The shape keeps its own transform inside.
 ///
 /// There is no stylesheet on a phone, so `motion.css` does not apply. The name stays, as
-/// `data-move`, for a press animation to find the part by later.
-export const Movable = ({ move, children }: { move: string | undefined; children: ReactNode }) =>
-  move === undefined ? children : <G data-move={move}>{children}</G>;
+/// `data-move`, and a pressed icon finds the part by it and moves it (see `dance.ts`). A part
+/// that has nothing to do gets no ref, so a still icon is the same tree as before.
+export function Movable({ move, children }: { move: string | undefined; children: ReactNode }) {
+  const dancer = useContext(DanceContext);
+  if (move === undefined) return children;
+  return (
+    <G ref={dancer?.hook(move)} data-move={move}>
+      {children}
+    </G>
+  );
+}
 
 /// A fill shape made wider all around by a stroke of its own paint.
 const widened = (paint: string, grow: number | undefined) =>
