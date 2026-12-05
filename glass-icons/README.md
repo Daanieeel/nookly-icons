@@ -1,7 +1,7 @@
 # @nookly/glass-icons
 
-Soft glass gummy icons for React: a solid shape with a pane of frosted glass over it. Plain SVG,
-no dependencies, and no stylesheet unless the icons should move.
+Soft glass gummy icons for React and React Native: a solid shape with a pane of frosted glass over
+it. Plain SVG, no dependencies, and no stylesheet unless the icons should move.
 
 ![Glass icons in motion, on a light and a dark surface](https://raw.githubusercontent.com/Daanieeel/nookly-icons/main/glass-icons/assets/motion.gif)
 
@@ -30,7 +30,7 @@ import { CalendarIcon, FolderIcon, GlassIconProvider } from "@nookly/glass-icons
 | `size`     | `24`        | Width and height.                                                                            |
 | `theme`    | `"light"`   | The surface the glass sits on, `"light"` or `"dark"`.                                        |
 | `tone`     | `"neutral"` | `"neutral"` is grey, `"color"` is the icon's own colour, `"brand"` the logos' brand colours. |
-| `color`    |             | A hex colour, or `currentColor` for the text colour around the icon.                         |
+| `color`    |             | A hex colour, or `currentColor` for the text colour around the icon (web only).              |
 | `strength` | `0.25`      | How pronounced the glass is, from 0 to 1.                                                    |
 | `effects`  |             | The light effects. Default: from 24 pixels up.                                               |
 | `title`    |             | Names the icon for screen readers. Without it the icon is decoration.                        |
@@ -58,7 +58,58 @@ rim) are left out below 24 pixels, where they cannot be seen and cost paint time
 stylesheet sets the size, say so with `effects={false}`. In `currentColor` the details are cut
 through the glass, so they read on any surface.
 
+## React Native
+
+The same icons for React Native, drawn with [`react-native-svg`](https://github.com/software-mansion/react-native-svg)
+(15.12 or newer) instead of DOM SVG. The names and the drawings are the same, and so are the props.
+No native code of its own: if `react-native-svg` works in your app, so do the icons.
+
+```bash
+npm install @nookly/glass-icons react-native-svg
+```
+
+```tsx
+import { CalendarIcon, FolderIcon, GlassIconProvider } from "@nookly/glass-icons/native";
+
+<CalendarIcon size={20} />
+<CalendarIcon size={64} theme="dark" tone="color" title="Calendar" />
+<FolderIcon color="#3b82f6" />
+
+// Follow the app's theme for every icon inside.
+<GlassIconProvider theme={scheme === "dark" ? "dark" : "light"} tone="color">
+  <CalendarIcon />
+</GlassIconProvider>
+```
+
+`react-native-svg` is an optional peer dependency. The web entry never imports it, and the native
+entry never imports `react-dom`, so a web app does not need it. Metro finds `@nookly/glass-icons/native`
+through the package's `exports`, which is on by default from Expo SDK 53 and React Native 0.79;
+older setups turn on `resolver.unstable_enablePackageExports`.
+
+What is different on a phone:
+
+- **No `currentColor`.** There is no text colour to inherit, so `color` takes a colour itself,
+  such as `#3b82f6` or the text colour from your theme (`color={colors.text}`). `currentColor` is
+  not understood and leaves the icon in its tone. Pass `theme` to match the surface, or set it
+  once with `GlassIconProvider`. The cut-through details of a `currentColor` icon are web only.
+- **The light effects** (soft blur, shading and the bright rim) are off below 24 points, as on
+  the web, so icons in lists stay cheap. They are filters that `react-native-svg` paints with Core
+  Image on iOS, so in a long list of large icons pass `effects={false}`, or set it once on
+  `GlassIconProvider`.
+- **The edge of the glass** is drawn without `feMorphology`, which `react-native-svg` has no
+  native view for. The strip along the outline is made from the pane's own alpha, blurred and cut
+  at the level that is half a unit inside the edge. It is as wide as the web's, to within a few
+  percent. Blurs are scaled by `size` too, because `react-native-svg` does not scale them with the
+  `viewBox`. A `size` that is not a number of points (such as `"100%"`) counts as 24 for this.
+- **No motion.** `motion.css` is a stylesheet and does not apply. Every part that moves on the web
+  sits in a group with the same name as a `data-move` prop, so a press animation can be added
+  later. None ships yet.
+- Other props of `<Svg>` (`style`, `testID`, accessibility props) are passed through. An icon with
+  a `title` is an image for screen readers, and without one it is hidden from them.
+
 ## Motion
+
+The web only: on React Native there is no stylesheet, see above.
 
 Every icon has a small cartoon motion of its own for hover: the lid of the trash flies open, the
 bell swings, the bars of the chart spring up. Import the stylesheet once and turn it on around

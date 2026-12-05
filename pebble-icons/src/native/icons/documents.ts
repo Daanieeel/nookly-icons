@@ -1,0 +1,41 @@
+/// Written by `bun run entries` from `drawings/documents.ts`. Do not edit it by hand.
+
+import * as drawings from "../../drawings/documents.ts";
+import { createPebbleIcon } from "../icon.tsx";
+
+export const ArchiveIcon = /* @__PURE__ */ createPebbleIcon(drawings.ArchiveIcon);
+export const BookmarkPlusIcon = /* @__PURE__ */ createPebbleIcon(drawings.BookmarkPlusIcon);
+export const BoxIcon = /* @__PURE__ */ createPebbleIcon(drawings.BoxIcon);
+export const ClipboardIcon = /* @__PURE__ */ createPebbleIcon(drawings.ClipboardIcon);
+export const ClipboardListIcon = /* @__PURE__ */ createPebbleIcon(drawings.ClipboardListIcon);
+export const CopyIcon = /* @__PURE__ */ createPebbleIcon(drawings.CopyIcon);
+export const CopyPlusIcon = /* @__PURE__ */ createPebbleIcon(drawings.CopyPlusIcon);
+export const FeatherIcon = /* @__PURE__ */ createPebbleIcon(drawings.FeatherIcon);
+export const FileCodeIcon = /* @__PURE__ */ createPebbleIcon(drawings.FileCodeIcon);
+export const FileDocxIcon = /* @__PURE__ */ createPebbleIcon(drawings.FileDocxIcon);
+export const FileDownloadIcon = /* @__PURE__ */ createPebbleIcon(drawings.FileDownloadIcon);
+export const FileExportIcon = /* @__PURE__ */ createPebbleIcon(drawings.FileExportIcon);
+export const FileOffIcon = /* @__PURE__ */ createPebbleIcon(drawings.FileOffIcon);
+export const FilePdfIcon = /* @__PURE__ */ createPebbleIcon(drawings.FilePdfIcon);
+export const FilePlusIcon = /* @__PURE__ */ createPebbleIcon(drawings.FilePlusIcon);
+export const FileSearchIcon = /* @__PURE__ */ createPebbleIcon(drawings.FileSearchIcon);
+export const FileSpreadsheetIcon = /* @__PURE__ */ createPebbleIcon(drawings.FileSpreadsheetIcon);
+export const FileTextIcon = /* @__PURE__ */ createPebbleIcon(drawings.FileTextIcon);
+export const FileTimeIcon = /* @__PURE__ */ createPebbleIcon(drawings.FileTimeIcon);
+export const FileUploadIcon = /* @__PURE__ */ createPebbleIcon(drawings.FileUploadIcon);
+export const FileZipIcon = /* @__PURE__ */ createPebbleIcon(drawings.FileZipIcon);
+export const FolderOpenIcon = /* @__PURE__ */ createPebbleIcon(drawings.FolderOpenIcon);
+export const FolderPlusIcon = /* @__PURE__ */ createPebbleIcon(drawings.FolderPlusIcon);
+export const FolderSearchIcon = /* @__PURE__ */ createPebbleIcon(drawings.FolderSearchIcon);
+export const FolderShareIcon = /* @__PURE__ */ createPebbleIcon(drawings.FolderShareIcon);
+export const InboxIcon = /* @__PURE__ */ createPebbleIcon(drawings.InboxIcon);
+export const MailAlertIcon = /* @__PURE__ */ createPebbleIcon(drawings.MailAlertIcon);
+export const MailIcon = /* @__PURE__ */ createPebbleIcon(drawings.MailIcon);
+export const MarkdownIcon = /* @__PURE__ */ createPebbleIcon(drawings.MarkdownIcon);
+export const NotebookIcon = /* @__PURE__ */ createPebbleIcon(drawings.NotebookIcon);
+export const PapersIcon = /* @__PURE__ */ createPebbleIcon(drawings.PapersIcon);
+export const PencilPlusIcon = /* @__PURE__ */ createPebbleIcon(drawings.PencilPlusIcon);
+export const SheetStackIcon = /* @__PURE__ */ createPebbleIcon(drawings.SheetStackIcon);
+export const SquareCheckIcon = /* @__PURE__ */ createPebbleIcon(drawings.SquareCheckIcon);
+export const StickyNoteIcon = /* @__PURE__ */ createPebbleIcon(drawings.StickyNoteIcon);
+export const WritingIcon = /* @__PURE__ */ createPebbleIcon(drawings.WritingIcon);

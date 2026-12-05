@@ -9,6 +9,9 @@ separately. Run a pack's scripts from its directory, or with `bun run --cwd <pac
 | [`@nookly/pebble-icons`](./pebble-icons)       | Flat, solid, smooth shapes in one colour. Layers are split by a thin gap and details are cut through.    |
 | [`@nookly/duotone-icons`](./duotone-icons)     | The pebble set as an outline round a lightly tinted fill, in one colour. Quieter, for lists and toolbars. |
 
+Every pack also has a React Native entry, `@nookly/<pack>/native`, drawn with `react-native-svg`
+from the same drawings. See each pack's README.
+
 Browse every icon: [glass-icons](https://nookly.work/open-source/glass-icons),
 [pebble-icons](https://nookly.work/open-source/pebble-icons) and
 [duotone-icons](https://nookly.work/open-source/duotone-icons).

@@ -1,9 +1,8 @@
 /// Shapes and hues several drawings share, and the two ways one drawing becomes another.
 
-import type { Sign } from "../badge.tsx";
-import type { Drawing } from "../glass-icon.tsx";
+import type { Drawing, Sign } from "../drawing.ts";
 import type { Hue } from "../palette.ts";
-import { type Part, circle, line, moving, path, rect, turned } from "../parts.tsx";
+import { type Part, circle, line, moving, path, rect, turned } from "../geometry.ts";
 
 export const GRAPE: Hue = ["#cfa6ff", "#8a4cf0", "#4a1a9e"];
 export const BERRY: Hue = ["#ff9bb2", "#f03a68", "#9c0b34"];
