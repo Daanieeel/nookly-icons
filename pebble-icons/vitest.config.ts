@@ -1,6 +1,14 @@
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
+  resolve: {
+    // The native renderer is tested on Node, where `react-native-svg` can't run: a stand-in
+    // turns its elements into a tree the tests can read.
+    alias: {
+      "react-native-svg": fileURLToPath(new URL("./test/react-native-svg.tsx", import.meta.url)),
+    },
+  },
   test: {
     environment: "jsdom",
     include: ["src/**/*.test.tsx"],

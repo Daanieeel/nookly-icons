@@ -1,0 +1,41 @@
+/// Written by `bun run entries` from `drawings/documents.ts`. Do not edit it by hand.
+
+import * as drawings from "../../drawings/documents.ts";
+import { createGlassIcon } from "../glass-icon.tsx";
+
+export const ArchiveIcon = /* @__PURE__ */ createGlassIcon(drawings.ArchiveIcon);
+export const BookmarkPlusIcon = /* @__PURE__ */ createGlassIcon(drawings.BookmarkPlusIcon);
+export const BoxIcon = /* @__PURE__ */ createGlassIcon(drawings.BoxIcon);
+export const ClipboardIcon = /* @__PURE__ */ createGlassIcon(drawings.ClipboardIcon);
+export const ClipboardListIcon = /* @__PURE__ */ createGlassIcon(drawings.ClipboardListIcon);
+export const CopyIcon = /* @__PURE__ */ createGlassIcon(drawings.CopyIcon);
+export const CopyPlusIcon = /* @__PURE__ */ createGlassIcon(drawings.CopyPlusIcon);
+export const FeatherIcon = /* @__PURE__ */ createGlassIcon(drawings.FeatherIcon);
+export const FileCodeIcon = /* @__PURE__ */ createGlassIcon(drawings.FileCodeIcon);
+export const FileDocxIcon = /* @__PURE__ */ createGlassIcon(drawings.FileDocxIcon);
+export const FileDownloadIcon = /* @__PURE__ */ createGlassIcon(drawings.FileDownloadIcon);
+export const FileExportIcon = /* @__PURE__ */ createGlassIcon(drawings.FileExportIcon);
+export const FileOffIcon = /* @__PURE__ */ createGlassIcon(drawings.FileOffIcon);
+export const FilePdfIcon = /* @__PURE__ */ createGlassIcon(drawings.FilePdfIcon);
+export const FilePlusIcon = /* @__PURE__ */ createGlassIcon(drawings.FilePlusIcon);
+export const FileSearchIcon = /* @__PURE__ */ createGlassIcon(drawings.FileSearchIcon);
+export const FileSpreadsheetIcon = /* @__PURE__ */ createGlassIcon(drawings.FileSpreadsheetIcon);
+export const FileTextIcon = /* @__PURE__ */ createGlassIcon(drawings.FileTextIcon);
+export const FileTimeIcon = /* @__PURE__ */ createGlassIcon(drawings.FileTimeIcon);
+export const FileUploadIcon = /* @__PURE__ */ createGlassIcon(drawings.FileUploadIcon);
+export const FileZipIcon = /* @__PURE__ */ createGlassIcon(drawings.FileZipIcon);
+export const FolderOpenIcon = /* @__PURE__ */ createGlassIcon(drawings.FolderOpenIcon);
+export const FolderPlusIcon = /* @__PURE__ */ createGlassIcon(drawings.FolderPlusIcon);
+export const FolderSearchIcon = /* @__PURE__ */ createGlassIcon(drawings.FolderSearchIcon);
+export const FolderShareIcon = /* @__PURE__ */ createGlassIcon(drawings.FolderShareIcon);
+export const InboxIcon = /* @__PURE__ */ createGlassIcon(drawings.InboxIcon);
+export const MailAlertIcon = /* @__PURE__ */ createGlassIcon(drawings.MailAlertIcon);
+export const MailIcon = /* @__PURE__ */ createGlassIcon(drawings.MailIcon);
+export const MarkdownIcon = /* @__PURE__ */ createGlassIcon(drawings.MarkdownIcon);
+export const NotebookIcon = /* @__PURE__ */ createGlassIcon(drawings.NotebookIcon);
+export const PapersIcon = /* @__PURE__ */ createGlassIcon(drawings.PapersIcon);
+export const PencilPlusIcon = /* @__PURE__ */ createGlassIcon(drawings.PencilPlusIcon);
+export const SheetStackIcon = /* @__PURE__ */ createGlassIcon(drawings.SheetStackIcon);
+export const SquareCheckIcon = /* @__PURE__ */ createGlassIcon(drawings.SquareCheckIcon);
+export const StickyNoteIcon = /* @__PURE__ */ createGlassIcon(drawings.StickyNoteIcon);
+export const WritingIcon = /* @__PURE__ */ createGlassIcon(drawings.WritingIcon);

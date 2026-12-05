@@ -1,5 +1,6 @@
 import { useContext, useId } from "react";
-import { Badged, type Sign } from "./badge.tsx";
+import { Badged } from "./badge.tsx";
+import { type Drawing, defineDrawing, movable } from "./drawing.ts";
 import {
   type GlassIcon,
   type GlassIconProps,
@@ -7,53 +8,12 @@ import {
   IconFrame,
   ownProps,
 } from "./frame.tsx";
-import { type GlassTheme, type Hue, type Look, hueFrom, lookFor } from "./palette.ts";
-import { AREA, Movable, type Part, Parts, layered, together } from "./parts.tsx";
+import type { Look } from "./palette.ts";
+import { plan } from "./plan.ts";
+import { AREA, Movable, type Part, Parts, together } from "./parts.tsx";
 
-/// The size from which the light effects show.
-const EFFECTS_FROM = 24;
-
-/// How strong the glass is unless a caller asks for more or less: subtle, not showy.
-const DEFAULT_STRENGTH = 0.25;
-
-/// A colour for the brand tone: one for every surface, or one for a light and one for a dark one.
-export type Colour = string | readonly [light: string, dark: string];
-
-const colourOn = (colour: Colour, surface: GlassTheme) =>
-  typeof colour === "string" ? colour : colour[surface === "dark" ? 1 : 0];
-
-/// One part of a logo in its brand colour: its own back shape and pane of glass. Layers lie on
-/// top of each other, the last in front.
-export interface BrandLayer extends Partial<
-  Pick<Drawing, "back" | "front" | "hole" | "mark" | "shine">
-> {
-  color: Colour;
-  /// How pronounced the glass is, unless the caller asks for something else.
-  strength?: number;
-}
-
-/// An icon's drawing on the 24 grid: a solid back shape and a pane of frosted glass over it.
-export interface Drawing {
-  name: string;
-  hue: Hue;
-  back: Part[];
-  front: Part[];
-  /// Cut out of the glass.
-  hole?: Part[];
-  /// Flat details on the glass.
-  mark?: Part[];
-  /// A line on top of the mark.
-  over?: string;
-  overWidth?: number;
-  /// Names the line on top, if it can move on its own.
-  overMove?: string;
-  /// A sign in a round badge on the lower right corner.
-  badge?: Sign;
-  /// Where the glass catches the light.
-  shine?: Part[];
-  /// What the drawing looks like in the brand tone, as layers of their own colour.
-  brand?: BrandLayer[];
-}
+export type { BrandLayer, Colour, Drawing } from "./drawing.ts";
+export { defineDrawing };
 
 const FILTER = {
   ...AREA,
@@ -274,46 +234,23 @@ function Picture({ drawing, ...props }: GlassIconProps & { drawing: Drawing }) {
   // React's ids carry punctuation that `url(#…)` can't hold.
   const id = `glass-${useId().replace(/[^\w-]/g, "")}`;
   const { theme, tone, strength, effects, color, size = 24, ...svg } = ownProps(props);
-  const chosen = tone ?? defaults.tone ?? "neutral";
-  const own = chosen === "color" ? drawing.hue : null;
-  const surface = theme ?? defaults.theme ?? "light";
-
-  const asked = color === "currentColor" ? color : hueFrom(color ?? "");
-  const paint = color === undefined ? own : asked;
-  const strong = strength ?? defaults.strength;
-  const look = lookFor(paint, surface, strong ?? DEFAULT_STRENGTH);
-  // A size that is not a number, such as `1.5em`, counts as large.
-  const lit =
-    effects ?? defaults.effects ?? !(Number(String(size).replace(/px$/, "")) < EFFECTS_FROM);
-  // A logo in the brand tone is its layers, each in a colour of its own. A colour asked for wins.
-  const layers = chosen === "brand" && color === undefined ? drawing.brand : undefined;
-  const picture = layers ? (
-    layers.map((layer, at) => (
-      <GlassDrawing
-        // A drawing never changes, so a layer's place in it is its identity.
-        // oxlint-disable-next-line react/no-array-index-key
-        key={at}
-        id={`${id}-${at}`}
-        drawing={{
-          name: drawing.name,
-          hue: drawing.hue,
-          back: layer.back ?? [],
-          front: layer.front ?? [],
-          hole: layer.hole,
-          mark: layer.mark,
-          shine: layer.shine,
-        }}
-        look={lookFor(
-          hueFrom(colourOn(layer.color, surface)),
-          surface,
-          strong ?? layer.strength ?? DEFAULT_STRENGTH,
-        )}
-        lit={lit}
-      />
-    ))
-  ) : (
-    <GlassDrawing id={id} drawing={drawing} look={look} lit={lit} />
+  const { surface, lit, look, layers } = plan(
+    drawing,
+    { theme, tone, strength, effects, color, size },
+    defaults,
+    true,
   );
+  const picture = layers.map((layer, at) => (
+    <GlassDrawing
+      // A drawing never changes, so a layer's place in it is its identity.
+      // oxlint-disable-next-line react/no-array-index-key
+      key={at}
+      id={`${id}${layer.suffix}`}
+      drawing={layer.drawing}
+      look={layer.look}
+      lit={lit}
+    />
+  ));
   return (
     <IconFrame {...svg} size={size} name={drawing.name} data-glass-theme={surface}>
       {drawing.badge ? (
@@ -325,28 +262,6 @@ function Picture({ drawing, ...props }: GlassIconProps & { drawing: Drawing }) {
       )}
     </IconFrame>
   );
-}
-
-/// The drawing with every part named. The shine and what is cut out lie on the glass, so
-/// they go where the front goes.
-function movable(drawing: Drawing): Drawing {
-  return {
-    ...drawing,
-    back: layered("back", drawing.back),
-    front: layered("front", drawing.front),
-    hole: drawing.hole && layered("front", drawing.hole),
-    mark: drawing.mark && layered("mark", drawing.mark),
-    shine: drawing.shine && layered("front", drawing.shine),
-    brand: drawing.brand?.map((layer) => ({
-      ...layer,
-      back: layer.back && layered("back", layer.back),
-      front: layer.front && layered("front", layer.front),
-      hole: layer.hole && layered("front", layer.hole),
-      mark: layer.mark && layered("mark", layer.mark),
-      shine: layer.shine && layered("front", layer.shine),
-    })),
-    overMove: drawing.over && (drawing.overMove ?? "over"),
-  };
 }
 
 export function createGlassIcon(source: Drawing): GlassIcon {

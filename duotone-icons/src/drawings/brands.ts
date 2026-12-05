@@ -1,0 +1,80 @@
+/// The systems an app runs on. Drawn like the real logos, with only the corners softened. In
+/// the brand tone Windows has its four colours and Linux its black, white and yellow; Apple's
+/// mark has no colour of its own, so it stays the colour of the text. Windows and Apple are
+/// outlines over a tint like the rest of the set, but a penguin made of outlines is a tangle,
+/// so Linux is solid, with the second tone on its feet, eyes and beak.
+
+import { defineDrawing, defineSolid } from "../drawing.ts";
+import { branded, circle, moving, path, rect } from "../geometry.ts";
+
+const RED = "#F25022";
+const GREEN = "#7FBA00";
+const BLUE = "#00A4EF";
+const YELLOW = "#FFB900";
+const BEAK = "#F5B400";
+const WHITE = "#FFFFFF";
+/// Tux is black, which would vanish on a dark surface, so there he is charcoal.
+const TUX = ["#16161B", "#4B4B57"] as const;
+
+const pane = (n: number, x: number, y: number, colour: string) =>
+  branded(colour, moving(`pane-${n}`, [rect(x, y, 9.3, 9.3, 0.9)]));
+
+export const WindowsIcon = /* @__PURE__ */ defineDrawing({
+  name: "windows",
+  front: [
+    ...pane(1, 2, 2, RED),
+    ...pane(2, 12.7, 2, GREEN),
+    ...pane(3, 2, 12.7, BLUE),
+    ...pane(4, 12.7, 12.7, YELLOW),
+  ],
+});
+
+export const AppleLogoIcon = /* @__PURE__ */ defineDrawing({
+  name: "apple-logo",
+  back: moving("leaf", [
+    path(
+      "M15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701Z",
+    ),
+  ]),
+  front: moving("body", [
+    path(
+      "M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09Z",
+    ),
+  ]),
+});
+
+const TUX_BELLY =
+  "M12 8.4C14.4 9.2 15.9 12 15.9 15C15.9 17.6 14.3 19.2 12 19.2C9.7 19.2 8.1 17.6 8.1 15C8.1 12 9.6 9.2 12 8.4Z";
+const TUX_BEAK = "M10 6.5Q12 5.5 14 6.5Q12 8.3 10 6.5Z";
+const TUX_EYES = [circle(10.5, 4.4, 0.85), circle(13.5, 4.4, 0.85)];
+
+export const LinuxIcon = /* @__PURE__ */ defineSolid({
+  name: "linux",
+  back: branded(BEAK, [
+    ...moving("foot-l", [
+      path(
+        "M2.6 22.6C2.6 21 4.6 20.2 7.4 20.4L10.6 21.2C11.4 22.2 10.8 23.2 9.6 23.2H4C3.2 23.2 2.6 23 2.6 22.6Z",
+      ),
+    ]),
+    ...moving("foot-r", [
+      path(
+        "M21.4 22.6C21.4 21 19.4 20.2 16.6 20.4L13.4 21.2C12.6 22.2 13.2 23.2 14.4 23.2H20C20.8 23.2 21.4 23 21.4 22.6Z",
+      ),
+    ]),
+  ]),
+  front: branded(
+    TUX,
+    moving("body", [
+      path(
+        "M12 1.4C14.5 1.4 15.4 3.5 15.4 5.7C15.4 7.5 16.6 8.9 17.6 11.3C18.8 14.1 19.4 16.9 18.4 19.2C17.8 20.2 16.4 20.4 15.4 20.4H8.6C7.6 20.4 6.2 20.2 5.6 19.2C4.6 16.9 5.2 14.1 6.4 11.3C7.4 8.9 8.6 7.5 8.6 5.7C8.6 3.5 9.5 1.4 12 1.4Z",
+      ),
+    ]),
+  ),
+  hole: moving("belly", [path(TUX_BELLY)]),
+  mark: [...moving("beak", [path(TUX_BEAK)]), ...moving("eyes", TUX_EYES)],
+  inlay: [
+    ...branded(WHITE, moving("belly", [path(TUX_BELLY)])),
+    ...branded(BEAK, moving("beak", [path(TUX_BEAK)])),
+    ...branded(WHITE, moving("eyes", TUX_EYES)),
+  ],
+});

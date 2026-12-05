@@ -2,8 +2,8 @@
 /// every other icon: thick and solid in front, with their second part, if there is one,
 /// faint behind.
 
-import { type Drawing, createGlassIcon } from "../glass-icon.tsx";
-import { type Part, line, path } from "../parts.tsx";
+import type { Drawing } from "../drawing.ts";
+import { type Part, line, path } from "../geometry.ts";
 import { SLATE, drawn } from "./shapes.ts";
 
 type Rest = Partial<Pick<Drawing, "back" | "hole" | "mark" | "shine">>;
@@ -12,7 +12,7 @@ export const drawing = (name: string, front: Part[], rest?: Rest): Drawing =>
   drawn(name, SLATE, { ...rest, front });
 
 export const symbol = (name: string, front: Part[], rest?: Rest) =>
-  /* @__PURE__ */ createGlassIcon(drawing(name, front, rest));
+  /* @__PURE__ */ drawing(name, front, rest);
 
 /// A thick line with round ends.
 export const stroke = (d: string, width = 3.6): Part => line(d, width);

@@ -1,6 +1,6 @@
 # @nookly/duotone-icons
 
-Soft outlined icons for React: smooth, rounded shapes drawn as an outline round a lightly tinted
+Soft outlined icons for React and React Native: smooth, rounded shapes drawn as an outline round a lightly tinted
 fill. Plain SVG, no dependencies and no stylesheet.
 
 ![The same icons in motion, on a light and a dark surface](https://raw.githubusercontent.com/Daanieeel/nookly-icons/main/duotone-icons/assets/motion.gif)
@@ -67,7 +67,42 @@ and one faint. They look quieter than solid icons and fit lists, menus and dense
 
 [`@nookly/pebble-icons`](../pebble-icons) draws the same set as solid shapes.
 
+## React Native
+
+The same icons for React Native, drawn with [`react-native-svg`](https://github.com/software-mansion/react-native-svg)
+(15.12 or newer) instead of DOM SVG. The names and the drawings are the same, and so are the props.
+No native code of its own: if `react-native-svg` works in your app, so do the icons.
+
+```bash
+npm install @nookly/duotone-icons react-native-svg
+```
+
+```tsx
+import { HomeIcon, SearchIcon } from "@nookly/duotone-icons/native";
+
+<HomeIcon color={colors.text} />
+<SearchIcon size={20} color="#3b82f6" title="Search" />
+```
+
+`react-native-svg` is an optional peer dependency. The web entry never imports it, and the native
+entry never imports `react-dom`, so a web app does not need it. Metro finds `@nookly/duotone-icons/native`
+through the package's `exports`, which is on by default from Expo SDK 53 and React Native 0.79;
+older setups turn on `resolver.unstable_enablePackageExports`.
+
+What is different on a phone:
+
+- **No `currentColor`.** The icons are drawn in one colour that the web takes from the text around
+  them. On a phone there is none, so pass it: `color={colors.text}`. Without `color` the icon is
+  black.
+- **No motion.** `motion.css` is a stylesheet and does not apply. Every part that moves on the web
+  sits in a group with the same name as a `data-move` prop, so a press animation can be added
+  later. None ships yet.
+- Other props of `<Svg>` (`style`, `testID`, accessibility props) are passed through. An icon with
+  a `title` is an image for screen readers, and without one it is hidden from them.
+
 ## Motion
+
+The web only: on React Native there is no stylesheet, see above.
 
 Every icon has a small cartoon motion of its own for hover: the lid of the trash flies open, the
 bell swings, the bars of the chart spring up. Import the stylesheet once and turn it on around

@@ -2,44 +2,13 @@
 /// in, one strong and one faint, so it takes any colour and sits on any surface.
 
 import { useId } from "react";
+import { BADGE, type Drawing, OUTLINE, SOFTNESS, TINT, defineDrawing, movable } from "./drawing.ts";
 import { type DuotoneIcon, type DuotoneIconProps, IconFrame } from "./frame.tsx";
-import { AREA, Movable, type Part, Parts, type Surface, layered } from "./parts.tsx";
+import { layerOf, plan } from "./plan.ts";
+import { AREA, Movable, type Part, Parts, type Surface } from "./parts.tsx";
 
-/// A sign in a round badge on the lower right corner.
-export interface Sign {
-  /// A line on the 24 grid, drawn in the badge.
-  sign: string;
-  width?: number;
-}
-
-/// An icon's drawing on the 24 grid.
-export interface Drawing {
-  name: string;
-  /// A shape behind the front one. Parts that are `sheer` are sheets of a stack, each stopping
-  /// at the outline of the ones in front of it.
-  back?: Part[];
-  front: Part[];
-  /// A hole in the front shape, outlined, so what is behind it shows.
-  hole?: Part[];
-  /// Details drawn solid on the front shape.
-  mark?: Part[];
-  /// A line on top of the mark.
-  over?: string;
-  overWidth?: number;
-  /// Names the line on top, if it can move on its own.
-  overMove?: string;
-  badge?: Sign;
-}
-
-/// The width of the outline.
-const OUTLINE = 2.25;
-/// How much of the colour the fill takes.
-const TINT = 0.14;
-/// The whole icon is a little softer than the colour it is drawn in, so the outline does not
-/// shout. One opacity for the group, so nothing is darker where two strokes cross.
-const SOFTNESS = 0.82;
-/// The badge keeps clear of a wider circle, which leaves a gap around it.
-const BADGE = { cx: 17.6, cy: 17.6, r: 5.6, clear: 8.4 };
+export type { Drawing, Sign } from "./drawing.ts";
+export { defineDrawing };
 
 const OUTLINED = { fill: "none", stroke: "currentColor", strokeWidth: OUTLINE };
 const SOLID = { fill: "currentColor" };
@@ -62,9 +31,7 @@ function Layer({
   parts: readonly Part[];
   brand?: Surface;
 }) {
-  const shapes = parts.filter((part) => part.kind !== "line");
-  const lines = parts.filter((part) => part.kind === "line");
-  const joined = shapes.length + lines.length > 1;
+  const { shapes, lines, joined } = layerOf(parts);
   return (
     <>
       {joined && (
@@ -100,29 +67,12 @@ function Layer({
 function Picture({ drawing, ...props }: DuotoneIconProps & { drawing: Drawing }) {
   // React's ids carry punctuation that `url(#…)` can't hold.
   const id = `duotone-${useId().replace(/[^\w-]/g, "")}`;
-  const {
-    back = [],
-    front,
-    hole = [],
-    mark = [],
-    over,
-    overWidth = 1.9,
-    overMove,
-    badge,
-  } = drawing;
+  const { over, overWidth = 1.9, overMove, badge } = drawing;
   const { tone, theme, ...rest } = props;
-  const brand: Surface | undefined = tone === "brand" ? (theme ?? "light") : undefined;
+  const { front, hole, mark, outlined, brand, sheets, inFront } = plan(drawing, tone, theme);
   const icon = drawing.name;
   const holes = `${id}-hole`;
   const clear = `${id}-clear`;
-  // A hole is outlined, but a line cut through the shape, such as the gap round a strike, only
-  // parts what lies on either side of it.
-  const outlined = hole.filter((part) => part.kind !== "line");
-  // A back shape is one shape, however many parts it has, unless the parts are sheets of a stack.
-  const stack = back.some((part) => part.opacity !== undefined);
-  const sheets = stack ? back.map((part) => [part]) : back.length > 0 ? [back] : [];
-  // What lies in front of each sheet, where it stops.
-  const inFront = sheets.map((_, at) => [...sheets.slice(at + 1).flat(), ...front]);
 
   const picture = (
     <>
@@ -205,18 +155,6 @@ function Picture({ drawing, ...props }: DuotoneIconProps & { drawing: Drawing })
       </g>
     </IconFrame>
   );
-}
-
-/// The drawing with every part named. What is cut out of the front lies on the front.
-function movable(drawing: Drawing): Drawing {
-  return {
-    ...drawing,
-    back: drawing.back && layered("back", drawing.back),
-    front: layered("front", drawing.front),
-    hole: drawing.hole && layered("front", drawing.hole),
-    mark: drawing.mark && layered("mark", drawing.mark),
-    overMove: drawing.over && (drawing.overMove ?? "over"),
-  };
 }
 
 export function createDuotoneIcon(source: Drawing): DuotoneIcon {

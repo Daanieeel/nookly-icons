@@ -26,9 +26,13 @@ const manifest = {
   exports: {
     ".": { types: "./index.d.ts", default: "./index.js" },
     "./icons/*": { types: "./icons/*.d.ts", default: "./icons/*.js" },
+    // For React Native, with `react-native-svg`. Metro finds it with package exports on.
+    "./native": { types: "./native/index.d.ts", default: "./native/index.js" },
+    "./native/icons/*": { types: "./native/icons/*.d.ts", default: "./native/icons/*.js" },
     "./motion.css": "./motion.css",
   },
   peerDependencies: source.peerDependencies,
+  peerDependenciesMeta: source.peerDependenciesMeta,
   publishConfig: { access: "public" },
 };
 await Bun.write(join(dist, "package.json"), `${JSON.stringify(manifest, null, 2)}\n`);

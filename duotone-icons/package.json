@@ -1,7 +1,7 @@
 {
   "name": "@nookly/duotone-icons",
   "version": "0.3.0",
-  "description": "Soft outlined icons with a tinted fill for React, drawn as SVG.",
+  "description": "Soft outlined icons with a tinted fill for React and React Native, drawn as SVG.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Daanieeel/nookly-icons.git",
@@ -15,6 +15,7 @@
     "duotone",
     "icons",
     "react",
+    "react-native",
     "svg"
   ],
   "license": "MIT",
@@ -22,10 +23,13 @@
   "exports": {
     ".": "./src/index.ts",
     "./icons/*": "./src/icons/*.ts",
+    "./native": "./src/native/index.ts",
+    "./native/icons/*": "./src/native/icons/*.ts",
     "./motion.css": "./src/motion.css"
   },
   "scripts": {
     "build": "bun scripts/build.ts",
+    "entries": "bun scripts/entries.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "motion": "bun scripts/motion.ts"
@@ -33,15 +37,26 @@
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.1.6",
+    "@types/react-test-renderer": "^19.3.1",
     "jsdom": "^31.0.1",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
+    "react-native": "^0.88.1",
+    "react-native-svg": "^15.16.2",
+    "react-test-renderer": "^19.3.0",
     "typescript": "^5.8.3",
     "vitest": "^5.1.2"
   },
   "peerDependencies": {
-    "react": "^18.0.0 || ^19.0.0"
+    "react": "^18.0.0 || ^19.0.0",
+    "react-native-svg": ">=15.12.0"
+  },
+  "peerDependenciesMeta": {
+    "react-native-svg": {
+      "optional": true
+    }
   }
 }
