@@ -7,6 +7,7 @@ export default defineConfig({
     // turns its elements into a tree the tests can read.
     alias: {
       "react-native-svg": fileURLToPath(new URL("./test/react-native-svg.tsx", import.meta.url)),
+      "react-native": fileURLToPath(new URL("./test/react-native.ts", import.meta.url)),
     },
   },
   test: {

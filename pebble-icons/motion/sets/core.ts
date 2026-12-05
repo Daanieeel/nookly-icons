@@ -118,19 +118,33 @@ const slide = performer("slide", 0.6, [
 ]);
 
 const flash = (parts: string) => {
-  const name = raw("flash", [
-    ["0%", ["opacity: 1", "transform: translateY(0) scale(1)"]],
-    ["18%", ["opacity: 0.15", "transform: translateY(calc(var(--pebble-spring) * -2px)) scale(1)"]],
+  const name = raw(
+    "flash",
     [
-      "36%",
+      ["0%", ["opacity: 1", "transform: translateY(0) scale(1)"]],
       [
-        "opacity: 1",
-        "transform: translateY(calc(var(--pebble-spring) * 2px)) scale(calc(1 + var(--pebble-spring) * 0.3))",
+        "18%",
+        ["opacity: 0.15", "transform: translateY(calc(var(--pebble-spring) * -2px)) scale(1)"],
       ],
+      [
+        "36%",
+        [
+          "opacity: 1",
+          "transform: translateY(calc(var(--pebble-spring) * 2px)) scale(calc(1 + var(--pebble-spring) * 0.3))",
+        ],
+      ],
+      ["54%", ["opacity: 0.2", "transform: translateY(0) scale(1)"]],
+      ["72%, 100%", ["opacity: 1", "transform: translateY(0) scale(1)"]],
     ],
-    ["54%", ["opacity: 0.2", "transform: translateY(0) scale(1)"]],
-    ["72%, 100%", ["opacity: 1", "transform: translateY(0) scale(1)"]],
-  ]);
+    [
+      [0, { o: [1, 0], y: [0, 0], sx: [1, 0], sy: [1, 0] }],
+      [0.18, { o: [0.15, 0], y: [0, -2], sx: [1, 0], sy: [1, 0] }],
+      [0.36, { o: [1, 0], y: [0, 2], sx: [1, 0.3], sy: [1, 0.3] }],
+      [0.54, { o: [0.2, 0], y: [0, 0], sx: [1, 0], sy: [1, 0] }],
+      [0.72, { o: [1, 0], y: [0, 0], sx: [1, 0], sy: [1, 0] }],
+      [1, { o: [1, 0], y: [0, 0], sx: [1, 0], sy: [1, 0] }],
+    ],
+  );
   return move(parts, play(name), { at: [12, 14.5] });
 };
 

@@ -1,49 +1,116 @@
 /// Written by `bun run entries` from `drawings/symbols.ts`. Do not edit it by hand.
 
 import * as drawings from "../../drawings/symbols.ts";
+import * as dances from "../motion/symbols.ts";
 import { createDuotoneIcon } from "../icon.tsx";
 
-export const AtIcon = /* @__PURE__ */ createDuotoneIcon(drawings.AtIcon);
-export const BanIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BanIcon);
-export const BikeIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BikeIcon);
-export const BinaryTreeIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BinaryTreeIcon);
-export const CheckIcon = /* @__PURE__ */ createDuotoneIcon(drawings.CheckIcon);
-export const CircleDashedIcon = /* @__PURE__ */ createDuotoneIcon(drawings.CircleDashedIcon);
-export const CircleDotIcon = /* @__PURE__ */ createDuotoneIcon(drawings.CircleDotIcon);
-export const CircleOffIcon = /* @__PURE__ */ createDuotoneIcon(drawings.CircleOffIcon);
-export const CloseIcon = /* @__PURE__ */ createDuotoneIcon(drawings.CloseIcon);
-export const CommandIcon = /* @__PURE__ */ createDuotoneIcon(drawings.CommandIcon);
-export const DotIcon = /* @__PURE__ */ createDuotoneIcon(drawings.DotIcon);
-export const DotsIcon = /* @__PURE__ */ createDuotoneIcon(drawings.DotsIcon);
-export const DotsVerticalIcon = /* @__PURE__ */ createDuotoneIcon(drawings.DotsVerticalIcon);
+export const AtIcon = /* @__PURE__ */ createDuotoneIcon(drawings.AtIcon, dances.AtIcon);
+export const BanIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BanIcon, dances.BanIcon);
+export const BikeIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BikeIcon, dances.BikeIcon);
+export const BinaryTreeIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.BinaryTreeIcon,
+  dances.BinaryTreeIcon,
+);
+export const CheckIcon = /* @__PURE__ */ createDuotoneIcon(drawings.CheckIcon, dances.CheckIcon);
+export const CircleDashedIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.CircleDashedIcon,
+  dances.CircleDashedIcon,
+);
+export const CircleDotIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.CircleDotIcon,
+  dances.CircleDotIcon,
+);
+export const CircleOffIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.CircleOffIcon,
+  dances.CircleOffIcon,
+);
+export const CloseIcon = /* @__PURE__ */ createDuotoneIcon(drawings.CloseIcon, dances.CloseIcon);
+export const CommandIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.CommandIcon,
+  dances.CommandIcon,
+);
+export const DotIcon = /* @__PURE__ */ createDuotoneIcon(drawings.DotIcon, dances.DotIcon);
+export const DotsIcon = /* @__PURE__ */ createDuotoneIcon(drawings.DotsIcon, dances.DotsIcon);
+export const DotsVerticalIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.DotsVerticalIcon,
+  dances.DotsVerticalIcon,
+);
 export const FingerprintIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FingerprintIcon);
-export const GitCompareIcon = /* @__PURE__ */ createDuotoneIcon(drawings.GitCompareIcon);
-export const GripHorizontalIcon = /* @__PURE__ */ createDuotoneIcon(drawings.GripHorizontalIcon);
-export const GripVerticalIcon = /* @__PURE__ */ createDuotoneIcon(drawings.GripVerticalIcon);
-export const HierarchyIcon = /* @__PURE__ */ createDuotoneIcon(drawings.HierarchyIcon);
-export const LinkIcon = /* @__PURE__ */ createDuotoneIcon(drawings.LinkIcon);
-export const LinkPlusIcon = /* @__PURE__ */ createDuotoneIcon(drawings.LinkPlusIcon);
-export const MenuIcon = /* @__PURE__ */ createDuotoneIcon(drawings.MenuIcon);
-export const MinusIcon = /* @__PURE__ */ createDuotoneIcon(drawings.MinusIcon);
-export const PaperclipIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PaperclipIcon);
-export const PinOutlineIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PinOutlineIcon);
-export const PlusIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PlusIcon);
-export const ProgressIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ProgressIcon);
-export const QuoteIcon = /* @__PURE__ */ createDuotoneIcon(drawings.QuoteIcon);
-export const RouteIcon = /* @__PURE__ */ createDuotoneIcon(drawings.RouteIcon);
-export const ScaleIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ScaleIcon);
-export const SchemaIcon = /* @__PURE__ */ createDuotoneIcon(drawings.SchemaIcon);
-export const ScissorsIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ScissorsIcon);
-export const ShareIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ShareIcon);
-export const SlidersIcon = /* @__PURE__ */ createDuotoneIcon(drawings.SlidersIcon);
-export const SnowflakeIcon = /* @__PURE__ */ createDuotoneIcon(drawings.SnowflakeIcon);
-export const StarIcon = /* @__PURE__ */ createDuotoneIcon(drawings.StarIcon);
-export const SubtaskIcon = /* @__PURE__ */ createDuotoneIcon(drawings.SubtaskIcon);
-export const TargetArrowIcon = /* @__PURE__ */ createDuotoneIcon(drawings.TargetArrowIcon);
-export const TargetIcon = /* @__PURE__ */ createDuotoneIcon(drawings.TargetIcon);
-export const TimelineIcon = /* @__PURE__ */ createDuotoneIcon(drawings.TimelineIcon);
-export const TopologyIcon = /* @__PURE__ */ createDuotoneIcon(drawings.TopologyIcon);
-export const UnlinkIcon = /* @__PURE__ */ createDuotoneIcon(drawings.UnlinkIcon);
-export const WandIcon = /* @__PURE__ */ createDuotoneIcon(drawings.WandIcon);
-export const WifiIcon = /* @__PURE__ */ createDuotoneIcon(drawings.WifiIcon);
-export const WifiOffIcon = /* @__PURE__ */ createDuotoneIcon(drawings.WifiOffIcon);
+export const GitCompareIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.GitCompareIcon,
+  dances.GitCompareIcon,
+);
+export const GripHorizontalIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.GripHorizontalIcon,
+  dances.GripHorizontalIcon,
+);
+export const GripVerticalIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.GripVerticalIcon,
+  dances.GripVerticalIcon,
+);
+export const HierarchyIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.HierarchyIcon,
+  dances.HierarchyIcon,
+);
+export const LinkIcon = /* @__PURE__ */ createDuotoneIcon(drawings.LinkIcon, dances.LinkIcon);
+export const LinkPlusIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.LinkPlusIcon,
+  dances.LinkPlusIcon,
+);
+export const MenuIcon = /* @__PURE__ */ createDuotoneIcon(drawings.MenuIcon, dances.MenuIcon);
+export const MinusIcon = /* @__PURE__ */ createDuotoneIcon(drawings.MinusIcon, dances.MinusIcon);
+export const PaperclipIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.PaperclipIcon,
+  dances.PaperclipIcon,
+);
+export const PinOutlineIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.PinOutlineIcon,
+  dances.PinOutlineIcon,
+);
+export const PlusIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PlusIcon, dances.PlusIcon);
+export const ProgressIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ProgressIcon,
+  dances.ProgressIcon,
+);
+export const QuoteIcon = /* @__PURE__ */ createDuotoneIcon(drawings.QuoteIcon, dances.QuoteIcon);
+export const RouteIcon = /* @__PURE__ */ createDuotoneIcon(drawings.RouteIcon, dances.RouteIcon);
+export const ScaleIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ScaleIcon, dances.ScaleIcon);
+export const SchemaIcon = /* @__PURE__ */ createDuotoneIcon(drawings.SchemaIcon, dances.SchemaIcon);
+export const ScissorsIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ScissorsIcon,
+  dances.ScissorsIcon,
+);
+export const ShareIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ShareIcon, dances.ShareIcon);
+export const SlidersIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.SlidersIcon,
+  dances.SlidersIcon,
+);
+export const SnowflakeIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.SnowflakeIcon,
+  dances.SnowflakeIcon,
+);
+export const StarIcon = /* @__PURE__ */ createDuotoneIcon(drawings.StarIcon, dances.StarIcon);
+export const SubtaskIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.SubtaskIcon,
+  dances.SubtaskIcon,
+);
+export const TargetArrowIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.TargetArrowIcon,
+  dances.TargetArrowIcon,
+);
+export const TargetIcon = /* @__PURE__ */ createDuotoneIcon(drawings.TargetIcon, dances.TargetIcon);
+export const TimelineIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.TimelineIcon,
+  dances.TimelineIcon,
+);
+export const TopologyIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.TopologyIcon,
+  dances.TopologyIcon,
+);
+export const UnlinkIcon = /* @__PURE__ */ createDuotoneIcon(drawings.UnlinkIcon, dances.UnlinkIcon);
+export const WandIcon = /* @__PURE__ */ createDuotoneIcon(drawings.WandIcon, dances.WandIcon);
+export const WifiIcon = /* @__PURE__ */ createDuotoneIcon(drawings.WifiIcon, dances.WifiIcon);
+export const WifiOffIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.WifiOffIcon,
+  dances.WifiOffIcon,
+);

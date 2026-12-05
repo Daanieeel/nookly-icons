@@ -101,15 +101,14 @@ What is different on a phone:
   at the level that is half a unit inside the edge. It is as wide as the web's, to within a few
   percent. Blurs are scaled by `size` too, because `react-native-svg` does not scale them with the
   `viewBox`. A `size` that is not a number of points (such as `"100%"`) counts as 24 for this.
-- **No motion.** `motion.css` is a stylesheet and does not apply. Every part that moves on the web
-  sits in a group with the same name as a `data-move` prop, so a press animation can be added
-  later. None ships yet.
+- **Motion is a press, and asked for.** There is no hover and no stylesheet on a phone, so
+  `motion.css` does not apply; see [Press motion](#press-motion) below.
 - Other props of `<Svg>` (`style`, `testID`, accessibility props) are passed through. An icon with
   a `title` is an image for screen readers, and without one it is hidden from them.
 
 ## Motion
 
-The web only: on React Native there is no stylesheet, see above.
+On the web. On React Native the same motions play when an icon is pressed, see [Press motion](#press-motion).
 
 Every icon has a small cartoon motion of its own for hover: the lid of the trash flies open, the
 bell swings, the bars of the chart spring up. Import the stylesheet once and turn it on around
@@ -140,6 +139,37 @@ tree item, summary or `data-slot="badge"`. Mark any other row or card with `data
 A button of its own inside a hovered row waits for the pointer itself. Nothing moves without a
 pointer that can hover, or for someone who asked their system for less motion.
 
+### Press motion
+
+On React Native an icon plays its motion while it is pressed. The motions are the web's own, from
+the same tables, written out as numbers in `src/native/motion/` by `bun run motion`: the same parts
+squash, swing and hop, with the same timing and the same spring. It is off until you ask for it:
+pass `pressed`, the `pressed` of a `Pressable`.
+
+```tsx
+import { Pressable } from "react-native";
+import { CalendarIcon } from "@nookly/glass-icons/native";
+
+<Pressable onPress={open}>
+  {({ pressed }) => <CalendarIcon size={24} pressed={pressed} />}
+</Pressable>
+```
+
+- **While `true`** the motion plays. A pose that is kept on hover (the lid stays open) is kept
+  until `pressed` is `false` again, and eases back.
+- **Without `pressed`**, not even `false`, the icon never moves and costs nothing for it: it is
+  the same tree as before.
+- **Reduced motion.** Nothing moves for someone who asked their phone for less motion
+  (`AccessibilityInfo.isReduceMotionEnabled`), as the stylesheet does for `prefers-reduced-motion`.
+  `react-native` is imported by the native entry only for this.
+- **How it is done.** The parts are moved with `setNativeProps({ matrix })` from a
+  `requestAnimationFrame` loop, so a press does not re-render anything. It runs on the JS thread.
+  Every icon of a pack shares one file of keyframes, about 45 KB of source and 5 KB gzipped.
+- **What stays still.** A motion that only a stylesheet can do has no numbers: the drawn lines
+  that grow along their path and the shapes that change their own size (an `rx`, a `height`).
+  Those parts of an icon stay still; its other parts move. Some icons have nothing else to move
+  and do not move at all.
+
 ### A motion for a new icon
 
 `src/motion.css` is written from the tables in `motion/`, never by hand.
@@ -150,7 +180,8 @@ pointer that can hover, or for someone who asked their system for less motion.
 2. Add the drawing to the table of its family in `motion/sets/`. Most of what an icon needs is
    in `motion/shared.ts` (`jelly`, `pop`, `hop`, `draw`, `lunge`, …); write its own keyframes
    with `performer` where the picture calls for it.
-3. Run `bun run motion`, then `bun run test`. The tests fail for a drawing without a motion, a
+3. Run `bun run motion`, then `bun run test`. It writes the stylesheet and the press motion of
+   the phone (and `bun run entries` is run for you). The tests fail for a drawing without a motion, a
    part that does not exist and a stylesheet that is out of date.
 
 ## Icons

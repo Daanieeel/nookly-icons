@@ -7,7 +7,10 @@ import { useId } from "react";
 import { Defs, G, Mask, Rect } from "react-native-svg";
 import { FAINT, GAP, type SolidDrawing, defineSolid, movableSolid } from "../drawing.ts";
 import { planSolid } from "../plan.ts";
+import { DanceContext, type Dance, useDancer } from "./dance.ts";
 import { type DuotoneIcon, type DuotoneIconProps, IconFrame } from "./frame.tsx";
+import { FRAMES } from "./motion/frames.ts";
+import { prefersLessMotion } from "./reduced-motion.ts";
 import { AREA, type Part, Parts } from "./parts.tsx";
 
 export type { SolidDrawing } from "../drawing.ts";
@@ -32,10 +35,15 @@ function Cut({ id, parts, around = 0 }: { id: string; parts: readonly Part[]; ar
 
 const by = (id: string, used: boolean) => (used ? `url(#${id})` : undefined);
 
-function Picture({ drawing, ...props }: DuotoneIconProps & { drawing: SolidDrawing }) {
+function Picture({
+  drawing,
+  dance,
+  ...props
+}: DuotoneIconProps & { drawing: SolidDrawing; dance?: Dance }) {
   // React's ids carry punctuation that `url(#…)` can't hold.
   const id = `duotone-${useId().replace(/[^\w-]/g, "")}`;
-  const { tone, theme, size, title, ...svg } = props;
+  const { tone, theme, pressed, size, title, ...svg } = props;
+  const dancer = useDancer(dance, pressed, FRAMES, prefersLessMotion);
   const { back, front, hole, mark, inlay, brand } = planSolid(drawing, tone, theme);
   const behind = `${id}-behind`;
   const holes = `${id}-hole`;
@@ -45,36 +53,39 @@ function Picture({ drawing, ...props }: DuotoneIconProps & { drawing: SolidDrawi
 
   return (
     <IconFrame {...svg} size={size} title={title} name={drawing.name}>
-      <Defs>
-        {back.length > 0 && <Cut id={behind} parts={front} around={GAP * 2} />}
-        {hole.length > 0 && <Cut id={holes} parts={hole} />}
-        {mark.length > 0 && <Cut id={marks} parts={mark} />}
-      </Defs>
-      <G mask={by(marks, mark.length > 0)}>
-        {back.length > 0 && (
-          <G mask={by(behind, true)} opacity={faint}>
-            <Parts parts={back} paint={INK} brand={brand} />
+      <DanceContext.Provider value={dancer}>
+        <Defs>
+          {back.length > 0 && <Cut id={behind} parts={front} around={GAP * 2} />}
+          {hole.length > 0 && <Cut id={holes} parts={hole} />}
+          {mark.length > 0 && <Cut id={marks} parts={mark} />}
+        </Defs>
+        <G mask={by(marks, mark.length > 0)}>
+          {back.length > 0 && (
+            <G mask={by(behind, true)} opacity={faint}>
+              <Parts parts={back} paint={INK} brand={brand} />
+            </G>
+          )}
+          <G mask={by(holes, hole.length > 0)}>
+            <Parts parts={front} paint={INK} brand={brand} />
+          </G>
+        </G>
+        {brand ? (
+          inlay.length > 0 && <Parts parts={inlay} paint={INK} brand={brand} />
+        ) : (
+          <G opacity={FAINT}>
+            <Parts parts={mark} paint={INK} />
           </G>
         )}
-        <G mask={by(holes, hole.length > 0)}>
-          <Parts parts={front} paint={INK} brand={brand} />
-        </G>
-      </G>
-      {brand ? (
-        inlay.length > 0 && <Parts parts={inlay} paint={INK} brand={brand} />
-      ) : (
-        <G opacity={FAINT}>
-          <Parts parts={mark} paint={INK} />
-        </G>
-      )}
+      </DanceContext.Provider>
     </IconFrame>
   );
 }
 
-export function createSolidIcon(source: SolidDrawing): DuotoneIcon {
+/// A component for a drawing. `dance` is what its parts do when it is pressed.
+export function createSolidIcon(source: SolidDrawing, dance?: Dance): DuotoneIcon {
   const drawing = movableSolid(source);
   function Icon(props: DuotoneIconProps) {
-    return <Picture {...props} drawing={drawing} />;
+    return <Picture {...props} drawing={drawing} dance={dance} />;
   }
   Icon.displayName = `DuotoneIcon(${drawing.name})`;
   return Icon;

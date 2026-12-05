@@ -1,39 +1,116 @@
 /// Written by `bun run entries` from `drawings/arrows.ts`. Do not edit it by hand.
 
 import * as drawings from "../../drawings/arrows.ts";
+import * as dances from "../motion/arrows.ts";
 import { createDuotoneIcon } from "../icon.tsx";
 
 export const ArrowAutofitWidthIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.ArrowAutofitWidthIcon,
+  dances.ArrowAutofitWidthIcon,
 );
-export const ArrowBackUpIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ArrowBackUpIcon);
-export const ArrowBarToLeftIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ArrowBarToLeftIcon);
-export const ArrowBarToRightIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ArrowBarToRightIcon);
-export const ArrowForwardUpIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ArrowForwardUpIcon);
-export const ArrowLineDownIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ArrowLineDownIcon);
-export const ArrowLineLeftIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ArrowLineLeftIcon);
-export const ArrowLineRightIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ArrowLineRightIcon);
-export const ArrowLineUpIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ArrowLineUpIcon);
-export const ArrowUpRightIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ArrowUpRightIcon);
-export const ArrowsDiffIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ArrowsDiffIcon);
-export const ArrowsMaximizeIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ArrowsMaximizeIcon);
-export const ArrowsMinimizeIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ArrowsMinimizeIcon);
-export const CaretDownIcon = /* @__PURE__ */ createDuotoneIcon(drawings.CaretDownIcon);
-export const CaretRightIcon = /* @__PURE__ */ createDuotoneIcon(drawings.CaretRightIcon);
-export const ChevronDownIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ChevronDownIcon);
-export const ChevronLeftIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ChevronLeftIcon);
-export const ChevronRightIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ChevronRightIcon);
-export const ChevronUpIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ChevronUpIcon);
-export const DownloadIcon = /* @__PURE__ */ createDuotoneIcon(drawings.DownloadIcon);
-export const ExternalLinkIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ExternalLinkIcon);
-export const HistoryIcon = /* @__PURE__ */ createDuotoneIcon(drawings.HistoryIcon);
-export const LoaderIcon = /* @__PURE__ */ createDuotoneIcon(drawings.LoaderIcon);
-export const LogoutIcon = /* @__PURE__ */ createDuotoneIcon(drawings.LogoutIcon);
-export const PauseIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PauseIcon);
-export const PlayIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PlayIcon);
-export const RefreshIcon = /* @__PURE__ */ createDuotoneIcon(drawings.RefreshIcon);
-export const RepeatIcon = /* @__PURE__ */ createDuotoneIcon(drawings.RepeatIcon);
-export const RepeatOffIcon = /* @__PURE__ */ createDuotoneIcon(drawings.RepeatOffIcon);
-export const RestoreIcon = /* @__PURE__ */ createDuotoneIcon(drawings.RestoreIcon);
-export const SelectorIcon = /* @__PURE__ */ createDuotoneIcon(drawings.SelectorIcon);
-export const UploadIcon = /* @__PURE__ */ createDuotoneIcon(drawings.UploadIcon);
+export const ArrowBackUpIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ArrowBackUpIcon,
+  dances.ArrowBackUpIcon,
+);
+export const ArrowBarToLeftIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ArrowBarToLeftIcon,
+  dances.ArrowBarToLeftIcon,
+);
+export const ArrowBarToRightIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ArrowBarToRightIcon,
+  dances.ArrowBarToRightIcon,
+);
+export const ArrowForwardUpIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ArrowForwardUpIcon,
+  dances.ArrowForwardUpIcon,
+);
+export const ArrowLineDownIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ArrowLineDownIcon,
+  dances.ArrowLineDownIcon,
+);
+export const ArrowLineLeftIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ArrowLineLeftIcon,
+  dances.ArrowLineLeftIcon,
+);
+export const ArrowLineRightIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ArrowLineRightIcon,
+  dances.ArrowLineRightIcon,
+);
+export const ArrowLineUpIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ArrowLineUpIcon,
+  dances.ArrowLineUpIcon,
+);
+export const ArrowUpRightIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ArrowUpRightIcon,
+  dances.ArrowUpRightIcon,
+);
+export const ArrowsDiffIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ArrowsDiffIcon,
+  dances.ArrowsDiffIcon,
+);
+export const ArrowsMaximizeIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ArrowsMaximizeIcon,
+  dances.ArrowsMaximizeIcon,
+);
+export const ArrowsMinimizeIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ArrowsMinimizeIcon,
+  dances.ArrowsMinimizeIcon,
+);
+export const CaretDownIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.CaretDownIcon,
+  dances.CaretDownIcon,
+);
+export const CaretRightIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.CaretRightIcon,
+  dances.CaretRightIcon,
+);
+export const ChevronDownIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ChevronDownIcon,
+  dances.ChevronDownIcon,
+);
+export const ChevronLeftIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ChevronLeftIcon,
+  dances.ChevronLeftIcon,
+);
+export const ChevronRightIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ChevronRightIcon,
+  dances.ChevronRightIcon,
+);
+export const ChevronUpIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ChevronUpIcon,
+  dances.ChevronUpIcon,
+);
+export const DownloadIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.DownloadIcon,
+  dances.DownloadIcon,
+);
+export const ExternalLinkIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ExternalLinkIcon,
+  dances.ExternalLinkIcon,
+);
+export const HistoryIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.HistoryIcon,
+  dances.HistoryIcon,
+);
+export const LoaderIcon = /* @__PURE__ */ createDuotoneIcon(drawings.LoaderIcon, dances.LoaderIcon);
+export const LogoutIcon = /* @__PURE__ */ createDuotoneIcon(drawings.LogoutIcon, dances.LogoutIcon);
+export const PauseIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PauseIcon, dances.PauseIcon);
+export const PlayIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PlayIcon, dances.PlayIcon);
+export const RefreshIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.RefreshIcon,
+  dances.RefreshIcon,
+);
+export const RepeatIcon = /* @__PURE__ */ createDuotoneIcon(drawings.RepeatIcon, dances.RepeatIcon);
+export const RepeatOffIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.RepeatOffIcon,
+  dances.RepeatOffIcon,
+);
+export const RestoreIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.RestoreIcon,
+  dances.RestoreIcon,
+);
+export const SelectorIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.SelectorIcon,
+  dances.SelectorIcon,
+);
+export const UploadIcon = /* @__PURE__ */ createDuotoneIcon(drawings.UploadIcon, dances.UploadIcon);

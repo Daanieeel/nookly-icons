@@ -21,6 +21,10 @@ export interface PebbleIconProps extends Omit<
   /// The colour of the icon. There is no text colour to follow on a phone, so pass the one the
   /// text round the icon has. Without one the icon is black.
   color?: string;
+  /// Moves the icon the way it moves on hover on the web, while it is `true`: its parts squash,
+  /// swing or hop, and keep a pose until it is `false` again. Pass the `pressed` of a
+  /// `Pressable`. Without it (not even `false`) the icon never moves, and costs nothing for it.
+  pressed?: boolean;
 }
 
 export type PebbleIcon = FunctionComponent<PebbleIconProps>;
