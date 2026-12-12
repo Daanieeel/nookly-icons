@@ -349,3 +349,18 @@ export const BackpackIcon = /* @__PURE__ */ defineDrawing(
     mark: moving("bag", [rect(7.4, 13.6, 9.2, 5.8, 2.4), line("M9.4 9.4h5.2", 2)]),
   }),
 );
+
+// --- issue-2 icons ---
+export const BuildingIcon = /* @__PURE__ */ defineDrawing(
+  drawn("building", BLUE, {
+    front: [rect(4, 1.8, 16, 20.4, 3.6)],
+    mark: [
+      rect(7.6, 5.4, 3, 3, 0.9),
+      rect(13.4, 5.4, 3, 3, 0.9),
+      rect(7.6, 10.4, 3, 3, 0.9),
+      rect(13.4, 10.4, 3, 3, 0.9),
+      rect(9.8, 16, 4.4, 7, 1.6),
+    ],
+    shine: [path("M5.8 7.4C5.9 5.4 6.9 4.2 8.6 3.8")],
+  }),
+);

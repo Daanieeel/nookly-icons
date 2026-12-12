@@ -79,6 +79,10 @@ export const PinIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PinIcon, dance
 export const PotIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PotIcon, dances.PotIcon);
 export const ScreenIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ScreenIcon, dances.ScreenIcon);
 export const SearchIcon = /* @__PURE__ */ createDuotoneIcon(drawings.SearchIcon, dances.SearchIcon);
+export const SearchXIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.SearchXIcon,
+  dances.SearchXIcon,
+);
 export const StackIcon = /* @__PURE__ */ createDuotoneIcon(drawings.StackIcon, dances.StackIcon);
 export const TrashIcon = /* @__PURE__ */ createDuotoneIcon(drawings.TrashIcon, dances.TrashIcon);
 export const WarningIcon = /* @__PURE__ */ createDuotoneIcon(

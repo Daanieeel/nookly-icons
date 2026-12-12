@@ -82,6 +82,10 @@ export const FileZipIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.FileZipIcon,
   dances.FileZipIcon,
 );
+export const FolderOffIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.FolderOffIcon,
+  dances.FolderOffIcon,
+);
 export const FolderOpenIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.FolderOpenIcon,
   dances.FolderOpenIcon,

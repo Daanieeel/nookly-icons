@@ -1,9 +1,32 @@
 /// The motions of `src/icons/brands.ts`.
 
 import type { Table } from "../kit.ts";
-import { boing, cascade, jelly, swell, thud } from "../shared.ts";
+import {
+  blink,
+  boing,
+  cascade,
+  jelly,
+  lunge,
+  swell,
+  thud,
+} from "../shared.ts";
 
 export const brands: Table = {
+  // --- issue-2 icons ---
+  github: [jelly("mark", { at: [12, 22] })],
+  slack: cascade(
+    boing,
+    [
+      ["bit-1", [7, 7]],
+      ["bit-2", [17, 7]],
+      ["bit-3", [17, 17]],
+      ["bit-4", [7, 17]],
+    ],
+    { step: 0.07 },
+  ),
+  discord: [jelly("head", { at: [12, 20] }), blink("eyes")],
+  telegram: [lunge.ne("plane")],
+  // --- end issue-2 icons ---
   // The four panes bounce one after the other, round the window.
   windows: cascade(
     boing,

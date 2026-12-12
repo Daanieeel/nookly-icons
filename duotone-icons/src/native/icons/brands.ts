@@ -9,7 +9,17 @@ export const AppleLogoIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.AppleLogoIcon,
   dances.AppleLogoIcon,
 );
+export const DiscordIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.DiscordIcon,
+  dances.DiscordIcon,
+);
+export const GithubIcon = /* @__PURE__ */ createDuotoneIcon(drawings.GithubIcon, dances.GithubIcon);
 export const LinuxIcon = /* @__PURE__ */ createSolidIcon(drawings.LinuxIcon, dances.LinuxIcon);
+export const SlackIcon = /* @__PURE__ */ createDuotoneIcon(drawings.SlackIcon, dances.SlackIcon);
+export const TelegramIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.TelegramIcon,
+  dances.TelegramIcon,
+);
 export const WindowsIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.WindowsIcon,
   dances.WindowsIcon,

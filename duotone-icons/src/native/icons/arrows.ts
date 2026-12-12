@@ -20,6 +20,10 @@ export const ArrowBarToRightIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.ArrowBarToRightIcon,
   dances.ArrowBarToRightIcon,
 );
+export const ArrowDownIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ArrowDownIcon,
+  dances.ArrowDownIcon,
+);
 export const ArrowForwardUpIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.ArrowForwardUpIcon,
   dances.ArrowForwardUpIcon,
@@ -40,6 +44,10 @@ export const ArrowLineUpIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.ArrowLineUpIcon,
   dances.ArrowLineUpIcon,
 );
+export const ArrowUpIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ArrowUpIcon,
+  dances.ArrowUpIcon,
+);
 export const ArrowUpRightIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.ArrowUpRightIcon,
   dances.ArrowUpRightIcon,
@@ -47,6 +55,10 @@ export const ArrowUpRightIcon = /* @__PURE__ */ createDuotoneIcon(
 export const ArrowsDiffIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.ArrowsDiffIcon,
   dances.ArrowsDiffIcon,
+);
+export const ArrowsExchangeIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ArrowsExchangeIcon,
+  dances.ArrowsExchangeIcon,
 );
 export const ArrowsMaximizeIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.ArrowsMaximizeIcon,
@@ -112,5 +124,13 @@ export const RestoreIcon = /* @__PURE__ */ createDuotoneIcon(
 export const SelectorIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.SelectorIcon,
   dances.SelectorIcon,
+);
+export const TrendingDownIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.TrendingDownIcon,
+  dances.TrendingDownIcon,
+);
+export const TrendingUpIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.TrendingUpIcon,
+  dances.TrendingUpIcon,
 );
 export const UploadIcon = /* @__PURE__ */ createDuotoneIcon(drawings.UploadIcon, dances.UploadIcon);

@@ -15,6 +15,10 @@ export const BriefcaseIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.BriefcaseIcon,
   dances.BriefcaseIcon,
 );
+export const BuildingIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.BuildingIcon,
+  dances.BuildingIcon,
+);
 export const CakeIcon = /* @__PURE__ */ createPebbleIcon(drawings.CakeIcon, dances.CakeIcon);
 export const ChefHatIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.ChefHatIcon,

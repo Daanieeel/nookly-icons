@@ -11,6 +11,11 @@ export const BoltIcon: Dance = {
   front: { at: [12, 22], acts: [{ frames: "zap", time: 0.55 }] },
 };
 
+export const BugIcon: Dance = {
+  body: { at: [12, 21], acts: [{ frames: "jelly", time: 0.6 }] },
+  legs: { at: [12, 16], acts: [{ frames: "buzz", time: 0.55 }] },
+};
+
 export const BulbIcon: Dance = {
   front: { at: [12, 16.4], acts: [{ frames: "swell", time: 0.55 }] },
   back: { at: [12, 22.6], acts: [{ frames: "thud", time: 0.55 }] },
@@ -75,6 +80,10 @@ export const FilterOffIcon: Dance = {
 
 export const FlagIcon: Dance = {
   front: { at: [4.4, 12], acts: [{ frames: "flag", time: 0.75 }] },
+};
+
+export const FlaskIcon: Dance = {
+  front: { at: [12, 21], acts: [{ frames: "shake", time: 0.6 }] },
 };
 
 export const HeartIcon: Dance = {
@@ -230,4 +239,8 @@ export const UserMinusIcon: Dance = {
 export const UsersIcon: Dance = {
   person: { at: [8.8, 22.2], acts: [{ frames: "hop", time: 0.6 }] },
   friend: { at: [18, 20.4], acts: [{ frames: "peek", time: 0.6, delay: 0.06 }], hold: { x: 1.6 } },
+};
+
+export const WrenchIcon: Dance = {
+  front: { at: [12, 12], acts: [{ frames: "shake", time: 0.6 }] },
 };

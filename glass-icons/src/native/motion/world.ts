@@ -28,6 +28,10 @@ export const BriefcaseIcon: Dance = {
   mark: { at: [12, 3.4], acts: [{ frames: "carry", time: 0.75 }] },
 };
 
+export const BuildingIcon: Dance = {
+  front: { at: [12, 22.2], acts: [{ frames: "thud", time: 0.55 }] },
+};
+
 export const CakeIcon: Dance = {
   front: { at: [12, 22.4], acts: [{ frames: "jelly", time: 0.6 }] },
   mark: { at: [12, 22.4], acts: [{ frames: "jelly", time: 0.6 }] },

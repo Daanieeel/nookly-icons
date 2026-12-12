@@ -23,3 +23,5 @@ export const PlugIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PlugIcon);
 export const ServerIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ServerIcon);
 export const TabletIcon = /* @__PURE__ */ createDuotoneIcon(drawings.TabletIcon);
 export const TerminalIcon = /* @__PURE__ */ createDuotoneIcon(drawings.TerminalIcon);
+export const UnplugIcon = /* @__PURE__ */ createDuotoneIcon(drawings.UnplugIcon);
+export const WebhookIcon = /* @__PURE__ */ createDuotoneIcon(drawings.WebhookIcon);

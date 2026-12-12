@@ -300,7 +300,7 @@ export const RepeatOffIcon = /* @__PURE__ */ defineDrawing({
   ],
   hole: [
     ...moving("strike", [
-      line("M6.2 2.2l17.4 17.4M.4 4.8l17.4 17.4", 1.5),
+      line("M4.92 1.88l17.2 17.2M1.88 4.92l17.2 17.2", 1.5),
     ]),
   ],
 });
@@ -337,5 +337,50 @@ export const UploadIcon = /* @__PURE__ */ defineDrawing({
   front: [
     line("M12 15v-5", 4),
     path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(12 2.2) rotate(-90) scale(1.15)"),
+  ],
+});
+
+// --- issue-2 icons ---
+/// The fat arrow of `arrow-left`, turned to point up or down.
+const FAT_ARROW =
+  "M22.2 11.98C22.2 13.3 22.02 14.73 20.72 15.41C19.58 16 18.13 15.8 16.88 15.8C16.04 15.8 14.96 15.64 14.16 15.92C11.75 16.78 13.9 19.99 11.68 20.79C9.96 21.4 7.76 18.54 6.62 17.5C5.12 16.13 1.99 14.22 1.99 12C1.99 9.78 5.12 7.87 6.62 6.5C7.76 5.46 9.96 2.6 11.68 3.21C13.9 4.01 11.75 7.22 14.16 8.08C14.95 8.36 16.01 8.2 16.84 8.2C18.09 8.2 19.54 8 20.69 8.58C22 9.23 22.2 10.66 22.2 11.98Z";
+
+export const ArrowUpIcon = /* @__PURE__ */ defineDrawing({
+  name: "arrow-up",
+  front: [path(FAT_ARROW, "rotate(90 12 12)")],
+});
+
+export const ArrowDownIcon = /* @__PURE__ */ defineDrawing({
+  name: "arrow-down",
+  front: [path(FAT_ARROW, "rotate(-90 12 12)")],
+});
+
+export const ArrowsExchangeIcon = /* @__PURE__ */ defineDrawing({
+  name: "arrows-exchange",
+  front: [
+    ...moving("arrow-right", [
+      line("M2.8 7.2H14.6", 3.8),
+      path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(21.2 7.2) rotate(0) scale(0.95)"),
+    ]),
+    ...moving("arrow-left", [
+      line("M21.2 16.8H9.4", 3.8),
+      path("M-6-4.4Q-6-6.8-4.2-5.2L-.4-1.6Q1.1 0-.4 1.6L-4.2 5.2Q-6 6.8-6 4.4Z", "translate(2.8 16.8) rotate(180) scale(0.95)"),
+    ]),
+  ],
+});
+
+export const TrendingUpIcon = /* @__PURE__ */ defineDrawing({
+  name: "trending-up",
+  front: [
+    line("M2.8 17.4l6.2-6.2 4 4 7.6-7.6", 3.6),
+    line("M14.8 7.4h5.8v5.8", 3.6),
+  ],
+});
+
+export const TrendingDownIcon = /* @__PURE__ */ defineDrawing({
+  name: "trending-down",
+  front: [
+    line("M2.8 6.6l6.2 6.2 4-4 7.6 7.6", 3.6),
+    line("M14.8 16.6h5.8v-5.8", 3.6),
   ],
 });

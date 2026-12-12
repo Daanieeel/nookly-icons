@@ -15,6 +15,10 @@ export const BriefcaseIcon = /* @__PURE__ */ createGlassIcon(
   drawings.BriefcaseIcon,
   dances.BriefcaseIcon,
 );
+export const BuildingIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.BuildingIcon,
+  dances.BuildingIcon,
+);
 export const CakeIcon = /* @__PURE__ */ createGlassIcon(drawings.CakeIcon, dances.CakeIcon);
 export const ChefHatIcon = /* @__PURE__ */ createGlassIcon(
   drawings.ChefHatIcon,

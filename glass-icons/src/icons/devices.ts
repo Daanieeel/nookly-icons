@@ -23,3 +23,5 @@ export const PlugIcon = /* @__PURE__ */ createGlassIcon(drawings.PlugIcon);
 export const ServerIcon = /* @__PURE__ */ createGlassIcon(drawings.ServerIcon);
 export const TabletIcon = /* @__PURE__ */ createGlassIcon(drawings.TabletIcon);
 export const TerminalIcon = /* @__PURE__ */ createGlassIcon(drawings.TerminalIcon);
+export const UnplugIcon = /* @__PURE__ */ createGlassIcon(drawings.UnplugIcon);
+export const WebhookIcon = /* @__PURE__ */ createGlassIcon(drawings.WebhookIcon);

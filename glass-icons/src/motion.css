@@ -88,6 +88,42 @@
       --glass-play: glass-draw 0.32s ease-in-out 0.08s both;
     }
 
+    .glass-arrow-up__front,
+    .glass-arrow-line-up__front,
+    .glass-chevron-up__front,
+    .glass-selector__up,
+    .glass-math-fraction__top,
+    .glass-separator__up,
+    .glass-grip-horizontal__front {
+      --glass-play: glass-lunge-up 0.55s ease-in-out;
+    }
+
+    .glass-arrow-down__front,
+    .glass-arrow-line-down__front,
+    .glass-chevron-down__front,
+    .glass-selector__down,
+    .glass-caret-down__front,
+    .glass-math-fraction__bottom,
+    .glass-separator__down,
+    .glass-grip-horizontal__back {
+      --glass-play: glass-lunge-down 0.55s ease-in-out;
+    }
+
+    .glass-search-x__back,
+    .glass-search-x__front,
+    .glass-search__back,
+    .glass-search__front {
+      transform-origin: 10px 10px;
+      --glass-play: glass-scan 0.85s ease-in-out;
+    }
+
+    .glass-folder-off__flap,
+    .glass-folder-off__pocket,
+    .glass-octagon-alert__front {
+      transform-origin: 12px 22px;
+      --glass-play: glass-shake 0.6s ease-in-out;
+    }
+
     .glass-dashboard__tile-a > rect {
       y: calc(2px + var(--glass-on) * 0px);
       height: calc(12px + var(--glass-on) * -5.2px);
@@ -493,12 +529,6 @@
       --glass-play: glass-swell 0.55s ease-in-out 0.05s;
     }
 
-    .glass-search__back,
-    .glass-search__front {
-      transform-origin: 10px 10px;
-      --glass-play: glass-scan 0.85s ease-in-out;
-    }
-
     .glass-arrow-left__front,
     .glass-arrow-line-left__front,
     .glass-arrow-bar-to-left__front,
@@ -508,6 +538,7 @@
     }
 
     .glass-arrow-right__front,
+    .glass-arrows-exchange__arrow-right,
     .glass-arrow-line-right__front,
     .glass-arrow-bar-to-right__front,
     .glass-arrow-autofit-width__right,
@@ -595,35 +626,28 @@
       --glass-play: glass-flash 0.6s ease-in-out;
     }
 
-    .glass-arrow-line-up__front,
-    .glass-chevron-up__front,
-    .glass-selector__up,
-    .glass-math-fraction__top,
-    .glass-separator__up,
-    .glass-grip-horizontal__front {
-      --glass-play: glass-lunge-up 0.55s ease-in-out;
+    .glass-arrows-exchange__arrow-left,
+    .glass-arrows-diff__bottom {
+      --glass-play: glass-lunge-left 0.55s ease-in-out 0.08s;
     }
 
-    .glass-arrow-line-down__front,
-    .glass-chevron-down__front,
-    .glass-selector__down,
-    .glass-caret-down__front,
-    .glass-math-fraction__bottom,
-    .glass-separator__down,
-    .glass-grip-horizontal__back {
-      --glass-play: glass-lunge-down 0.55s ease-in-out;
-    }
-
+    .glass-trending-up__front,
     .glass-arrow-up-right__front,
     .glass-arrows-maximize__ne,
     .glass-arrows-minimize__sw,
     .glass-external-link__front,
+    .glass-telegram__plane,
+    .glass-unplug__socket,
     .glass-copy-plus__back,
     .glass-paper-plane__plane,
     .glass-link__front,
     .glass-link-plus__front,
     .glass-unlink__front {
       --glass-play: glass-lunge-ne 0.55s ease-in-out;
+    }
+
+    .glass-trending-down__front {
+      --glass-play: glass-lunge-se 0.55s ease-in-out;
     }
 
     .glass-arrow-back-up__front {
@@ -656,12 +680,9 @@
       --glass-play: glass-stretch-x 0.55s ease-in-out 0.1s;
     }
 
-    .glass-arrows-diff__bottom {
-      --glass-play: glass-lunge-left 0.55s ease-in-out 0.08s;
-    }
-
     .glass-arrows-maximize__sw,
     .glass-arrows-minimize__ne,
+    .glass-unplug__plug,
     .glass-copy__front,
     .glass-link__back,
     .glass-link-plus__back,
@@ -754,6 +775,47 @@
       --glass-play: glass-jelly 0.6s ease-in-out 0.12s;
     }
 
+    .glass-github__mark,
+    .glass-apple-logo__body,
+    .glass-folder-plus__flap,
+    .glass-folder-search__flap,
+    .glass-folder-share__flap,
+    .glass-home__front,
+    .glass-fried-egg__front {
+      transform-origin: 12px 22px;
+      --glass-play: glass-jelly 0.6s ease-in-out;
+    }
+
+    .glass-slack__bit-1 {
+      transform-origin: 7px 7px;
+      --glass-play: glass-boing 0.5s ease-in-out;
+    }
+
+    .glass-slack__bit-2 {
+      transform-origin: 17px 7px;
+      --glass-play: glass-boing 0.5s ease-in-out 0.07s;
+    }
+
+    .glass-slack__bit-3 {
+      transform-origin: 17px 17px;
+      --glass-play: glass-boing 0.5s ease-in-out 0.14s;
+    }
+
+    .glass-slack__bit-4 {
+      transform-origin: 7px 17px;
+      --glass-play: glass-boing 0.5s ease-in-out 0.21s;
+    }
+
+    .glass-discord__head {
+      transform-origin: 12px 20px;
+      --glass-play: glass-jelly 0.6s ease-in-out;
+    }
+
+    .glass-discord__eyes,
+    .glass-terminal__cursor {
+      --glass-play: glass-blink 0.8s steps(1) 0.1s 2;
+    }
+
     .glass-windows__pane-1 {
       transform-origin: 6.65px 6.65px;
       --glass-play: glass-boing 0.5s ease-in-out;
@@ -777,7 +839,8 @@
     .glass-linux__body,
     .glass-linux__belly,
     .glass-linux__beak,
-    .glass-linux__eyes {
+    .glass-linux__eyes,
+    .glass-bug__body {
       transform-origin: 12px 21px;
       --glass-play: glass-jelly 0.6s ease-in-out;
     }
@@ -787,16 +850,6 @@
     .glass-paw__pad {
       transform-origin: 12px 22px;
       --glass-play: glass-thud 0.55s ease-in-out;
-    }
-
-    .glass-apple-logo__body,
-    .glass-folder-plus__flap,
-    .glass-folder-search__flap,
-    .glass-folder-share__flap,
-    .glass-home__front,
-    .glass-fried-egg__front {
-      transform-origin: 12px 22px;
-      --glass-play: glass-jelly 0.6s ease-in-out;
     }
 
     .glass-apple-logo__leaf {
@@ -896,6 +949,7 @@
     .glass-palette__front,
     .glass-user-circle__front,
     .glass-smile__front,
+    .glass-circle-help__front,
     .glass-world__front,
     .glass-salad__front,
     .glass-football__front {
@@ -925,6 +979,21 @@
     .glass-alarm-clock__hands {
       transform-origin: 12px 21.8px;
       --glass-play: glass-shake 0.6s ease-in-out;
+    }
+
+    .glass-webhook__node-top {
+      transform-origin: 12px 5.8px;
+      --glass-play: glass-boing 0.5s ease-in-out;
+    }
+
+    .glass-webhook__node-right {
+      transform-origin: 18.8px 17.8px;
+      --glass-play: glass-boing 0.5s ease-in-out 0.08s;
+    }
+
+    .glass-webhook__node-left {
+      transform-origin: 5.2px 17.8px;
+      --glass-play: glass-boing 0.5s ease-in-out 0.16s;
     }
 
     .glass-desktop__front,
@@ -1006,10 +1075,6 @@
     .glass-terminal__prompt {
       transform-origin: 8px 12px;
       --glass-play: glass-prompt 0.55s ease-in-out;
-    }
-
-    .glass-terminal__cursor {
-      --glass-play: glass-blink 0.8s steps(1) 0.1s 2;
     }
 
     .glass-server__front {
@@ -1597,7 +1662,8 @@
     }
 
     .glass-math-fraction__front,
-    .glass-separator__line {
+    .glass-separator__line,
+    .glass-equal__front {
       transform-origin: 12px 12px;
       --glass-play: glass-stretch-x 0.55s ease-in-out;
     }
@@ -1829,8 +1895,19 @@
     }
 
     .glass-pencil-ruler__ruler,
+    .glass-wrench__front,
     .glass-eye-off__front {
       transform-origin: 12px 12px;
+      --glass-play: glass-shake 0.6s ease-in-out;
+    }
+
+    .glass-bug__legs {
+      transform-origin: 12px 16px;
+      --glass-play: glass-buzz 0.55s ease-in-out;
+    }
+
+    .glass-flask__front {
+      transform-origin: 12px 21px;
       --glass-play: glass-shake 0.6s ease-in-out;
     }
 
@@ -1854,11 +1931,6 @@
     .glass-football__mark {
       transform-origin: 12px 12px;
       --glass-play: glass-spin 0.55s ease-in-out;
-    }
-
-    .glass-octagon-alert__front {
-      transform-origin: 12px 22px;
-      --glass-play: glass-shake 0.6s ease-in-out;
     }
 
     .glass-eye__front,
@@ -2166,6 +2238,36 @@
     .glass-presentation__back {
       transform-origin: 12px 15px;
       --glass-play: glass-jelly 0.6s ease-in-out 0.08s;
+    }
+
+    .glass-activity__pulse,
+    .glass-check-check__tick-1 {
+      --glass-play: glass-draw 0.32s ease-in-out both;
+    }
+
+    .glass-check-check__tick-2 {
+      --glass-play: glass-draw 0.32s ease-in-out 0.14s both;
+    }
+
+    .glass-circle-help__mark {
+      transform-origin: 12px 13px;
+      --glass-play: glass-swell 0.55s ease-in-out;
+    }
+
+    .glass-stop__front {
+      transform-origin: 12px 20.6px;
+      --glass-play: glass-jelly 0.6s ease-in-out;
+    }
+
+    .glass-toggle__track {
+      transform-origin: 12px 18px;
+      --glass-play: glass-jelly 0.6s ease-in-out;
+    }
+
+    .glass-toggle__knob {
+      transform-origin: 16.2px 12px;
+      transform: translateX(calc(var(--glass-on) * -6.4px));
+      --glass-play: glass-knob 0.55s ease-in-out;
     }
 
     .glass-check__tick {
@@ -2543,6 +2645,11 @@
       --glass-play: glass-hop 0.6s ease-in-out 0.12s;
     }
 
+    .glass-building__front {
+      transform-origin: 12px 22.2px;
+      --glass-play: glass-thud 0.55s ease-in-out;
+    }
+
     .glass-world__mark {
       transform-origin: 12px 12px;
       --glass-play: glass-globe 0.8s ease-in-out;
@@ -2769,6 +2876,82 @@
   }
 }
 
+@keyframes glass-lunge-right {
+  0% {
+    transform: translateX(0) scaleX(1);
+  }
+  25% {
+    transform: translateX(calc(var(--glass-spring) * -2px))
+      scaleX(calc(1 + var(--glass-spring) * -0.2));
+  }
+  58% {
+    transform: translateX(calc(var(--glass-spring) * 3.2px))
+      scaleX(calc(1 + var(--glass-spring) * 0.24));
+  }
+  80% {
+    transform: translateX(calc(var(--glass-spring) * -0.8px)) scaleX(1);
+  }
+  100% {
+    transform: translateX(0) scaleX(1);
+  }
+}
+
+@keyframes glass-lunge-left {
+  0% {
+    transform: translateX(0) scaleX(1);
+  }
+  25% {
+    transform: translateX(calc(var(--glass-spring) * 2px))
+      scaleX(calc(1 + var(--glass-spring) * -0.2));
+  }
+  58% {
+    transform: translateX(calc(var(--glass-spring) * -3.2px))
+      scaleX(calc(1 + var(--glass-spring) * 0.24));
+  }
+  80% {
+    transform: translateX(calc(var(--glass-spring) * 0.8px)) scaleX(1);
+  }
+  100% {
+    transform: translateX(0) scaleX(1);
+  }
+}
+
+@keyframes glass-lunge-ne {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(calc(var(--glass-spring) * -1.5px), calc(var(--glass-spring) * 1.5px));
+  }
+  58% {
+    transform: translate(calc(var(--glass-spring) * 2.4px), calc(var(--glass-spring) * -2.4px));
+  }
+  80% {
+    transform: translate(calc(var(--glass-spring) * -0.6px), calc(var(--glass-spring) * 0.6px));
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes glass-lunge-se {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(calc(var(--glass-spring) * -1.5px), calc(var(--glass-spring) * -1.5px));
+  }
+  58% {
+    transform: translate(calc(var(--glass-spring) * 2.4px), calc(var(--glass-spring) * 2.4px));
+  }
+  80% {
+    transform: translate(calc(var(--glass-spring) * -0.6px), calc(var(--glass-spring) * -0.6px));
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
 @keyframes glass-lunge-up {
   0% {
     transform: translateY(0) scaleY(1);
@@ -2806,64 +2989,6 @@
   }
   100% {
     transform: translateY(0) scaleY(1);
-  }
-}
-
-@keyframes glass-lunge-left {
-  0% {
-    transform: translateX(0) scaleX(1);
-  }
-  25% {
-    transform: translateX(calc(var(--glass-spring) * 2px))
-      scaleX(calc(1 + var(--glass-spring) * -0.2));
-  }
-  58% {
-    transform: translateX(calc(var(--glass-spring) * -3.2px))
-      scaleX(calc(1 + var(--glass-spring) * 0.24));
-  }
-  80% {
-    transform: translateX(calc(var(--glass-spring) * 0.8px)) scaleX(1);
-  }
-  100% {
-    transform: translateX(0) scaleX(1);
-  }
-}
-
-@keyframes glass-lunge-right {
-  0% {
-    transform: translateX(0) scaleX(1);
-  }
-  25% {
-    transform: translateX(calc(var(--glass-spring) * -2px))
-      scaleX(calc(1 + var(--glass-spring) * -0.2));
-  }
-  58% {
-    transform: translateX(calc(var(--glass-spring) * 3.2px))
-      scaleX(calc(1 + var(--glass-spring) * 0.24));
-  }
-  80% {
-    transform: translateX(calc(var(--glass-spring) * -0.8px)) scaleX(1);
-  }
-  100% {
-    transform: translateX(0) scaleX(1);
-  }
-}
-
-@keyframes glass-lunge-ne {
-  0% {
-    transform: translate(0, 0);
-  }
-  25% {
-    transform: translate(calc(var(--glass-spring) * -1.5px), calc(var(--glass-spring) * 1.5px));
-  }
-  58% {
-    transform: translate(calc(var(--glass-spring) * 2.4px), calc(var(--glass-spring) * -2.4px));
-  }
-  80% {
-    transform: translate(calc(var(--glass-spring) * -0.6px), calc(var(--glass-spring) * 0.6px));
-  }
-  100% {
-    transform: translate(0, 0);
   }
 }
 
@@ -3169,6 +3294,18 @@
   }
 }
 
+@keyframes glass-blink {
+  0%,
+  50%,
+  100% {
+    opacity: 1;
+  }
+  25%,
+  75% {
+    opacity: 0;
+  }
+}
+
 @keyframes glass-swell {
   0% {
     transform: scale(1, 1);
@@ -3184,6 +3321,52 @@
   }
   100% {
     transform: scale(1, 1);
+  }
+}
+
+@keyframes glass-scan {
+  0% {
+    transform: translate(0, 0) rotate(0) scale(1, 1);
+  }
+  20% {
+    transform: translate(calc(var(--glass-spring) * -2.4px), calc(var(--glass-spring) * -0.8px))
+      rotate(calc(var(--glass-spring) * -8deg)) scale(1, 1);
+  }
+  46% {
+    transform: translate(calc(var(--glass-spring) * 0.8px), calc(var(--glass-spring) * -2.4px))
+      rotate(0) scale(calc(1 + var(--glass-spring) * 0.12), calc(1 + var(--glass-spring) * 0.12));
+  }
+  72% {
+    transform: translate(calc(var(--glass-spring) * 1.8px), calc(var(--glass-spring) * 1px))
+      rotate(calc(var(--glass-spring) * 8deg)) scale(1, 1);
+  }
+  88% {
+    transform: translate(calc(var(--glass-spring) * -0.6px), calc(var(--glass-spring) * 0.5px))
+      rotate(0) scale(1, 1);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0) scale(1, 1);
+  }
+}
+
+@keyframes glass-shake {
+  0% {
+    transform: rotate(0);
+  }
+  15% {
+    transform: rotate(calc(var(--glass-spring) * -13deg));
+  }
+  35% {
+    transform: rotate(calc(var(--glass-spring) * 11deg));
+  }
+  55% {
+    transform: rotate(calc(var(--glass-spring) * -8deg));
+  }
+  75% {
+    transform: rotate(calc(var(--glass-spring) * 4deg));
+  }
+  100% {
+    transform: rotate(0);
   }
 }
 
@@ -3938,31 +4121,6 @@
   }
 }
 
-@keyframes glass-scan {
-  0% {
-    transform: translate(0, 0) rotate(0) scale(1, 1);
-  }
-  20% {
-    transform: translate(calc(var(--glass-spring) * -2.4px), calc(var(--glass-spring) * -0.8px))
-      rotate(calc(var(--glass-spring) * -8deg)) scale(1, 1);
-  }
-  46% {
-    transform: translate(calc(var(--glass-spring) * 0.8px), calc(var(--glass-spring) * -2.4px))
-      rotate(0) scale(calc(1 + var(--glass-spring) * 0.12), calc(1 + var(--glass-spring) * 0.12));
-  }
-  72% {
-    transform: translate(calc(var(--glass-spring) * 1.8px), calc(var(--glass-spring) * 1px))
-      rotate(calc(var(--glass-spring) * 8deg)) scale(1, 1);
-  }
-  88% {
-    transform: translate(calc(var(--glass-spring) * -0.6px), calc(var(--glass-spring) * 0.5px))
-      rotate(0) scale(1, 1);
-  }
-  100% {
-    transform: translate(0, 0) rotate(0) scale(1, 1);
-  }
-}
-
 @keyframes glass-slide {
   0% {
     transform: translateX(0);
@@ -4019,27 +4177,6 @@
   }
   100% {
     transform: rotate(90deg) scale(1, 1);
-  }
-}
-
-@keyframes glass-shake {
-  0% {
-    transform: rotate(0);
-  }
-  15% {
-    transform: rotate(calc(var(--glass-spring) * -13deg));
-  }
-  35% {
-    transform: rotate(calc(var(--glass-spring) * 11deg));
-  }
-  55% {
-    transform: rotate(calc(var(--glass-spring) * -8deg));
-  }
-  75% {
-    transform: rotate(calc(var(--glass-spring) * 4deg));
-  }
-  100% {
-    transform: rotate(0);
   }
 }
 
@@ -4213,18 +4350,6 @@
   }
   100% {
     transform: translateX(0) scale(1, 1);
-  }
-}
-
-@keyframes glass-blink {
-  0%,
-  50%,
-  100% {
-    opacity: 1;
-  }
-  25%,
-  75% {
-    opacity: 0;
   }
 }
 
@@ -5514,6 +5639,27 @@
   }
   100% {
     transform: translate(0, 0) rotate(0) scale(1, 1);
+  }
+}
+
+@keyframes glass-knob {
+  0% {
+    transform: translateX(0) scale(1, 1);
+  }
+  18% {
+    transform: translateX(calc(var(--glass-spring) * 1px))
+      scale(calc(1 + var(--glass-spring) * -0.2), calc(1 + var(--glass-spring) * 0.2));
+  }
+  55% {
+    transform: translateX(calc(-6.4px + var(--glass-spring) * -1.5px))
+      scale(calc(1 + var(--glass-spring) * 0.4), calc(1 + var(--glass-spring) * -0.28));
+  }
+  78% {
+    transform: translateX(calc(-6.4px + var(--glass-spring) * 0.9px))
+      scale(calc(1 + var(--glass-spring) * -0.1), calc(1 + var(--glass-spring) * 0.1));
+  }
+  100% {
+    transform: translateX(-6.4px) scale(1, 1);
   }
 }
 

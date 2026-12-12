@@ -23,3 +23,5 @@ export const PlugIcon = /* @__PURE__ */ createPebbleIcon(drawings.PlugIcon);
 export const ServerIcon = /* @__PURE__ */ createPebbleIcon(drawings.ServerIcon);
 export const TabletIcon = /* @__PURE__ */ createPebbleIcon(drawings.TabletIcon);
 export const TerminalIcon = /* @__PURE__ */ createPebbleIcon(drawings.TerminalIcon);
+export const UnplugIcon = /* @__PURE__ */ createPebbleIcon(drawings.UnplugIcon);
+export const WebhookIcon = /* @__PURE__ */ createPebbleIcon(drawings.WebhookIcon);

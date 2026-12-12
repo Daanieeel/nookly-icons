@@ -24,6 +24,7 @@ export const FileTextIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FileTextI
 export const FileTimeIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FileTimeIcon);
 export const FileUploadIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FileUploadIcon);
 export const FileZipIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FileZipIcon);
+export const FolderOffIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FolderOffIcon);
 export const FolderOpenIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FolderOpenIcon);
 export const FolderPlusIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FolderPlusIcon);
 export const FolderSearchIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FolderSearchIcon);

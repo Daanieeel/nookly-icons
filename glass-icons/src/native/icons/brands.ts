@@ -8,7 +8,17 @@ export const AppleLogoIcon = /* @__PURE__ */ createGlassIcon(
   drawings.AppleLogoIcon,
   dances.AppleLogoIcon,
 );
+export const DiscordIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.DiscordIcon,
+  dances.DiscordIcon,
+);
+export const GithubIcon = /* @__PURE__ */ createGlassIcon(drawings.GithubIcon, dances.GithubIcon);
 export const LinuxIcon = /* @__PURE__ */ createGlassIcon(drawings.LinuxIcon, dances.LinuxIcon);
+export const SlackIcon = /* @__PURE__ */ createGlassIcon(drawings.SlackIcon, dances.SlackIcon);
+export const TelegramIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.TelegramIcon,
+  dances.TelegramIcon,
+);
 export const WindowsIcon = /* @__PURE__ */ createGlassIcon(
   drawings.WindowsIcon,
   dances.WindowsIcon,

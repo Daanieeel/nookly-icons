@@ -4,6 +4,10 @@ import * as drawings from "../../drawings/core.ts";
 import * as dances from "../motion/core.ts";
 import { createGlassIcon } from "../glass-icon.tsx";
 
+export const ArrowDownIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.ArrowDownIcon,
+  dances.ArrowDownIcon,
+);
 export const ArrowLeftIcon = /* @__PURE__ */ createGlassIcon(
   drawings.ArrowLeftIcon,
   dances.ArrowLeftIcon,
@@ -11,6 +15,10 @@ export const ArrowLeftIcon = /* @__PURE__ */ createGlassIcon(
 export const ArrowRightIcon = /* @__PURE__ */ createGlassIcon(
   drawings.ArrowRightIcon,
   dances.ArrowRightIcon,
+);
+export const ArrowUpIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.ArrowUpIcon,
+  dances.ArrowUpIcon,
 );
 export const BookIcon = /* @__PURE__ */ createGlassIcon(drawings.BookIcon, dances.BookIcon);
 export const BookmarkIcon = /* @__PURE__ */ createGlassIcon(
@@ -71,6 +79,10 @@ export const FileImportIcon = /* @__PURE__ */ createGlassIcon(
   dances.FileImportIcon,
 );
 export const FolderIcon = /* @__PURE__ */ createGlassIcon(drawings.FolderIcon, dances.FolderIcon);
+export const FolderOffIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.FolderOffIcon,
+  dances.FolderOffIcon,
+);
 export const GearIcon = /* @__PURE__ */ createGlassIcon(drawings.GearIcon, dances.GearIcon);
 export const GraduationCapIcon = /* @__PURE__ */ createGlassIcon(
   drawings.GraduationCapIcon,
@@ -82,6 +94,10 @@ export const PinIcon = /* @__PURE__ */ createGlassIcon(drawings.PinIcon, dances.
 export const PotIcon = /* @__PURE__ */ createGlassIcon(drawings.PotIcon, dances.PotIcon);
 export const ScreenIcon = /* @__PURE__ */ createGlassIcon(drawings.ScreenIcon, dances.ScreenIcon);
 export const SearchIcon = /* @__PURE__ */ createGlassIcon(drawings.SearchIcon, dances.SearchIcon);
+export const SearchXIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.SearchXIcon,
+  dances.SearchXIcon,
+);
 export const StackIcon = /* @__PURE__ */ createGlassIcon(drawings.StackIcon, dances.StackIcon);
 export const TrashIcon = /* @__PURE__ */ createGlassIcon(drawings.TrashIcon, dances.TrashIcon);
 export const WarningIcon = /* @__PURE__ */ createGlassIcon(

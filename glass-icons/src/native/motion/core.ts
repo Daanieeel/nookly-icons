@@ -2,12 +2,20 @@
 
 import type { Dance } from "../dance.ts";
 
+export const ArrowDownIcon: Dance = {
+  front: { acts: [{ frames: "lunge-down", time: 0.55 }] },
+};
+
 export const ArrowLeftIcon: Dance = {
   front: { acts: [{ frames: "lunge-left", time: 0.55 }] },
 };
 
 export const ArrowRightIcon: Dance = {
   front: { acts: [{ frames: "lunge-right", time: 0.55 }] },
+};
+
+export const ArrowUpIcon: Dance = {
+  front: { acts: [{ frames: "lunge-up", time: 0.55 }] },
 };
 
 export const BookIcon: Dance = {
@@ -126,6 +134,11 @@ export const FolderIcon: Dance = {
   pocket: { at: [11, 18.4], acts: [{ frames: "pocket", time: 0.55 }] },
 };
 
+export const FolderOffIcon: Dance = {
+  flap: { at: [12, 22], acts: [{ frames: "shake", time: 0.6 }] },
+  pocket: { at: [12, 22], acts: [{ frames: "shake", time: 0.6 }] },
+};
+
 export const GearIcon: Dance = {
   front: { at: [12, 12], acts: [{ frames: "cog", time: 0.65 }], hold: { r: 90 } },
   back: { acts: [{ frames: "swell", time: 0.55, delay: 0.05 }] },
@@ -173,6 +186,11 @@ export const ScreenIcon: Dance = {
 };
 
 export const SearchIcon: Dance = {
+  back: { at: [10, 10], acts: [{ frames: "scan", time: 0.85 }] },
+  front: { at: [10, 10], acts: [{ frames: "scan", time: 0.85 }] },
+};
+
+export const SearchXIcon: Dance = {
   back: { at: [10, 10], acts: [{ frames: "scan", time: 0.85 }] },
   front: { at: [10, 10], acts: [{ frames: "scan", time: 0.85 }] },
 };

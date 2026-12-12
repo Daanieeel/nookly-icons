@@ -322,6 +322,9 @@ const cog = () =>
   );
 
 export const core: Table = {
+  // --- issue-2 icons ---
+  "search-x": [scan(["back", "front"], { at: [10, 10] })],
+  // --- end issue-2 icons ---
   dashboard: [
     tile(
       "tile-a",

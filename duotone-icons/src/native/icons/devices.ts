@@ -51,3 +51,8 @@ export const TerminalIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.TerminalIcon,
   dances.TerminalIcon,
 );
+export const UnplugIcon = /* @__PURE__ */ createDuotoneIcon(drawings.UnplugIcon, dances.UnplugIcon);
+export const WebhookIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.WebhookIcon,
+  dances.WebhookIcon,
+);

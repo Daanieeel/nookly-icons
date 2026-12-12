@@ -322,6 +322,12 @@ const cog = () =>
   );
 
 export const core: Table = {
+  // --- issue-2 icons ---
+  "arrow-up": [lunge.up("front")],
+  "arrow-down": [lunge.down("front")],
+  "search-x": [scan(["back", "front"], { at: [10, 10] })],
+  "folder-off": [shake("flap", { at: [12, 22] }), shake("pocket", { at: [12, 22] })],
+  // --- end issue-2 icons ---
   dashboard: [
     tile(
       "tile-a",

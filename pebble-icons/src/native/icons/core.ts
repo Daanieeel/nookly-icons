@@ -79,6 +79,10 @@ export const PinIcon = /* @__PURE__ */ createPebbleIcon(drawings.PinIcon, dances
 export const PotIcon = /* @__PURE__ */ createPebbleIcon(drawings.PotIcon, dances.PotIcon);
 export const ScreenIcon = /* @__PURE__ */ createPebbleIcon(drawings.ScreenIcon, dances.ScreenIcon);
 export const SearchIcon = /* @__PURE__ */ createPebbleIcon(drawings.SearchIcon, dances.SearchIcon);
+export const SearchXIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.SearchXIcon,
+  dances.SearchXIcon,
+);
 export const StackIcon = /* @__PURE__ */ createPebbleIcon(drawings.StackIcon, dances.StackIcon);
 export const TrashIcon = /* @__PURE__ */ createPebbleIcon(drawings.TrashIcon, dances.TrashIcon);
 export const WarningIcon = /* @__PURE__ */ createPebbleIcon(

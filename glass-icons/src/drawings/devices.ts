@@ -1,21 +1,8 @@
 /// Screens, machines and what plugs into them.
 
 import { defineDrawing } from "../drawing.ts";
-import { circle, line, path, rect, moving } from "../geometry.ts";
-import {
-  BERRY,
-  BLUE,
-  CLOUD_BACK,
-  CLOUD_FRONT,
-  CLOUD_SHINE,
-  EXCLAMATION,
-  PINK,
-  SLATE,
-  TEAL,
-  badged,
-  drawn,
-  struck,
-} from "./shapes.ts";
+import { circle, line, path, rect, moving, turned } from "../geometry.ts";
+import { BERRY, BLUE, CLOUD_BACK, CLOUD_FRONT, CLOUD_SHINE, EXCLAMATION, PINK, SLATE, TEAL, badged, drawn, struck, GRAPE } from "./shapes.ts";
 
 const DESKTOP = drawn("desktop", TEAL, {
   back: [rect(8.4, 15, 7.2, 6.6, 1.6), rect(6, 19.4, 12, 3, 1.5)],
@@ -184,5 +171,36 @@ export const CloudDownloadIcon = /* @__PURE__ */ defineDrawing(
     front: CLOUD_FRONT,
     mark: [line("M12 10.4v7.4M8.6 14.6l3.4 3.4 3.4-3.4", 2.5)],
     shine: CLOUD_SHINE,
+  }),
+);
+
+// --- issue-2 icons ---
+export const UnplugIcon = /* @__PURE__ */ defineDrawing(
+  drawn("unplug", SLATE, {
+    front: [
+      ...moving("socket", [
+        turned("rotate(45 12 12)", [path("M5.6 8.6V8C5.6 4.8 8.3 2.8 12 2.8S18.4 4.8 18.4 8V8.6Q18.4 10.2 16.8 10.2H7.4Q5.6 10.2 5.6 8.6Z")])[0],
+        turned("rotate(45 12 12)", [line("M12 3.6V-1.2", 2.8)])[0],
+      ]),
+      ...moving("plug", [
+        turned("rotate(45 12 12)", [path("M5.6 18.4V19C5.6 22.2 8.3 24.2 12 24.2S18.4 22.2 18.4 19V18.4Q18.4 16.8 16.8 16.8H7.4Q5.6 16.8 5.6 18.4Z")])[0],
+        turned("rotate(45 12 12)", [line("M9.4 15.4V17.4", 2.8)])[0],
+        turned("rotate(45 12 12)", [line("M14.6 15.4V17.4", 2.8)])[0],
+        turned("rotate(45 12 12)", [line("M12 23.2V25.2", 2.8)])[0],
+      ]),
+    ],
+  }),
+);
+
+export const WebhookIcon = /* @__PURE__ */ defineDrawing(
+  drawn("webhook", GRAPE, {
+    front: [
+      ...moving("node-top", [circle(12, 5.8, 3.6)]),
+      ...moving("node-left", [circle(5.2, 17.8, 3.6)]),
+      ...moving("node-right", [circle(18.8, 17.8, 3.6)]),
+      line("M10.2 8.9L7 14.7", 2.8),
+      line("M13.8 8.9L17 14.7", 2.8),
+      line("M8.8 17.8h6.4", 2.8),
+    ],
   }),
 );

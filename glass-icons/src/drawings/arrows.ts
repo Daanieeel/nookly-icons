@@ -2,7 +2,7 @@
 
 import { defineDrawing } from "../drawing.ts";
 import { circle, path, rect, moving } from "../geometry.ts";
-import { struck } from "./shapes.ts";
+import { struck, SLATE, LIME, BERRY, drawn } from "./shapes.ts";
 import { drawing, head, ring, stroke, symbol } from "./symbol.ts";
 
 export const ArrowLineUpIcon = /* @__PURE__ */ symbol("arrow-line-up", [
@@ -152,4 +152,26 @@ export const ExternalLinkIcon = /* @__PURE__ */ symbol(
   "external-link",
   [stroke("M11.6 12.4L16 8", 3.6), head(21.6, 2.4, -45, 1.25)],
   { back: [rect(2, 5.4, 16.6, 16.6, 4.6)] },
+);
+
+// --- issue-2 icons ---
+export const ArrowsExchangeIcon = /* @__PURE__ */ defineDrawing(
+  drawn("arrows-exchange", SLATE, {
+    front: [
+      ...moving("arrow-right", [stroke("M2.8 7.2H14.6", 3.8), head(21.2, 7.2, 0, 0.95)]),
+      ...moving("arrow-left", [stroke("M21.2 16.8H9.4", 3.8), head(2.8, 16.8, 180, 0.95)]),
+    ],
+  }),
+);
+
+export const TrendingUpIcon = /* @__PURE__ */ defineDrawing(
+  drawn("trending-up", LIME, {
+    front: [stroke("M2.8 17.4l6.2-6.2 4 4 7.6-7.6", 3.6), stroke("M14.8 7.4h5.8v5.8", 3.6)],
+  }),
+);
+
+export const TrendingDownIcon = /* @__PURE__ */ defineDrawing(
+  drawn("trending-down", BERRY, {
+    front: [stroke("M2.8 6.6l6.2 6.2 4-4 7.6 7.6", 3.6), stroke("M14.8 16.6h5.8v-5.8", 3.6)],
+  }),
 );

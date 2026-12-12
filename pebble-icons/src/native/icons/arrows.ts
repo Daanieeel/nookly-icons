@@ -20,6 +20,10 @@ export const ArrowBarToRightIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.ArrowBarToRightIcon,
   dances.ArrowBarToRightIcon,
 );
+export const ArrowDownIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.ArrowDownIcon,
+  dances.ArrowDownIcon,
+);
 export const ArrowForwardUpIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.ArrowForwardUpIcon,
   dances.ArrowForwardUpIcon,
@@ -40,6 +44,10 @@ export const ArrowLineUpIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.ArrowLineUpIcon,
   dances.ArrowLineUpIcon,
 );
+export const ArrowUpIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.ArrowUpIcon,
+  dances.ArrowUpIcon,
+);
 export const ArrowUpRightIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.ArrowUpRightIcon,
   dances.ArrowUpRightIcon,
@@ -47,6 +55,10 @@ export const ArrowUpRightIcon = /* @__PURE__ */ createPebbleIcon(
 export const ArrowsDiffIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.ArrowsDiffIcon,
   dances.ArrowsDiffIcon,
+);
+export const ArrowsExchangeIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.ArrowsExchangeIcon,
+  dances.ArrowsExchangeIcon,
 );
 export const ArrowsMaximizeIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.ArrowsMaximizeIcon,
@@ -112,5 +124,13 @@ export const RestoreIcon = /* @__PURE__ */ createPebbleIcon(
 export const SelectorIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.SelectorIcon,
   dances.SelectorIcon,
+);
+export const TrendingDownIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.TrendingDownIcon,
+  dances.TrendingDownIcon,
+);
+export const TrendingUpIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.TrendingUpIcon,
+  dances.TrendingUpIcon,
 );
 export const UploadIcon = /* @__PURE__ */ createPebbleIcon(drawings.UploadIcon, dances.UploadIcon);

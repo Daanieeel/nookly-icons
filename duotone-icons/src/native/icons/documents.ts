@@ -82,6 +82,10 @@ export const FileZipIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.FileZipIcon,
   dances.FileZipIcon,
 );
+export const FolderOffIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.FolderOffIcon,
+  dances.FolderOffIcon,
+);
 export const FolderOpenIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.FolderOpenIcon,
   dances.FolderOpenIcon,

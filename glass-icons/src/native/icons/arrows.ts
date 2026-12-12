@@ -48,6 +48,10 @@ export const ArrowsDiffIcon = /* @__PURE__ */ createGlassIcon(
   drawings.ArrowsDiffIcon,
   dances.ArrowsDiffIcon,
 );
+export const ArrowsExchangeIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.ArrowsExchangeIcon,
+  dances.ArrowsExchangeIcon,
+);
 export const ArrowsMaximizeIcon = /* @__PURE__ */ createGlassIcon(
   drawings.ArrowsMaximizeIcon,
   dances.ArrowsMaximizeIcon,
@@ -112,5 +116,13 @@ export const RestoreIcon = /* @__PURE__ */ createGlassIcon(
 export const SelectorIcon = /* @__PURE__ */ createGlassIcon(
   drawings.SelectorIcon,
   dances.SelectorIcon,
+);
+export const TrendingDownIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.TrendingDownIcon,
+  dances.TrendingDownIcon,
+);
+export const TrendingUpIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.TrendingUpIcon,
+  dances.TrendingUpIcon,
 );
 export const UploadIcon = /* @__PURE__ */ createGlassIcon(drawings.UploadIcon, dances.UploadIcon);

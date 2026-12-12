@@ -4,11 +4,13 @@ import { type Table, frames, move, play } from "../kit.ts";
 import {
   beat,
   boing,
+  buzz,
   cascade,
   draw,
   drawAlong,
   hop,
   jelly,
+  lunge,
   performer,
   pop,
   quarter,
@@ -18,7 +20,6 @@ import {
   turnTo,
   twinkle,
   wink,
-  lunge,
 } from "../shared.ts";
 import { openLid } from "./core.ts";
 
@@ -180,6 +181,11 @@ const click = performer("click", 0.6, [
 ]);
 
 export const interfaceIcons: Table = {
+  // --- issue-2 icons ---
+  bug: [jelly("body", { at: [12, 21] }), buzz("legs", { at: [12, 16] })],
+  flask: [shake("front", { at: [12, 21] })],
+  wrench: [shake("front", { at: [12, 12] })],
+  // --- end issue-2 icons ---
   // Done marks draw themselves again.
   "circle-check": [
     jelly("disc", { at: [12, 22.2] }),

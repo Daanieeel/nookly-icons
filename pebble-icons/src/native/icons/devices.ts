@@ -51,3 +51,8 @@ export const TerminalIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.TerminalIcon,
   dances.TerminalIcon,
 );
+export const UnplugIcon = /* @__PURE__ */ createPebbleIcon(drawings.UnplugIcon, dances.UnplugIcon);
+export const WebhookIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.WebhookIcon,
+  dances.WebhookIcon,
+);

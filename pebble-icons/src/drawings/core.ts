@@ -250,7 +250,7 @@ export const CloudOffIcon = /* @__PURE__ */ defineDrawing({
   ],
   hole: [
     ...moving("strike", [
-      line("M6.1 2.3l17.2 17.2M.9 5.1l17.2 17.2", 1.5),
+      line("M4.92 2.08l17.2 17.2M1.88 5.12l17.2 17.2", 1.5),
     ]),
   ],
 });
@@ -584,5 +584,19 @@ export const WarningIcon = /* @__PURE__ */ defineDrawing({
       line("M12 8.6v5.4", 2.8),
       circle(12, 18, 1.65),
     ]),
+  ],
+});
+
+// --- issue-2 icons ---
+export const SearchXIcon = /* @__PURE__ */ defineDrawing({
+  name: "search-x",
+  back: [
+    line("M13.4 13.4l7.2 7.2", 5),
+  ],
+  front: [
+    circle(10, 10, 8.6),
+  ],
+  mark: [
+    line("M7 7l6 6M13 7l-6 6", 2.6),
   ],
 });

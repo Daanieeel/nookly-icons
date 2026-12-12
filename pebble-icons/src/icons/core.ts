@@ -33,6 +33,7 @@ export const PinIcon = /* @__PURE__ */ createPebbleIcon(drawings.PinIcon);
 export const PotIcon = /* @__PURE__ */ createPebbleIcon(drawings.PotIcon);
 export const ScreenIcon = /* @__PURE__ */ createPebbleIcon(drawings.ScreenIcon);
 export const SearchIcon = /* @__PURE__ */ createPebbleIcon(drawings.SearchIcon);
+export const SearchXIcon = /* @__PURE__ */ createPebbleIcon(drawings.SearchXIcon);
 export const StackIcon = /* @__PURE__ */ createPebbleIcon(drawings.StackIcon);
 export const TrashIcon = /* @__PURE__ */ createPebbleIcon(drawings.TrashIcon);
 export const WarningIcon = /* @__PURE__ */ createPebbleIcon(drawings.WarningIcon);

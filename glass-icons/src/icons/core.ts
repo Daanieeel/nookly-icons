@@ -3,8 +3,10 @@
 import * as drawings from "../drawings/core.ts";
 import { createGlassIcon } from "../glass-icon.tsx";
 
+export const ArrowDownIcon = /* @__PURE__ */ createGlassIcon(drawings.ArrowDownIcon);
 export const ArrowLeftIcon = /* @__PURE__ */ createGlassIcon(drawings.ArrowLeftIcon);
 export const ArrowRightIcon = /* @__PURE__ */ createGlassIcon(drawings.ArrowRightIcon);
+export const ArrowUpIcon = /* @__PURE__ */ createGlassIcon(drawings.ArrowUpIcon);
 export const BookIcon = /* @__PURE__ */ createGlassIcon(drawings.BookIcon);
 export const BookmarkIcon = /* @__PURE__ */ createGlassIcon(drawings.BookmarkIcon);
 export const CalendarClockIcon = /* @__PURE__ */ createGlassIcon(drawings.CalendarClockIcon);
@@ -25,6 +27,7 @@ export const DashboardIcon = /* @__PURE__ */ createGlassIcon(drawings.DashboardI
 export const FileIcon = /* @__PURE__ */ createGlassIcon(drawings.FileIcon);
 export const FileImportIcon = /* @__PURE__ */ createGlassIcon(drawings.FileImportIcon);
 export const FolderIcon = /* @__PURE__ */ createGlassIcon(drawings.FolderIcon);
+export const FolderOffIcon = /* @__PURE__ */ createGlassIcon(drawings.FolderOffIcon);
 export const GearIcon = /* @__PURE__ */ createGlassIcon(drawings.GearIcon);
 export const GraduationCapIcon = /* @__PURE__ */ createGlassIcon(drawings.GraduationCapIcon);
 export const NoteIcon = /* @__PURE__ */ createGlassIcon(drawings.NoteIcon);
@@ -33,6 +36,7 @@ export const PinIcon = /* @__PURE__ */ createGlassIcon(drawings.PinIcon);
 export const PotIcon = /* @__PURE__ */ createGlassIcon(drawings.PotIcon);
 export const ScreenIcon = /* @__PURE__ */ createGlassIcon(drawings.ScreenIcon);
 export const SearchIcon = /* @__PURE__ */ createGlassIcon(drawings.SearchIcon);
+export const SearchXIcon = /* @__PURE__ */ createGlassIcon(drawings.SearchXIcon);
 export const StackIcon = /* @__PURE__ */ createGlassIcon(drawings.StackIcon);
 export const TrashIcon = /* @__PURE__ */ createGlassIcon(drawings.TrashIcon);
 export const WarningIcon = /* @__PURE__ */ createGlassIcon(drawings.WarningIcon);

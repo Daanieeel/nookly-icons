@@ -8,6 +8,7 @@ export const BackpackIcon = /* @__PURE__ */ createGlassIcon(drawings.BackpackIco
 export const BeerIcon = /* @__PURE__ */ createGlassIcon(drawings.BeerIcon);
 export const BreadIcon = /* @__PURE__ */ createGlassIcon(drawings.BreadIcon);
 export const BriefcaseIcon = /* @__PURE__ */ createGlassIcon(drawings.BriefcaseIcon);
+export const BuildingIcon = /* @__PURE__ */ createGlassIcon(drawings.BuildingIcon);
 export const CakeIcon = /* @__PURE__ */ createGlassIcon(drawings.CakeIcon);
 export const ChefHatIcon = /* @__PURE__ */ createGlassIcon(drawings.ChefHatIcon);
 export const CoffeeIcon = /* @__PURE__ */ createGlassIcon(drawings.CoffeeIcon);

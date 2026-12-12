@@ -51,3 +51,8 @@ export const TerminalIcon = /* @__PURE__ */ createGlassIcon(
   drawings.TerminalIcon,
   dances.TerminalIcon,
 );
+export const UnplugIcon = /* @__PURE__ */ createGlassIcon(drawings.UnplugIcon, dances.UnplugIcon);
+export const WebhookIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.WebhookIcon,
+  dances.WebhookIcon,
+);

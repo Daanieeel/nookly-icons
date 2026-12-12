@@ -73,7 +73,7 @@ export function struck(name: string, { over: _over, mark: _mark, ...drawing }: D
     front: [...drawing.front, ...moving("strike", [line("M3.4 3.4l17.2 17.2", 2.8)])],
     hole: [
       ...(drawing.hole ?? []),
-      ...moving("strike", [line("M6.2 2.2l17.4 17.4M.4 4.8l17.4 17.4", 1.5)]),
+      ...moving("strike", [line("M4.92 1.88l17.2 17.2M1.88 4.92l17.2 17.2", 1.5)]),
     ],
   };
 }

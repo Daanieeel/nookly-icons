@@ -2,23 +2,7 @@
 
 import { defineDrawing } from "../drawing.ts";
 import { type Part, circle, line, path, rect, turned, moving } from "../geometry.ts";
-import {
-  BERRY,
-  BLUE,
-  DISC,
-  GRAPE,
-  LIME,
-  MINUS,
-  ORANGE,
-  PINK,
-  SLATE,
-  TEAL,
-  YELLOW,
-  badged,
-  drawn,
-  struck,
-  STAR,
-} from "./shapes.ts";
+import { BERRY, BLUE, DISC, GRAPE, LIME, MINUS, ORANGE, PINK, SLATE, TEAL, YELLOW, badged, drawn, struck, STAR, TILT } from "./shapes.ts";
 
 export const CircleCheckIcon = /* @__PURE__ */ defineDrawing(
   drawn("circle-check", LIME, {
@@ -436,5 +420,44 @@ export const PaperPlaneIcon = /* @__PURE__ */ defineDrawing(
       path("M20.2 2.2Q23 1.2 22 4L16.2 20Q15.2 22.4 13.4 20.6L9.4 14.6L3.4 10.6Q1.6 8.8 4 8Z"),
     ]),
     mark: moving("plane", [line("M10.4 13.6L17.2 6.8", 1.9)]),
+  }),
+);
+
+// --- issue-2 icons ---
+export const BugIcon = /* @__PURE__ */ defineDrawing(
+  drawn("bug", BERRY, {
+    front: [
+      ...moving("body", [rect(6.4, 7.6, 11.2, 14.4, 5.6), circle(12, 5.8, 3.4)]),
+      ...moving("legs", [
+        line("M6.8 12.6L2.8 10.6M6.8 18.4L3 21", 2.6),
+        line("M17.2 12.6l4-2M17.2 18.4L21 21", 2.6),
+      ]),
+    ],
+    mark: [line("M12 11v9.6", 1.9)],
+    shine: moving("body", [path("M8.4 13.4C8.5 11.8 9.2 10.8 10.4 10.4")]),
+  }),
+);
+
+export const FlaskIcon = /* @__PURE__ */ defineDrawing(
+  drawn("flask", GRAPE, {
+    front: [
+      path(
+        "M9.4 6.74L9.4 8.68A2.4 2.4 0 0 1 9.01 9.99L4.1 17.51A2.9 2.9 0 0 0 3.73 19.85A2.35 2.35 0 0 0 6.01 21.6L17.98 21.6A2.35 2.35 0 0 0 20.26 19.85A2.9 2.9 0 0 0 19.89 17.51L14.99 9.99A2.4 2.4 0 0 1 14.6 8.68L14.6 4.8A1.4 1.4 0 0 0 13.2 3.4L10.8 3.4A1.4 1.4 0 0 0 9.4 4.8Z",
+      ),
+      rect(7.6, 1.6, 8.8, 3.4, 1.7),
+    ],
+    mark: [line("M7.2 15.8h9.6", 2.4)],
+    shine: [path("M8.6 12.4L6.6 15.6")],
+  }),
+);
+
+export const WrenchIcon = /* @__PURE__ */ defineDrawing(
+  drawn("wrench", SLATE, {
+    front: [
+      turned(TILT, [circle(12, 6.4, 5.4)])[0],
+      turned(TILT, [rect(9.4, 9.6, 5.2, 12.4, 2.6)])[0],
+    ],
+    hole: [turned(TILT, [rect(10.2, -0.6, 3.6, 7, 1.2)])[0]],
+    shine: [path("M5.2 5C5.6 3.8 6.6 3 7.8 2.8")],
   }),
 );

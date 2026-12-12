@@ -114,3 +114,14 @@ export const TerminalIcon: Dance = {
   prompt: { at: [8, 12], acts: [{ frames: "prompt", time: 0.55 }] },
   cursor: { acts: [{ frames: "blink", time: 0.8, delay: 0.1, ease: "steps(1)", times: 2 }] },
 };
+
+export const UnplugIcon: Dance = {
+  plug: { acts: [{ frames: "lunge-sw", time: 0.55 }] },
+  socket: { acts: [{ frames: "lunge-ne", time: 0.55 }] },
+};
+
+export const WebhookIcon: Dance = {
+  "node-top": { at: [12, 5.8], acts: [{ frames: "boing", time: 0.5 }] },
+  "node-right": { at: [18.8, 17.8], acts: [{ frames: "boing", time: 0.5, delay: 0.08 }] },
+  "node-left": { at: [5.2, 17.8], acts: [{ frames: "boing", time: 0.5, delay: 0.16 }] },
+};

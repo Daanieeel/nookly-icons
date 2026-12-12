@@ -3,31 +3,7 @@
 
 import { defineDrawing } from "../drawing.ts";
 import { type Part, circle, line, path, rect, sheer, turned, moving } from "../geometry.ts";
-import {
-  GRAPE,
-  BERRY,
-  LIME,
-  ORANGE,
-  PINK,
-  BLUE,
-  TEAL,
-  YELLOW,
-  SLATE,
-  CALENDAR_BACK,
-  CALENDAR_FRONT,
-  CALENDAR_SHINE,
-  CLOUD_BACK,
-  CLOUD_FRONT,
-  CLOUD_SHINE,
-  FILE_BACK,
-  FILE_FRONT,
-  FOLDER_BACK,
-  FOLDER_FRONT,
-  FOLDER_SHINE,
-  PIN_HEAD,
-  PIN_NEEDLE,
-  TILT,
-} from "./shapes.ts";
+import { GRAPE, BERRY, LIME, ORANGE, PINK, BLUE, TEAL, YELLOW, SLATE, CALENDAR_BACK, CALENDAR_FRONT, CALENDAR_SHINE, CLOUD_BACK, CLOUD_FRONT, CLOUD_SHINE, FILE_BACK, FILE_FRONT, FOLDER_BACK, FOLDER_FRONT, FOLDER_SHINE, PIN_HEAD, PIN_NEEDLE, TILT, struck } from "./shapes.ts";
 
 export const DashboardIcon = /* @__PURE__ */ defineDrawing({
   name: "dashboard",
@@ -396,7 +372,7 @@ export const CloudOffIcon = /* @__PURE__ */ defineDrawing({
   hue: SLATE,
   back: CLOUD_BACK,
   front: [...CLOUD_FRONT, ...moving("strike", [line("M3.4 3.6l17.2 17.2", 2.8)])],
-  hole: moving("strike", [line("M6.1 2.3l17.2 17.2M.9 5.1l17.2 17.2", 1.5)]),
+  hole: moving("strike", [line("M4.92 2.08l17.2 17.2M1.88 5.12l17.2 17.2", 1.5)]),
   shine: CLOUD_SHINE,
 });
 
@@ -410,3 +386,42 @@ export const WarningIcon = /* @__PURE__ */ defineDrawing({
   mark: moving("bang", [line("M12 8.6v5.4", 2.8), circle(12, 18, 1.65)]),
   shine: moving("sign", [path("M5.2 15.6L7.8 11.1")]),
 });
+
+// --- issue-2 icons ---
+const UP = "rotate(90 12 12)";
+const DOWN = "rotate(-90 12 12)";
+
+export const ArrowUpIcon = /* @__PURE__ */ defineDrawing({
+  name: "arrow-up",
+  hue: SLATE,
+  back: [],
+  front: turned(UP, ARROW),
+  shine: [path("M7.2 10.6L10.4 6.6")],
+});
+
+export const ArrowDownIcon = /* @__PURE__ */ defineDrawing({
+  name: "arrow-down",
+  hue: SLATE,
+  back: [],
+  front: turned(DOWN, ARROW),
+  shine: turned(DOWN, ARROW_SHINE),
+});
+
+export const SearchXIcon = /* @__PURE__ */ defineDrawing({
+  name: "search-x",
+  hue: TEAL,
+  back: [line("M13.4 13.4l7.2 7.2", 5)],
+  front: [circle(10, 10, 8.6)],
+  mark: [line("M7 7l6 6M13 7l-6 6", 2.6)],
+  shine: [path("M3.9 9.2C4.3 6.3 6.3 4.3 9.2 3.9")],
+});
+
+export const FolderOffIcon = /* @__PURE__ */ defineDrawing(
+  struck("folder-off", {
+    name: "folder-off",
+    hue: BLUE,
+    back: FOLDER_BACK,
+    front: FOLDER_FRONT,
+    shine: FOLDER_SHINE,
+  }),
+);

@@ -143,6 +143,14 @@ const popped = (parts: [string, [number, number]][], delay = 0, step = 0.08) =>
   cascade(pop, parts, { delay, step });
 
 export const symbols: Table = {
+  // --- issue-2 icons ---
+  activity: [draw("pulse")],
+  "check-check": [draw("tick-1"), draw("tick-2", { delay: 0.14 })],
+  "circle-help": [jelly("front", { at: [12, 22.2] }), swell("mark", { at: [12, 13] })],
+  equal: [stretchX("front", { at: [12, 12] })],
+  stop: [jelly("front", { at: [12, 20.6] })],
+  toggle: [jelly("track", { at: [12, 18] }), knob("knob", -1, [16.2, 12])],
+  // --- end issue-2 icons ---
   // Done marks draw themselves again.
   check: [
     drawAlong("tick", boing("tick", { at: [12, 14], time: 0.3, delay: 0.28 }), { time: 0.32 }),

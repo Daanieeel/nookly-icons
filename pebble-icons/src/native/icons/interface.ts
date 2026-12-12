@@ -6,6 +6,7 @@ import { createPebbleIcon } from "../icon.tsx";
 
 export const BellIcon = /* @__PURE__ */ createPebbleIcon(drawings.BellIcon, dances.BellIcon);
 export const BoltIcon = /* @__PURE__ */ createPebbleIcon(drawings.BoltIcon, dances.BoltIcon);
+export const BugIcon = /* @__PURE__ */ createPebbleIcon(drawings.BugIcon, dances.BugIcon);
 export const BulbIcon = /* @__PURE__ */ createPebbleIcon(drawings.BulbIcon, dances.BulbIcon);
 export const CategoryIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.CategoryIcon,
@@ -40,6 +41,7 @@ export const FilterOffIcon = /* @__PURE__ */ createPebbleIcon(
   dances.FilterOffIcon,
 );
 export const FlagIcon = /* @__PURE__ */ createPebbleIcon(drawings.FlagIcon, dances.FlagIcon);
+export const FlaskIcon = /* @__PURE__ */ createPebbleIcon(drawings.FlaskIcon, dances.FlaskIcon);
 export const HeartIcon = /* @__PURE__ */ createPebbleIcon(drawings.HeartIcon, dances.HeartIcon);
 export const HighlighterIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.HighlighterIcon,
@@ -118,3 +120,4 @@ export const UserMinusIcon = /* @__PURE__ */ createPebbleIcon(
   dances.UserMinusIcon,
 );
 export const UsersIcon = /* @__PURE__ */ createPebbleIcon(drawings.UsersIcon, dances.UsersIcon);
+export const WrenchIcon = /* @__PURE__ */ createPebbleIcon(drawings.WrenchIcon, dances.WrenchIcon);

@@ -394,3 +394,18 @@ export const WorldIcon = /* @__PURE__ */ defineDrawing({
     line("M2.8 12h18.4M12 2.8c-5.2 4.8-5.2 13.6 0 18.4M12 2.8c5.2 4.8 5.2 13.6 0 18.4", 1.7),
   ],
 });
+
+// --- issue-2 icons ---
+export const BuildingIcon = /* @__PURE__ */ defineDrawing({
+  name: "building",
+  front: [
+    rect(4, 1.8, 16, 20.4, 3.6),
+  ],
+  mark: [
+    rect(7.6, 5.4, 3, 3, 0.9),
+    rect(13.4, 5.4, 3, 3, 0.9),
+    rect(7.6, 10.4, 3, 3, 0.9),
+    rect(13.4, 10.4, 3, 3, 0.9),
+    rect(9.8, 16, 4.4, 7, 1.6),
+  ],
+});

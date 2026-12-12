@@ -23,6 +23,10 @@ export const ArrowBarToRightIcon: Dance = {
   back: { at: [20, 12], acts: [{ frames: "bar", time: 0.55 }] },
 };
 
+export const ArrowDownIcon: Dance = {
+  front: { acts: [{ frames: "lunge-down", time: 0.55 }] },
+};
+
 export const ArrowForwardUpIcon: Dance = {
   front: { at: [10, 14], acts: [{ frames: "hook-forward", time: 0.6 }] },
 };
@@ -43,6 +47,10 @@ export const ArrowLineUpIcon: Dance = {
   front: { acts: [{ frames: "lunge-up", time: 0.55 }] },
 };
 
+export const ArrowUpIcon: Dance = {
+  front: { acts: [{ frames: "lunge-up", time: 0.55 }] },
+};
+
 export const ArrowUpRightIcon: Dance = {
   front: { acts: [{ frames: "lunge-ne", time: 0.55 }] },
 };
@@ -50,6 +58,11 @@ export const ArrowUpRightIcon: Dance = {
 export const ArrowsDiffIcon: Dance = {
   top: { acts: [{ frames: "lunge-right", time: 0.55 }] },
   bottom: { acts: [{ frames: "lunge-left", time: 0.55, delay: 0.08 }] },
+};
+
+export const ArrowsExchangeIcon: Dance = {
+  "arrow-right": { acts: [{ frames: "lunge-right", time: 0.55 }] },
+  "arrow-left": { acts: [{ frames: "lunge-left", time: 0.55, delay: 0.08 }] },
 };
 
 export const ArrowsMaximizeIcon: Dance = {
@@ -140,6 +153,14 @@ export const RestoreIcon: Dance = {
 export const SelectorIcon: Dance = {
   up: { acts: [{ frames: "lunge-up", time: 0.55 }] },
   down: { acts: [{ frames: "lunge-down", time: 0.55 }] },
+};
+
+export const TrendingDownIcon: Dance = {
+  front: { acts: [{ frames: "lunge-se", time: 0.55 }] },
+};
+
+export const TrendingUpIcon: Dance = {
+  front: { acts: [{ frames: "lunge-ne", time: 0.55 }] },
 };
 
 export const UploadIcon: Dance = {

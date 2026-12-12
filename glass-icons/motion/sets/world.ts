@@ -170,6 +170,9 @@ const flip = performer("flip", 0.75, [
 ]);
 
 export const world: Table = {
+  // --- issue-2 icons ---
+  building: [thud("front", { at: [12, 22.2] })],
+  // --- end issue-2 icons ---
   world: [jelly("front", { at: [12, 22.2] }), globe("mark", { at: [12, 12] })],
   "map-pin": [pinDrop("front", { at: [12, 23] })],
   home: [jelly("front", { at: [12, 22] }), door("mark", { at: [9.2, 18] })],

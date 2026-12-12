@@ -10,6 +10,7 @@ import {
   grow,
   hop,
   jelly,
+  lunge,
   performer,
   pop,
   shake,
@@ -98,6 +99,18 @@ const groove = performer("groove", 0.8, [
 ]);
 
 export const devices: Table = {
+  // --- issue-2 icons ---
+  unplug: [lunge.sw("plug"), lunge.ne("socket")],
+  webhook: cascade(
+    boing,
+    [
+      ["node-top", [12, 5.8]],
+      ["node-right", [18.8, 17.8]],
+      ["node-left", [5.2, 17.8]],
+    ],
+    { step: 0.08 },
+  ),
+  // --- end issue-2 icons ---
   desktop: desktop(),
   "desktop-alert": desktop(),
   laptop: [lidUp("front", { at: [12, 16.2] }), thud("back", { at: [12, 20.4], delay: 0.15 })],

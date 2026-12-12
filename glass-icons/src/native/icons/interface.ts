@@ -6,6 +6,7 @@ import { createGlassIcon } from "../glass-icon.tsx";
 
 export const BellIcon = /* @__PURE__ */ createGlassIcon(drawings.BellIcon, dances.BellIcon);
 export const BoltIcon = /* @__PURE__ */ createGlassIcon(drawings.BoltIcon, dances.BoltIcon);
+export const BugIcon = /* @__PURE__ */ createGlassIcon(drawings.BugIcon, dances.BugIcon);
 export const BulbIcon = /* @__PURE__ */ createGlassIcon(drawings.BulbIcon, dances.BulbIcon);
 export const CategoryIcon = /* @__PURE__ */ createGlassIcon(
   drawings.CategoryIcon,
@@ -40,6 +41,7 @@ export const FilterOffIcon = /* @__PURE__ */ createGlassIcon(
   dances.FilterOffIcon,
 );
 export const FlagIcon = /* @__PURE__ */ createGlassIcon(drawings.FlagIcon, dances.FlagIcon);
+export const FlaskIcon = /* @__PURE__ */ createGlassIcon(drawings.FlaskIcon, dances.FlaskIcon);
 export const HeartIcon = /* @__PURE__ */ createGlassIcon(drawings.HeartIcon, dances.HeartIcon);
 export const HighlighterIcon = /* @__PURE__ */ createGlassIcon(
   drawings.HighlighterIcon,
@@ -118,3 +120,4 @@ export const UserMinusIcon = /* @__PURE__ */ createGlassIcon(
   dances.UserMinusIcon,
 );
 export const UsersIcon = /* @__PURE__ */ createGlassIcon(drawings.UsersIcon, dances.UsersIcon);
+export const WrenchIcon = /* @__PURE__ */ createGlassIcon(drawings.WrenchIcon, dances.WrenchIcon);

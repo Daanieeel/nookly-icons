@@ -188,7 +188,7 @@ export const FileOffIcon = /* @__PURE__ */ defineDrawing({
   ],
   hole: [
     ...moving("strike", [
-      line("M6.2 2.2l17.4 17.4M.4 4.8l17.4 17.4", 1.5),
+      line("M4.92 1.88l17.2 17.2M1.88 4.92l17.2 17.2", 1.5),
     ]),
   ],
 });
@@ -550,5 +550,28 @@ export const WritingIcon = /* @__PURE__ */ defineDrawing({
   ],
   mark: [
     line("M9.4 7h5.2", 1.6, "translate(4.4 2.8) rotate(45 12 12)"),
+  ],
+});
+
+// --- issue-2 icons ---
+export const FolderOffIcon = /* @__PURE__ */ defineDrawing({
+  name: "folder-off",
+  back: [
+    ...moving("pocket", [
+      path("M10.08 18.4C8.01 18.4 5.11 18.9 3.57 17.16C2.16 15.57 2.6 12.95 2.6 11C2.6 7.76 1.88 3.09 6.32 2.81C7.55 2.74 9.28 2.54 10.39 3.14C11.42 3.69 11.9 4.74 13.15 5.02C15.47 5.54 18.62 4.22 20.46 6.26C21.77 7.73 21.4 10.08 21.4 11.89C21.4 13.71 21.7 15.98 20.24 17.36C18.93 18.6 16.98 18.4 15.32 18.4C13.57 18.4 11.83 18.4 10.08 18.4Z"),
+    ]),
+  ],
+  front: [
+    ...moving("flap", [
+      rect(1.8, 8.6, 20.4, 13.4, 4.6),
+    ]),
+    ...moving("strike", [
+      line("M3.4 3.4l17.2 17.2", 2.8),
+    ]),
+  ],
+  hole: [
+    ...moving("strike", [
+      line("M4.92 1.88l17.2 17.2M1.88 4.92l17.2 17.2", 1.5),
+    ]),
   ],
 });

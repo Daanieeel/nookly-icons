@@ -152,7 +152,7 @@ export const CalendarOffIcon = /* @__PURE__ */ defineDrawing({
   ],
   hole: [
     ...moving("strike", [
-      line("M6.2 2.2l17.4 17.4M.4 4.8l17.4 17.4", 1.5),
+      line("M4.92 1.88l17.2 17.2M1.88 4.92l17.2 17.2", 1.5),
     ]),
   ],
 });

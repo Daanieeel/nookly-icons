@@ -4,6 +4,7 @@ import * as drawings from "../../drawings/symbols.ts";
 import * as dances from "../motion/symbols.ts";
 import { createDuotoneIcon } from "../icon.tsx";
 
+export const ActivityIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ActivityIcon);
 export const AtIcon = /* @__PURE__ */ createDuotoneIcon(drawings.AtIcon, dances.AtIcon);
 export const BanIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BanIcon, dances.BanIcon);
 export const BikeIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BikeIcon, dances.BikeIcon);
@@ -11,6 +12,7 @@ export const BinaryTreeIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.BinaryTreeIcon,
   dances.BinaryTreeIcon,
 );
+export const CheckCheckIcon = /* @__PURE__ */ createDuotoneIcon(drawings.CheckCheckIcon);
 export const CheckIcon = /* @__PURE__ */ createDuotoneIcon(drawings.CheckIcon, dances.CheckIcon);
 export const CircleDashedIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.CircleDashedIcon,
@@ -19,6 +21,10 @@ export const CircleDashedIcon = /* @__PURE__ */ createDuotoneIcon(
 export const CircleDotIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.CircleDotIcon,
   dances.CircleDotIcon,
+);
+export const CircleHelpIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.CircleHelpIcon,
+  dances.CircleHelpIcon,
 );
 export const CircleOffIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.CircleOffIcon,
@@ -35,6 +41,7 @@ export const DotsVerticalIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.DotsVerticalIcon,
   dances.DotsVerticalIcon,
 );
+export const EqualIcon = /* @__PURE__ */ createDuotoneIcon(drawings.EqualIcon, dances.EqualIcon);
 export const FingerprintIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FingerprintIcon);
 export const GitCompareIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.GitCompareIcon,
@@ -90,6 +97,7 @@ export const SnowflakeIcon = /* @__PURE__ */ createDuotoneIcon(
   dances.SnowflakeIcon,
 );
 export const StarIcon = /* @__PURE__ */ createDuotoneIcon(drawings.StarIcon, dances.StarIcon);
+export const StopIcon = /* @__PURE__ */ createDuotoneIcon(drawings.StopIcon, dances.StopIcon);
 export const SubtaskIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.SubtaskIcon,
   dances.SubtaskIcon,
@@ -103,6 +111,7 @@ export const TimelineIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.TimelineIcon,
   dances.TimelineIcon,
 );
+export const ToggleIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ToggleIcon, dances.ToggleIcon);
 export const TopologyIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.TopologyIcon,
   dances.TopologyIcon,

@@ -94,7 +94,7 @@ export const CircleOffIcon = /* @__PURE__ */ defineDrawing({
   ],
   hole: [
     ...moving("strike", [
-      line("M6.2 2.2l17.4 17.4M.4 4.8l17.4 17.4", 1.5),
+      line("M4.92 1.88l17.2 17.2M1.88 4.92l17.2 17.2", 1.5),
     ]),
   ],
 });
@@ -583,7 +583,69 @@ export const WifiOffIcon = /* @__PURE__ */ defineDrawing({
   ],
   hole: [
     ...moving("strike", [
-      line("M6.2 2.2l17.4 17.4M.4 4.8l17.4 17.4", 1.5),
+      line("M4.92 1.88l17.2 17.2M1.88 4.92l17.2 17.2", 1.5),
+    ]),
+  ],
+});
+
+// --- issue-2 icons ---
+export const ActivityIcon = /* @__PURE__ */ defineDrawing({
+  name: "activity",
+  front: [
+    ...moving("pulse", [
+      line("M2.6 12.4h4.6l2.6-7.6 4.4 14.4 2.4-6.8h4.8", 3.4),
+    ]),
+  ],
+});
+
+export const CheckCheckIcon = /* @__PURE__ */ defineDrawing({
+  name: "check-check",
+  front: [
+    ...moving("tick-1", [
+      line("M2 12.8l4.4 4.4L14 8.8", 3.8),
+    ]),
+    ...moving("tick-2", [
+      line("M12 16.4l1.2 1.2L21.8 8", 3.8),
+    ]),
+  ],
+});
+
+export const CircleHelpIcon = /* @__PURE__ */ defineDrawing({
+  name: "circle-help",
+  front: [
+    circle(12, 12, 10.2),
+  ],
+  mark: [
+    line("M8.9 9.6a3.1 3.1 0 1 1 4.7 2.6c-1.1.7-1.6 1.2-1.6 2.4", 2.7),
+    circle(12, 18, 1.6),
+  ],
+});
+
+export const EqualIcon = /* @__PURE__ */ defineDrawing({
+  name: "equal",
+  front: [
+    line("M4.6 8.6h14.8", 4.2),
+    line("M4.6 15.4h14.8", 4.2),
+  ],
+});
+
+export const StopIcon = /* @__PURE__ */ defineDrawing({
+  name: "stop",
+  front: [
+    rect(3.4, 3.4, 17.2, 17.2, 5),
+  ],
+});
+
+export const ToggleIcon = /* @__PURE__ */ defineDrawing({
+  name: "toggle",
+  front: [
+    ...moving("track", [
+      rect(1.4, 5.4, 21.2, 13.2, 6.6),
+    ]),
+  ],
+  hole: [
+    ...moving("knob", [
+      circle(16.2, 12, 3.6),
     ]),
   ],
 });

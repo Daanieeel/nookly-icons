@@ -1,8 +1,8 @@
 /// Everyday symbols: add, close, done, menus, links and diagrams.
 
 import { defineDrawing } from "../drawing.ts";
-import { circle, path, rect, turned, moving } from "../geometry.ts";
-import { PIN_HEAD, PIN_NEEDLE, PLUS, STAR, badged, struck } from "./shapes.ts";
+import { circle, path, rect, turned, moving, line } from "../geometry.ts";
+import { PIN_HEAD, PIN_NEEDLE, PLUS, STAR, badged, struck, SLATE, LIME, BERRY, BLUE, DISC, drawn } from "./shapes.ts";
 import { drawing, head, ring, stroke, symbol } from "./symbol.ts";
 
 export const CheckIcon = /* @__PURE__ */ symbol(
@@ -274,4 +274,48 @@ export const QuoteIcon = /* @__PURE__ */ symbol(
       ),
     ]),
   ),
+);
+
+// --- issue-2 icons ---
+export const ActivityIcon = /* @__PURE__ */ defineDrawing(
+  drawn("activity", LIME, {
+    front: moving("pulse", [stroke("M2.6 12.4h4.6l2.6-7.6 4.4 14.4 2.4-6.8h4.8", 3.4)]),
+  }),
+);
+
+export const CheckCheckIcon = /* @__PURE__ */ defineDrawing(
+  drawn("check-check", LIME, {
+    front: [
+      ...moving("tick-1", [stroke("M2 12.8l4.4 4.4L14 8.8", 3.8)]),
+      ...moving("tick-2", [stroke("M12 16.4l1.2 1.2L21.8 8", 3.8)]),
+    ],
+  }),
+);
+
+export const CircleHelpIcon = /* @__PURE__ */ defineDrawing(
+  drawn("circle-help", BLUE, {
+    front: DISC,
+    mark: [line("M8.9 9.6a3.1 3.1 0 1 1 4.7 2.6c-1.1.7-1.6 1.2-1.6 2.4", 2.7), circle(12, 18, 1.6)],
+  }),
+);
+
+export const EqualIcon = /* @__PURE__ */ defineDrawing(
+  drawn("equal", SLATE, {
+    front: [stroke("M4.6 8.6h14.8", 4.2), stroke("M4.6 15.4h14.8", 4.2)],
+  }),
+);
+
+export const StopIcon = /* @__PURE__ */ defineDrawing(
+  drawn("stop", BERRY, {
+    front: [rect(3.4, 3.4, 17.2, 17.2, 5)],
+    shine: [path("M5.6 9.6C5.7 7.6 6.8 6.1 8.8 5.7")],
+  }),
+);
+
+export const ToggleIcon = /* @__PURE__ */ defineDrawing(
+  drawn("toggle", LIME, {
+    front: moving("track", [rect(1.4, 5.4, 21.2, 13.2, 6.6)]),
+    hole: moving("knob", [circle(16.2, 12, 3.6)]),
+    shine: moving("track", [path("M4.2 10C4.4 8.6 5.2 7.9 6.6 7.8")]),
+  }),
 );

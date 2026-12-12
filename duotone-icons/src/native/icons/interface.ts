@@ -6,6 +6,7 @@ import { createDuotoneIcon } from "../icon.tsx";
 
 export const BellIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BellIcon, dances.BellIcon);
 export const BoltIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BoltIcon, dances.BoltIcon);
+export const BugIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BugIcon, dances.BugIcon);
 export const BulbIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BulbIcon, dances.BulbIcon);
 export const CategoryIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.CategoryIcon,
@@ -40,6 +41,7 @@ export const FilterOffIcon = /* @__PURE__ */ createDuotoneIcon(
   dances.FilterOffIcon,
 );
 export const FlagIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FlagIcon, dances.FlagIcon);
+export const FlaskIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FlaskIcon, dances.FlaskIcon);
 export const HeartIcon = /* @__PURE__ */ createDuotoneIcon(drawings.HeartIcon, dances.HeartIcon);
 export const HighlighterIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.HighlighterIcon,
@@ -118,3 +120,4 @@ export const UserMinusIcon = /* @__PURE__ */ createDuotoneIcon(
   dances.UserMinusIcon,
 );
 export const UsersIcon = /* @__PURE__ */ createDuotoneIcon(drawings.UsersIcon, dances.UsersIcon);
+export const WrenchIcon = /* @__PURE__ */ createDuotoneIcon(drawings.WrenchIcon, dances.WrenchIcon);

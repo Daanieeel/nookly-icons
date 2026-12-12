@@ -59,6 +59,11 @@ const rewound = performer("rewind", 0.7, [
 ]);
 
 export const arrows: Table = {
+  // --- issue-2 icons ---
+  "arrows-exchange": [lunge.right("arrow-right"), lunge.left("arrow-left", { delay: 0.08 })],
+  "trending-up": [lunge.ne("front")],
+  "trending-down": [lunge.se("front")],
+  // --- end issue-2 icons ---
   "arrow-line-up": [lunge.up("front")],
   "arrow-line-down": [lunge.down("front")],
   "arrow-line-left": [lunge.left("front")],

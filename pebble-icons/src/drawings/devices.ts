@@ -170,7 +170,7 @@ export const LaptopOffIcon = /* @__PURE__ */ defineDrawing({
   ],
   hole: [
     ...moving("strike", [
-      line("M6.2 2.2l17.4 17.4M.4 4.8l17.4 17.4", 1.5),
+      line("M4.92 1.88l17.2 17.2M1.88 4.92l17.2 17.2", 1.5),
     ]),
   ],
 });
@@ -272,5 +272,40 @@ export const TerminalIcon = /* @__PURE__ */ defineDrawing({
     ...moving("cursor", [
       line("M12.6 16h5", 2.4),
     ]),
+  ],
+});
+
+// --- issue-2 icons ---
+export const UnplugIcon = /* @__PURE__ */ defineDrawing({
+  name: "unplug",
+  front: [
+    ...moving("socket", [
+      path("M5.6 8.6V8C5.6 4.8 8.3 2.8 12 2.8S18.4 4.8 18.4 8V8.6Q18.4 10.2 16.8 10.2H7.4Q5.6 10.2 5.6 8.6Z", "rotate(45 12 12)"),
+      line("M12 3.6V-1.2", 2.8, "rotate(45 12 12)"),
+    ]),
+    ...moving("plug", [
+      path("M5.6 18.4V19C5.6 22.2 8.3 24.2 12 24.2S18.4 22.2 18.4 19V18.4Q18.4 16.8 16.8 16.8H7.4Q5.6 16.8 5.6 18.4Z", "rotate(45 12 12)"),
+      line("M9.4 15.4V17.4", 2.8, "rotate(45 12 12)"),
+      line("M14.6 15.4V17.4", 2.8, "rotate(45 12 12)"),
+      line("M12 23.2V25.2", 2.8, "rotate(45 12 12)"),
+    ]),
+  ],
+});
+
+export const WebhookIcon = /* @__PURE__ */ defineDrawing({
+  name: "webhook",
+  front: [
+    ...moving("node-top", [
+      circle(12, 5.8, 3.6),
+    ]),
+    ...moving("node-left", [
+      circle(5.2, 17.8, 3.6),
+    ]),
+    ...moving("node-right", [
+      circle(18.8, 17.8, 3.6),
+    ]),
+    line("M9.68 9.89L7.52 13.71", 2.25),
+    line("M14.32 9.89L16.48 13.71", 2.25),
+    line("M9.9 17.8L14.1 17.8", 2.25),
   ],
 });

@@ -8,6 +8,7 @@ export const BackpackIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BackpackI
 export const BeerIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BeerIcon);
 export const BreadIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BreadIcon);
 export const BriefcaseIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BriefcaseIcon);
+export const BuildingIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BuildingIcon);
 export const CakeIcon = /* @__PURE__ */ createDuotoneIcon(drawings.CakeIcon);
 export const ChefHatIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ChefHatIcon);
 export const CoffeeIcon = /* @__PURE__ */ createDuotoneIcon(drawings.CoffeeIcon);

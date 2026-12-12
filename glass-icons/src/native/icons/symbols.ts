@@ -4,6 +4,7 @@ import * as drawings from "../../drawings/symbols.ts";
 import * as dances from "../motion/symbols.ts";
 import { createGlassIcon } from "../glass-icon.tsx";
 
+export const ActivityIcon = /* @__PURE__ */ createGlassIcon(drawings.ActivityIcon);
 export const AtIcon = /* @__PURE__ */ createGlassIcon(drawings.AtIcon, dances.AtIcon);
 export const BanIcon = /* @__PURE__ */ createGlassIcon(drawings.BanIcon, dances.BanIcon);
 export const BikeIcon = /* @__PURE__ */ createGlassIcon(drawings.BikeIcon, dances.BikeIcon);
@@ -11,6 +12,7 @@ export const BinaryTreeIcon = /* @__PURE__ */ createGlassIcon(
   drawings.BinaryTreeIcon,
   dances.BinaryTreeIcon,
 );
+export const CheckCheckIcon = /* @__PURE__ */ createGlassIcon(drawings.CheckCheckIcon);
 export const CheckIcon = /* @__PURE__ */ createGlassIcon(drawings.CheckIcon, dances.CheckIcon);
 export const CircleDashedIcon = /* @__PURE__ */ createGlassIcon(
   drawings.CircleDashedIcon,
@@ -19,6 +21,10 @@ export const CircleDashedIcon = /* @__PURE__ */ createGlassIcon(
 export const CircleDotIcon = /* @__PURE__ */ createGlassIcon(
   drawings.CircleDotIcon,
   dances.CircleDotIcon,
+);
+export const CircleHelpIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.CircleHelpIcon,
+  dances.CircleHelpIcon,
 );
 export const CircleOffIcon = /* @__PURE__ */ createGlassIcon(
   drawings.CircleOffIcon,
@@ -35,6 +41,7 @@ export const DotsVerticalIcon = /* @__PURE__ */ createGlassIcon(
   drawings.DotsVerticalIcon,
   dances.DotsVerticalIcon,
 );
+export const EqualIcon = /* @__PURE__ */ createGlassIcon(drawings.EqualIcon, dances.EqualIcon);
 export const FingerprintIcon = /* @__PURE__ */ createGlassIcon(drawings.FingerprintIcon);
 export const GitCompareIcon = /* @__PURE__ */ createGlassIcon(
   drawings.GitCompareIcon,
@@ -90,6 +97,7 @@ export const SnowflakeIcon = /* @__PURE__ */ createGlassIcon(
   dances.SnowflakeIcon,
 );
 export const StarIcon = /* @__PURE__ */ createGlassIcon(drawings.StarIcon, dances.StarIcon);
+export const StopIcon = /* @__PURE__ */ createGlassIcon(drawings.StopIcon, dances.StopIcon);
 export const SubtaskIcon = /* @__PURE__ */ createGlassIcon(
   drawings.SubtaskIcon,
   dances.SubtaskIcon,
@@ -103,6 +111,7 @@ export const TimelineIcon = /* @__PURE__ */ createGlassIcon(
   drawings.TimelineIcon,
   dances.TimelineIcon,
 );
+export const ToggleIcon = /* @__PURE__ */ createGlassIcon(drawings.ToggleIcon, dances.ToggleIcon);
 export const TopologyIcon = /* @__PURE__ */ createGlassIcon(
   drawings.TopologyIcon,
   dances.TopologyIcon,

@@ -52,6 +52,11 @@ export const ArrowsDiffIcon: Dance = {
   bottom: { acts: [{ frames: "lunge-left", time: 0.55, delay: 0.08 }] },
 };
 
+export const ArrowsExchangeIcon: Dance = {
+  "arrow-right": { acts: [{ frames: "lunge-right", time: 0.55 }] },
+  "arrow-left": { acts: [{ frames: "lunge-left", time: 0.55, delay: 0.08 }] },
+};
+
 export const ArrowsMaximizeIcon: Dance = {
   ne: { acts: [{ frames: "lunge-ne", time: 0.55 }] },
   sw: { acts: [{ frames: "lunge-sw", time: 0.55 }] },
@@ -140,6 +145,14 @@ export const RestoreIcon: Dance = {
 export const SelectorIcon: Dance = {
   up: { acts: [{ frames: "lunge-up", time: 0.55 }] },
   down: { acts: [{ frames: "lunge-down", time: 0.55 }] },
+};
+
+export const TrendingDownIcon: Dance = {
+  front: { acts: [{ frames: "lunge-se", time: 0.55 }] },
+};
+
+export const TrendingUpIcon: Dance = {
+  front: { acts: [{ frames: "lunge-ne", time: 0.55 }] },
 };
 
 export const UploadIcon: Dance = {

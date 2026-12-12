@@ -173,6 +173,11 @@ export const SearchIcon: Dance = {
   front: { at: [10, 10], acts: [{ frames: "scan", time: 0.85 }] },
 };
 
+export const SearchXIcon: Dance = {
+  back: { at: [10, 10], acts: [{ frames: "scan", time: 0.85 }] },
+  front: { at: [10, 10], acts: [{ frames: "scan", time: 0.85 }] },
+};
+
 export const StackIcon: Dance = {
   top: { at: [12, 7.2], acts: [{ frames: "layer-top", time: 0.55 }], hold: { y: -2.4 } },
   low: { at: [12, 16.4], acts: [{ frames: "layer-low", time: 0.55 }], hold: { y: 1.6 } },

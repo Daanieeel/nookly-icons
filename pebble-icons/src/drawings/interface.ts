@@ -151,7 +151,7 @@ export const EyeOffIcon = /* @__PURE__ */ defineDrawing({
   hole: [
     circle(12, 12, 4.6),
     ...moving("strike", [
-      line("M6.2 2.2l17.4 17.4M.4 4.8l17.4 17.4", 1.5),
+      line("M4.92 1.88l17.2 17.2M1.88 4.92l17.2 17.2", 1.5),
     ]),
   ],
 });
@@ -173,7 +173,7 @@ export const FilterOffIcon = /* @__PURE__ */ defineDrawing({
   ],
   hole: [
     ...moving("strike", [
-      line("M6.2 2.2l17.4 17.4M.4 4.8l17.4 17.4", 1.5),
+      line("M4.92 1.88l17.2 17.2M1.88 4.92l17.2 17.2", 1.5),
     ]),
   ],
 });
@@ -343,7 +343,7 @@ export const PinOffIcon = /* @__PURE__ */ defineDrawing({
   ],
   hole: [
     ...moving("strike", [
-      line("M6.2 2.2l17.4 17.4M.4 4.8l17.4 17.4", 1.5),
+      line("M4.92 1.88l17.2 17.2M1.88 4.92l17.2 17.2", 1.5),
     ]),
   ],
 });
@@ -459,7 +459,7 @@ export const StarOffIcon = /* @__PURE__ */ defineDrawing({
   ],
   hole: [
     ...moving("strike", [
-      line("M6.2 2.2l17.4 17.4M.4 4.8l17.4 17.4", 1.5),
+      line("M4.92 1.88l17.2 17.2M1.88 4.92l17.2 17.2", 1.5),
     ]),
   ],
 });
@@ -498,7 +498,7 @@ export const TagOffIcon = /* @__PURE__ */ defineDrawing({
   hole: [
     circle(7.8, 7.8, 2.2),
     ...moving("strike", [
-      line("M6.2 2.2l17.4 17.4M.4 4.8l17.4 17.4", 1.5),
+      line("M4.92 1.88l17.2 17.2M1.88 4.92l17.2 17.2", 1.5),
     ]),
   ],
 });
@@ -578,5 +578,45 @@ export const UsersIcon = /* @__PURE__ */ defineDrawing({
       circle(8.8, 8, 4.8),
       path("M1 19.6Q1.8 14 8.8 14T16.6 19.6Q17 22.2 14.2 22.2H3.4Q.6 22.2 1 19.6Z"),
     ]),
+  ],
+});
+
+// --- issue-2 icons ---
+export const BugIcon = /* @__PURE__ */ defineDrawing({
+  name: "bug",
+  front: [
+    ...moving("body", [
+      rect(6.4, 7.6, 11.2, 14.4, 5.6),
+      circle(12, 5.8, 3.4),
+    ]),
+    ...moving("legs", [
+      line("M6.8 12.6L2.8 10.6M6.8 18.4L3 21", 2.6),
+      line("M17.2 12.6l4-2M17.2 18.4L21 21", 2.6),
+    ]),
+  ],
+  mark: [
+    line("M12 11v9.6", 1.9),
+  ],
+});
+
+export const FlaskIcon = /* @__PURE__ */ defineDrawing({
+  name: "flask",
+  front: [
+    path("M9.4 6.74L9.4 8.68A2.4 2.4 0 0 1 9.01 9.99L4.10 17.51A2.9 2.9 0 0 0 3.73 19.85A2.35 2.35 0 0 0 6.01 21.6L17.98 21.6A2.35 2.35 0 0 0 20.26 19.85A2.9 2.9 0 0 0 19.89 17.51L14.99 9.99A2.4 2.4 0 0 1 14.6 8.68L14.6 4.8A1.4 1.4 0 0 0 13.2 3.4L10.8 3.4A1.4 1.4 0 0 0 9.4 4.8Z"),
+    rect(7.6, 1.6, 8.8, 3.4, 1.7),
+  ],
+  mark: [
+    line("M7.2 15.8h9.6", 2.4),
+  ],
+});
+
+export const WrenchIcon = /* @__PURE__ */ defineDrawing({
+  name: "wrench",
+  front: [
+    circle(12, 6.4, 5.4, "rotate(45 12 12)"),
+    rect(9.4, 9.6, 5.2, 12.4, 2.6, "rotate(45 12 12)"),
+  ],
+  hole: [
+    rect(10.2, -0.6, 3.6, 7, 1.2, "rotate(45 12 12)"),
   ],
 });

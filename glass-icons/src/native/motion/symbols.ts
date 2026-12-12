@@ -36,6 +36,11 @@ export const CircleDotIcon: Dance = {
   core: { acts: [{ frames: "pop", time: 0.5, delay: 0.1 }] },
 };
 
+export const CircleHelpIcon: Dance = {
+  front: { at: [12, 22.2], acts: [{ frames: "jelly", time: 0.6 }] },
+  mark: { at: [12, 13], acts: [{ frames: "swell", time: 0.55 }] },
+};
+
 export const CircleOffIcon: Dance = {
   front: { acts: [{ frames: "shake", time: 0.6 }] },
 };
@@ -62,6 +67,10 @@ export const DotsVerticalIcon: Dance = {
   "dot-1": { at: [12, 4.4], acts: [{ frames: "wave-side", time: 0.55 }] },
   "dot-2": { at: [12, 12], acts: [{ frames: "wave-side", time: 0.55, delay: 0.09 }] },
   "dot-3": { at: [12, 19.6], acts: [{ frames: "wave-side", time: 0.55, delay: 0.18 }] },
+};
+
+export const EqualIcon: Dance = {
+  front: { at: [12, 12], acts: [{ frames: "stretch-x", time: 0.55 }] },
 };
 
 export const GitCompareIcon: Dance = {
@@ -171,6 +180,10 @@ export const StarIcon: Dance = {
   front: { at: [12, 12.6], acts: [{ frames: "turn-72", time: 0.65 }] },
 };
 
+export const StopIcon: Dance = {
+  front: { at: [12, 20.6], acts: [{ frames: "jelly", time: 0.6 }] },
+};
+
 export const SubtaskIcon: Dance = {
   parent: { at: [7.7, 9], acts: [{ frames: "jelly", time: 0.6 }] },
   child: { at: [16.3, 17.3], acts: [{ frames: "arrive-left", time: 0.55, delay: 0.16 }] },
@@ -192,6 +205,11 @@ export const TimelineIcon: Dance = {
   "point-2": { at: [9.2, 13.2], acts: [{ frames: "hop", time: 0.6, delay: 0.1 }] },
   "point-3": { at: [14.8, 17.6], acts: [{ frames: "hop", time: 0.6, delay: 0.2 }] },
   "point-4": { at: [20.2, 9.4], acts: [{ frames: "hop", time: 0.6, delay: 0.3 }] },
+};
+
+export const ToggleIcon: Dance = {
+  track: { at: [12, 18], acts: [{ frames: "jelly", time: 0.6 }] },
+  knob: { at: [16.2, 12], acts: [{ frames: "knob", time: 0.55 }], hold: { x: -6.4 } },
 };
 
 export const TopologyIcon: Dance = {

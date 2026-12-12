@@ -15,6 +15,10 @@ export const BriefcaseIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.BriefcaseIcon,
   dances.BriefcaseIcon,
 );
+export const BuildingIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.BuildingIcon,
+  dances.BuildingIcon,
+);
 export const CakeIcon = /* @__PURE__ */ createDuotoneIcon(drawings.CakeIcon, dances.CakeIcon);
 export const ChefHatIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.ChefHatIcon,

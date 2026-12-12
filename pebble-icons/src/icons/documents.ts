@@ -24,6 +24,7 @@ export const FileTextIcon = /* @__PURE__ */ createPebbleIcon(drawings.FileTextIc
 export const FileTimeIcon = /* @__PURE__ */ createPebbleIcon(drawings.FileTimeIcon);
 export const FileUploadIcon = /* @__PURE__ */ createPebbleIcon(drawings.FileUploadIcon);
 export const FileZipIcon = /* @__PURE__ */ createPebbleIcon(drawings.FileZipIcon);
+export const FolderOffIcon = /* @__PURE__ */ createPebbleIcon(drawings.FolderOffIcon);
 export const FolderOpenIcon = /* @__PURE__ */ createPebbleIcon(drawings.FolderOpenIcon);
 export const FolderPlusIcon = /* @__PURE__ */ createPebbleIcon(drawings.FolderPlusIcon);
 export const FolderSearchIcon = /* @__PURE__ */ createPebbleIcon(drawings.FolderSearchIcon);

@@ -124,6 +124,11 @@ export const FileZipIcon: Dance = {
   "tooth-4": { at: [10.6, 17.5], acts: [{ frames: "zip", time: 0.5, delay: 0.24 }] },
 };
 
+export const FolderOffIcon: Dance = {
+  flap: { at: [12, 22], acts: [{ frames: "shake", time: 0.6 }] },
+  pocket: { at: [12, 22], acts: [{ frames: "shake", time: 0.6 }] },
+};
+
 export const FolderOpenIcon: Dance = {
   pocket: { at: [11, 18.4], acts: [{ frames: "pocket", time: 0.55 }] },
   front: { at: [12, 22], acts: [{ frames: "gape", time: 0.6 }] },

@@ -137,6 +137,9 @@ const drift = performer("drift", 1.1, [
 ]);
 
 export const documents: Table = {
+  // --- issue-2 icons ---
+  "folder-off": [shake("flap", { at: [12, 22] }), shake("pocket", { at: [12, 22] })],
+  // --- end issue-2 icons ---
   "file-text": file(draw("mark", { delay: 0.1, time: 0.55 })),
   "file-code": file(spread("mark", { at: [10.6, 15.4], delay: 0.08 })),
   "file-download": file(fall("mark", { at: [10.6, 15], delay: 0.08 })),
