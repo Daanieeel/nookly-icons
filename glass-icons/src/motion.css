@@ -107,6 +107,7 @@
     .glass-chevron-down__front,
     .glass-selector__down,
     .glass-caret-down__front,
+    .glass-queue__order,
     .glass-math-fraction__bottom,
     .glass-separator__down,
     .glass-grip-horizontal__back {
@@ -200,6 +201,7 @@
     .glass-calendar-user__page,
     .glass-calendar-due__page,
     .glass-database__front,
+    .glass-database-zap__front,
     .glass-lock__body,
     .glass-lock__mark,
     .glass-lock-open__body,
@@ -549,7 +551,8 @@
     .glass-arrows-diff__top,
     .glass-caret-right__front,
     .glass-play__front,
-    .glass-logout__front {
+    .glass-logout__front,
+    .glass-list-end__out {
       --glass-play: glass-lunge-right 0.55s ease-in-out;
     }
 
@@ -1094,22 +1097,30 @@
       --glass-play: glass-blink 0.8s steps(1) 0.2s 2;
     }
 
-    .glass-database__mark {
+    .glass-database__mark,
+    .glass-database-zap__mark {
       transform-origin: 12px 13px;
       --glass-play: glass-ripple 0.55s ease-in-out 0.08s;
     }
 
+    .glass-list-end__out-arrow {
+      --glass-play: glass-lunge-right 0.55s ease-in-out 0.04s;
+    }
+
+    .glass-runner__back,
     .glass-chip__back,
     .glass-circle-dot__ring,
     .glass-target__back {
       --glass-play: glass-swell 0.55s ease-in-out;
     }
 
+    .glass-runner__front,
     .glass-chip__front {
       transform-origin: 12px 19px;
       --glass-play: glass-jelly 0.6s ease-in-out 0.08s;
     }
 
+    .glass-runner__mark,
     .glass-chip__mark {
       --glass-play: glass-pop 0.5s ease-in-out 0.14s;
     }

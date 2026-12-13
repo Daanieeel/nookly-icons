@@ -141,6 +141,14 @@ export const devices: Table = {
     blink("light-2", { delay: 0.2 }),
   ],
   database: [jelly("front", { at: [12, 22.4] }), ripple("mark", { at: [12, 13], delay: 0.08 })],
+  "database-zap": [jelly("front", { at: [12, 22.4] }), ripple("mark", { at: [12, 13], delay: 0.08 })],
+  "list-end": [lunge.right("out"), lunge.right("out-arrow", { delay: 0.04 })],
+  queue: [lunge.down("order")],
+  runner: [
+    swell("back"),
+    jelly("front", { at: [12, 19], delay: 0.08 }),
+    pop("mark", { delay: 0.14 }),
+  ],
   chip: [
     swell("back"),
     jelly("front", { at: [12, 19], delay: 0.08 }),

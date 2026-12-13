@@ -18,6 +18,10 @@ export const DatabaseIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.DatabaseIcon,
   dances.DatabaseIcon,
 );
+export const DatabaseZapIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.DatabaseZapIcon,
+  dances.DatabaseZapIcon,
+);
 export const DesktopAlertIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.DesktopAlertIcon,
   dances.DesktopAlertIcon,
@@ -40,11 +44,17 @@ export const LaptopOffIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.LaptopOffIcon,
   dances.LaptopOffIcon,
 );
+export const ListEndIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.ListEndIcon,
+  dances.ListEndIcon,
+);
 export const MobileIcon = /* @__PURE__ */ createDuotoneIcon(drawings.MobileIcon, dances.MobileIcon);
 export const MovieIcon = /* @__PURE__ */ createDuotoneIcon(drawings.MovieIcon, dances.MovieIcon);
 export const MusicIcon = /* @__PURE__ */ createDuotoneIcon(drawings.MusicIcon, dances.MusicIcon);
 export const PhotoIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PhotoIcon, dances.PhotoIcon);
 export const PlugIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PlugIcon, dances.PlugIcon);
+export const QueueIcon = /* @__PURE__ */ createDuotoneIcon(drawings.QueueIcon, dances.QueueIcon);
+export const RunnerIcon = /* @__PURE__ */ createDuotoneIcon(drawings.RunnerIcon, dances.RunnerIcon);
 export const ServerIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ServerIcon, dances.ServerIcon);
 export const TabletIcon = /* @__PURE__ */ createDuotoneIcon(drawings.TabletIcon, dances.TabletIcon);
 export const TerminalIcon = /* @__PURE__ */ createDuotoneIcon(

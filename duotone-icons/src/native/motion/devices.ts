@@ -32,6 +32,11 @@ export const DatabaseIcon: Dance = {
   mark: { at: [12, 13], acts: [{ frames: "ripple", time: 0.55, delay: 0.08 }] },
 };
 
+export const DatabaseZapIcon: Dance = {
+  front: { at: [12, 22.4], acts: [{ frames: "jelly", time: 0.6 }] },
+  mark: { at: [12, 13], acts: [{ frames: "ripple", time: 0.55, delay: 0.08 }] },
+};
+
 export const DesktopAlertIcon: Dance = {
   front: { at: [12, 17], acts: [{ frames: "jelly", time: 0.6 }] },
   back: { at: [12, 22.4], acts: [{ frames: "thud", time: 0.55, delay: 0.1 }] },
@@ -73,6 +78,11 @@ export const LaptopOffIcon: Dance = {
   back: { at: [12, 20.4], acts: [{ frames: "thud", time: 0.55 }] },
 };
 
+export const ListEndIcon: Dance = {
+  out: { acts: [{ frames: "lunge-right", time: 0.55 }] },
+  "out-arrow": { acts: [{ frames: "lunge-right", time: 0.55, delay: 0.04 }] },
+};
+
 export const MobileIcon: Dance = {
   front: { at: [12, 12], acts: [{ frames: "buzz", time: 0.55 }] },
   mark: { at: [12, 12], acts: [{ frames: "buzz", time: 0.55 }] },
@@ -96,6 +106,16 @@ export const PhotoIcon: Dance = {
 
 export const PlugIcon: Dance = {
   front: { at: [12, 22.8], acts: [{ frames: "plug-in", time: 0.65 }] },
+};
+
+export const QueueIcon: Dance = {
+  order: { acts: [{ frames: "lunge-down", time: 0.55 }] },
+};
+
+export const RunnerIcon: Dance = {
+  back: { acts: [{ frames: "swell", time: 0.55 }] },
+  front: { at: [12, 19], acts: [{ frames: "jelly", time: 0.6, delay: 0.08 }] },
+  mark: { acts: [{ frames: "pop", time: 0.5, delay: 0.14 }] },
 };
 
 export const ServerIcon: Dance = {

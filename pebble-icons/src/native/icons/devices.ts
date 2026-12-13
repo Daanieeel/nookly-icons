@@ -18,6 +18,10 @@ export const DatabaseIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.DatabaseIcon,
   dances.DatabaseIcon,
 );
+export const DatabaseZapIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.DatabaseZapIcon,
+  dances.DatabaseZapIcon,
+);
 export const DesktopAlertIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.DesktopAlertIcon,
   dances.DesktopAlertIcon,
@@ -40,11 +44,17 @@ export const LaptopOffIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.LaptopOffIcon,
   dances.LaptopOffIcon,
 );
+export const ListEndIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.ListEndIcon,
+  dances.ListEndIcon,
+);
 export const MobileIcon = /* @__PURE__ */ createPebbleIcon(drawings.MobileIcon, dances.MobileIcon);
 export const MovieIcon = /* @__PURE__ */ createPebbleIcon(drawings.MovieIcon, dances.MovieIcon);
 export const MusicIcon = /* @__PURE__ */ createPebbleIcon(drawings.MusicIcon, dances.MusicIcon);
 export const PhotoIcon = /* @__PURE__ */ createPebbleIcon(drawings.PhotoIcon, dances.PhotoIcon);
 export const PlugIcon = /* @__PURE__ */ createPebbleIcon(drawings.PlugIcon, dances.PlugIcon);
+export const QueueIcon = /* @__PURE__ */ createPebbleIcon(drawings.QueueIcon, dances.QueueIcon);
+export const RunnerIcon = /* @__PURE__ */ createPebbleIcon(drawings.RunnerIcon, dances.RunnerIcon);
 export const ServerIcon = /* @__PURE__ */ createPebbleIcon(drawings.ServerIcon, dances.ServerIcon);
 export const TabletIcon = /* @__PURE__ */ createPebbleIcon(drawings.TabletIcon, dances.TabletIcon);
 export const TerminalIcon = /* @__PURE__ */ createPebbleIcon(

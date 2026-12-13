@@ -309,3 +309,42 @@ export const WebhookIcon = /* @__PURE__ */ defineDrawing({
     line("M9.9 17.8L14.1 17.8", 2.25),
   ],
 });
+
+export const DatabaseZapIcon = /* @__PURE__ */ defineDrawing({
+  ...DatabaseIcon,
+  name: "database-zap",
+  badge: { sign: "M18.6 14.2l-2.4 3.6h3.2l-2.4 3.6" },
+});
+
+export const ListEndIcon = /* @__PURE__ */ defineDrawing({
+  name: "list-end",
+  front: [
+    ...moving("out", [rect(2, 2.4, 12.4, 4.8, 2.4)]),
+    rect(2, 9.6, 20, 4.8, 2.4),
+    rect(2, 16.8, 20, 4.8, 2.4),
+    ...moving("out-arrow", [line("M17.4 4.8h3.8M19.4 2.8l2 2-2 2", 2.2)]),
+  ],
+});
+
+export const QueueIcon = /* @__PURE__ */ defineDrawing({
+  name: "queue",
+  front: [
+    rect(9.8, 2.4, 12.2, 4.8, 2.4),
+    rect(9.8, 9.6, 12.2, 4.8, 2.4),
+    rect(9.8, 16.8, 12.2, 4.8, 2.4),
+    ...moving("order", [line("M4.4 3v17.4M1.8 17.8l2.6 2.6 2.6-2.6", 2.2)]),
+  ],
+});
+
+export const RunnerIcon = /* @__PURE__ */ defineDrawing({
+  name: "runner",
+  back: [
+    line("M9 2v20M15 2v20M2 9h20M2 15h20", 2.2),
+  ],
+  front: [
+    rect(5, 5, 14, 14, 3.6),
+  ],
+  mark: [
+    path("M10 8.6Q10 7.9 10.6 8.3L15.4 11.4Q16 12 15.4 12.6L10.6 15.7Q10 16.1 10 15.4Z"),
+  ],
+});

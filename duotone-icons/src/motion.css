@@ -163,6 +163,7 @@
     .duotone-calendar-user__page,
     .duotone-calendar-due__page,
     .duotone-database__front,
+    .duotone-database-zap__front,
     .duotone-lock__body,
     .duotone-lock__mark,
     .duotone-lock-open__body,
@@ -512,7 +513,8 @@
     .duotone-arrows-diff__top,
     .duotone-caret-right__front,
     .duotone-play__front,
-    .duotone-logout__front {
+    .duotone-logout__front,
+    .duotone-list-end__out {
       --duotone-play: duotone-lunge-right 0.55s ease-in-out;
     }
 
@@ -612,6 +614,7 @@
     .duotone-chevron-down__front,
     .duotone-selector__down,
     .duotone-caret-down__front,
+    .duotone-queue__order,
     .duotone-math-fraction__bottom,
     .duotone-separator__down,
     .duotone-grip-horizontal__back {
@@ -1082,22 +1085,30 @@
       --duotone-play: duotone-blink 0.8s steps(1) 0.2s 2;
     }
 
-    .duotone-database__mark {
+    .duotone-database__mark,
+    .duotone-database-zap__mark {
       transform-origin: 12px 13px;
       --duotone-play: duotone-ripple 0.55s ease-in-out 0.08s;
     }
 
+    .duotone-list-end__out-arrow {
+      --duotone-play: duotone-lunge-right 0.55s ease-in-out 0.04s;
+    }
+
+    .duotone-runner__back,
     .duotone-chip__back,
     .duotone-circle-dot__ring,
     .duotone-target__back {
       --duotone-play: duotone-swell 0.55s ease-in-out;
     }
 
+    .duotone-runner__front,
     .duotone-chip__front {
       transform-origin: 12px 19px;
       --duotone-play: duotone-jelly 0.6s ease-in-out 0.08s;
     }
 
+    .duotone-runner__mark,
     .duotone-chip__mark {
       --duotone-play: duotone-pop 0.5s ease-in-out 0.14s;
     }
