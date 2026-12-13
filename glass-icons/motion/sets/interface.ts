@@ -61,7 +61,7 @@ const dangle = performer("dangle", 0.8, [
   ["100%", {}],
 ]);
 
-const wave = performer("flag", 0.75, [
+export const wave = performer("flag", 0.75, [
   ["0%", {}],
   ["22%", { ky: 9, sx: 0.9 }],
   ["46%", { ky: -8, sx: 1.06 }],

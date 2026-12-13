@@ -2,6 +2,7 @@
 
 import { defineDrawing } from "../drawing.ts";
 import { circle, line, moving, path, rect } from "../geometry.ts";
+import { FlagIcon } from "./interface.ts";
 
 export const AtIcon = /* @__PURE__ */ defineDrawing({
   name: "at",
@@ -646,6 +647,51 @@ export const ToggleIcon = /* @__PURE__ */ defineDrawing({
   hole: [
     ...moving("knob", [
       circle(16.2, 12, 3.6),
+    ]),
+  ],
+});
+
+export const FlagCheckeredIcon = /* @__PURE__ */ defineDrawing({
+  name: "flag-checkered",
+  front: [
+    line("M4.4 2.8v18.4", 2.8),
+    path("M5 3.4H19.6Q22 3.4 22 5.8V12.6Q22 15 19.6 15H5Z"),
+  ],
+  mark: [
+    rect(7.2, 4.9, 4.27, 4.3, 0.6),
+    rect(15.47, 4.9, 4.27, 4.3, 0.6),
+    rect(11.33, 9.2, 4.27, 4.3, 0.6),
+  ],
+});
+
+export const FlagPennantIcon = /* @__PURE__ */ defineDrawing({
+  name: "flag-pennant",
+  front: [
+    line("M4.4 2.8v18.4", 2.8),
+    path("M5 3.4L20.6 7.9Q22.4 8.7 20.6 9.5L5 14.6Z"),
+  ],
+});
+
+export const FlagSwallowtailIcon = /* @__PURE__ */ defineDrawing({
+  name: "flag-swallowtail",
+  front: [
+    line("M4.4 2.8v18.4", 2.8),
+    path("M5 3.4H20.4Q22.4 3.4 21.6 4.9L18.8 9.2L21.6 13.5Q22.4 15 20.4 15H5Z"),
+  ],
+});
+
+export const FlagOffIcon = /* @__PURE__ */ defineDrawing({
+  ...FlagIcon,
+  name: "flag-off",
+  front: [
+    ...FlagIcon.front,
+    ...moving("strike", [
+      line("M3.4 3.4l17.2 17.2", 2.8),
+    ]),
+  ],
+  hole: [
+    ...moving("strike", [
+      line("M4.92 1.88l17.2 17.2M1.88 4.92l17.2 17.2", 1.5),
     ]),
   ],
 });

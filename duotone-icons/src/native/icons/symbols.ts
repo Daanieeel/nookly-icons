@@ -43,6 +43,22 @@ export const DotsVerticalIcon = /* @__PURE__ */ createDuotoneIcon(
 );
 export const EqualIcon = /* @__PURE__ */ createDuotoneIcon(drawings.EqualIcon, dances.EqualIcon);
 export const FingerprintIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FingerprintIcon);
+export const FlagCheckeredIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.FlagCheckeredIcon,
+  dances.FlagCheckeredIcon,
+);
+export const FlagOffIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.FlagOffIcon,
+  dances.FlagOffIcon,
+);
+export const FlagPennantIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.FlagPennantIcon,
+  dances.FlagPennantIcon,
+);
+export const FlagSwallowtailIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.FlagSwallowtailIcon,
+  dances.FlagSwallowtailIcon,
+);
 export const GitCompareIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.GitCompareIcon,
   dances.GitCompareIcon,

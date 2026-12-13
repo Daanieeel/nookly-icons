@@ -73,6 +73,23 @@ export const EqualIcon: Dance = {
   front: { at: [12, 12], acts: [{ frames: "stretch-x", time: 0.55 }] },
 };
 
+export const FlagCheckeredIcon: Dance = {
+  front: { at: [4.4, 12], acts: [{ frames: "flag", time: 0.75 }] },
+  mark: { acts: [{ frames: "pop", time: 0.5, delay: 0.12 }] },
+};
+
+export const FlagOffIcon: Dance = {
+  front: { at: [4.4, 21.2], acts: [{ frames: "shake", time: 0.6 }] },
+};
+
+export const FlagPennantIcon: Dance = {
+  front: { at: [4.4, 12], acts: [{ frames: "flag", time: 0.75 }] },
+};
+
+export const FlagSwallowtailIcon: Dance = {
+  front: { at: [4.4, 12], acts: [{ frames: "flag", time: 0.75 }] },
+};
+
 export const GitCompareIcon: Dance = {
   from: { at: [5.6, 5.4], acts: [{ frames: "pop", time: 0.5 }] },
   to: { at: [18.4, 18.6], acts: [{ frames: "pop", time: 0.5, delay: 0.3 }] },

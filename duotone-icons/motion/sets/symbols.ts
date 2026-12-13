@@ -24,6 +24,7 @@ import {
   whirl,
 } from "../shared.ts";
 import { STUCK, stab, twang } from "./core.ts";
+import { wave } from "./interface.ts";
 
 /// A dot of three: it jumps, squashed going up and coming down.
 function jump(way: "up" | "side") {
@@ -143,6 +144,10 @@ const popped = (parts: [string, [number, number]][], delay = 0, step = 0.08) =>
   cascade(pop, parts, { delay, step });
 
 export const symbols: Table = {
+  "flag-checkered": [wave("front", { at: [4.4, 12] }), pop("mark", { delay: 0.12 })],
+  "flag-pennant": [wave("front", { at: [4.4, 12] })],
+  "flag-swallowtail": [wave("front", { at: [4.4, 12] })],
+  "flag-off": [shake("front", { at: [4.4, 21.2] })],
   // --- issue-2 icons ---
   activity: [draw("pulse")],
   "check-check": [draw("tick-1"), draw("tick-2", { delay: 0.14 })],

@@ -43,6 +43,22 @@ export const DotsVerticalIcon = /* @__PURE__ */ createPebbleIcon(
 );
 export const EqualIcon = /* @__PURE__ */ createPebbleIcon(drawings.EqualIcon, dances.EqualIcon);
 export const FingerprintIcon = /* @__PURE__ */ createPebbleIcon(drawings.FingerprintIcon);
+export const FlagCheckeredIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.FlagCheckeredIcon,
+  dances.FlagCheckeredIcon,
+);
+export const FlagOffIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.FlagOffIcon,
+  dances.FlagOffIcon,
+);
+export const FlagPennantIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.FlagPennantIcon,
+  dances.FlagPennantIcon,
+);
+export const FlagSwallowtailIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.FlagSwallowtailIcon,
+  dances.FlagSwallowtailIcon,
+);
 export const GitCompareIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.GitCompareIcon,
   dances.GitCompareIcon,

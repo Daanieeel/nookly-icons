@@ -178,7 +178,7 @@ import { TrashIcon } from "@nookly/pebble-icons/native";
 
 ## Icons
 
-341 icons, from `AlarmClockIcon` to `ZoomOutIcon`. They are exported from the package, and
+345 icons, from `AlarmClockIcon` to `ZoomOutIcon`. They are exported from the package, and
 by family from `@nookly/pebble-icons/icons/<family>` (`arrows`, `brands`, `calendar`, `core`,
 `devices`, `documents`, `editor`, `interface`, `symbols` and `world`), so a bundler that does not
 shake trees can take only a family.
@@ -208,17 +208,18 @@ shake trees can take only a family.
 `EyeIcon`, `EyeOffIcon`, `FeatherIcon`, `FileCodeIcon`, `FileDocxIcon`, `FileDownloadIcon`,
 `FileExportIcon`, `FileIcon`, `FileImportIcon`, `FileOffIcon`, `FilePdfIcon`, `FilePlusIcon`,
 `FileSearchIcon`, `FileSpreadsheetIcon`, `FileTextIcon`, `FileTimeIcon`, `FileUploadIcon`,
-`FileZipIcon`, `FilterIcon`, `FilterOffIcon`, `FingerprintIcon`, `FishIcon`, `FlagIcon`,
-`FlameIcon`, `FlaskIcon`, `FloppyIcon`, `FlowerIcon`, `FolderIcon`, `FolderOffIcon`,
-`FolderOpenIcon`, `FolderPlusIcon`, `FolderSearchIcon`, `FolderShareIcon`, `FootballIcon`,
-`FriedEggIcon`, `FunctionIcon`, `GearIcon`, `GitCompareIcon`, `GithubIcon`, `GraduationCapIcon`,
-`GridIcon`, `GridPlusIcon`, `GripHorizontalIcon`, `GripVerticalIcon`, `Heading1Icon`,
-`Heading2Icon`, `Heading3Icon`, `Heading4Icon`, `Heading5Icon`, `Heading6Icon`, `HeadingIcon`,
-`HeartIcon`, `HierarchyIcon`, `HighlighterIcon`, `HistoryIcon`, `HomeIcon`, `HourglassIcon`,
-`InboxIcon`, `ItalicIcon`, `KanbanIcon`, `KeyboardIcon`, `KeyIcon`, `LaptopIcon`, `LaptopOffIcon`,
-`LeafIcon`, `LetterCaseIcon`, `LineChartIcon`, `LinkIcon`, `LinkPlusIcon`, `LinuxIcon`,
-`ListChecksIcon`, `ListDetailsIcon`, `ListEndIcon`, `ListIcon`, `ListNumbersIcon`, `LoaderIcon`,
-`LockIcon`, `LockOpenIcon`, `LogoutIcon`, `MailAlertIcon`, `MailIcon`, `MapPinIcon`, `MarkdownIcon`,
+`FileZipIcon`, `FilterIcon`, `FilterOffIcon`, `FingerprintIcon`, `FishIcon`, `FlagCheckeredIcon`,
+`FlagIcon`, `FlagOffIcon`, `FlagPennantIcon`, `FlagSwallowtailIcon`, `FlameIcon`,
+`FlaskIcon`, `FloppyIcon`, `FlowerIcon`, `FolderIcon`, `FolderOffIcon`, `FolderOpenIcon`,
+`FolderPlusIcon`, `FolderSearchIcon`, `FolderShareIcon`, `FootballIcon`, `FriedEggIcon`,
+`FunctionIcon`, `GearIcon`, `GitCompareIcon`, `GithubIcon`, `GraduationCapIcon`, `GridIcon`,
+`GridPlusIcon`, `GripHorizontalIcon`, `GripVerticalIcon`, `Heading1Icon`, `Heading2Icon`,
+`Heading3Icon`, `Heading4Icon`, `Heading5Icon`, `Heading6Icon`, `HeadingIcon`, `HeartIcon`,
+`HierarchyIcon`, `HighlighterIcon`, `HistoryIcon`, `HomeIcon`, `HourglassIcon`, `InboxIcon`,
+`ItalicIcon`, `KanbanIcon`, `KeyboardIcon`, `KeyIcon`, `LaptopIcon`, `LaptopOffIcon`, `LeafIcon`,
+`LetterCaseIcon`, `LineChartIcon`, `LinkIcon`, `LinkPlusIcon`, `LinuxIcon`, `ListChecksIcon`,
+`ListDetailsIcon`, `ListEndIcon`, `ListIcon`, `ListNumbersIcon`, `LoaderIcon`, `LockIcon`,
+`LockOpenIcon`, `LogoutIcon`, `MailAlertIcon`, `MailIcon`, `MapPinIcon`, `MarkdownIcon`,
 `MathFractionIcon`, `MathSymbolsIcon`, `MaximizeIcon`, `MegaphoneIcon`, `MenuIcon`, `MessagesIcon`,
 `MinusIcon`, `MobileIcon`, `MoonIcon`, `MovieIcon`, `MusicIcon`, `NotebookIcon`, `NoteIcon`,
 `NumberIcon`, `OctagonAlertIcon`, `PaletteIcon`, `PaperclipIcon`, `PaperPlaneIcon`, `PapersIcon`,

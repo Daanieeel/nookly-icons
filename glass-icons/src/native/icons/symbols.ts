@@ -43,6 +43,22 @@ export const DotsVerticalIcon = /* @__PURE__ */ createGlassIcon(
 );
 export const EqualIcon = /* @__PURE__ */ createGlassIcon(drawings.EqualIcon, dances.EqualIcon);
 export const FingerprintIcon = /* @__PURE__ */ createGlassIcon(drawings.FingerprintIcon);
+export const FlagCheckeredIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.FlagCheckeredIcon,
+  dances.FlagCheckeredIcon,
+);
+export const FlagOffIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.FlagOffIcon,
+  dances.FlagOffIcon,
+);
+export const FlagPennantIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.FlagPennantIcon,
+  dances.FlagPennantIcon,
+);
+export const FlagSwallowtailIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.FlagSwallowtailIcon,
+  dances.FlagSwallowtailIcon,
+);
 export const GitCompareIcon = /* @__PURE__ */ createGlassIcon(
   drawings.GitCompareIcon,
   dances.GitCompareIcon,

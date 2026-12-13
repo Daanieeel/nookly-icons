@@ -1706,7 +1706,8 @@
       --pebble-play: pebble-gather 0.55s ease-in-out;
     }
 
-    .pebble-select-all__front {
+    .pebble-select-all__front,
+    .pebble-flag-checkered__mark {
       --pebble-play: pebble-pop 0.5s ease-in-out 0.12s;
     }
 
@@ -2001,7 +2002,10 @@
       --pebble-play: pebble-beat 0.75s ease-in-out;
     }
 
-    .pebble-flag__front {
+    .pebble-flag__front,
+    .pebble-flag-checkered__front,
+    .pebble-flag-pennant__front,
+    .pebble-flag-swallowtail__front {
       transform-origin: 4.4px 12px;
       --pebble-play: pebble-flag 0.75s ease-in-out;
     }
@@ -2248,6 +2252,11 @@
     .pebble-presentation__back {
       transform-origin: 12px 15px;
       --pebble-play: pebble-jelly 0.6s ease-in-out 0.08s;
+    }
+
+    .pebble-flag-off__front {
+      transform-origin: 4.4px 21.2px;
+      --pebble-play: pebble-shake 0.6s ease-in-out;
     }
 
     .pebble-activity__pulse,

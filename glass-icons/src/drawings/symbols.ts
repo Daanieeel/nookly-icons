@@ -2,7 +2,8 @@
 
 import { defineDrawing } from "../drawing.ts";
 import { circle, path, rect, turned, moving, line } from "../geometry.ts";
-import { PIN_HEAD, PIN_NEEDLE, PLUS, STAR, badged, struck, SLATE, LIME, BERRY, BLUE, DISC, drawn } from "./shapes.ts";
+import { PIN_HEAD, PIN_NEEDLE, PLUS, STAR, badged, struck, SLATE, LIME, BERRY, BLUE, DISC, drawn, ORANGE } from "./shapes.ts";
+import { FlagIcon } from "./interface.ts";
 import { drawing, head, ring, stroke, symbol } from "./symbol.ts";
 
 export const CheckIcon = /* @__PURE__ */ symbol(
@@ -319,3 +320,21 @@ export const ToggleIcon = /* @__PURE__ */ defineDrawing(
     shine: moving("track", [path("M4.2 10C4.4 8.6 5.2 7.9 6.6 7.8")]),
   }),
 );
+
+export const FlagCheckeredIcon = /* @__PURE__ */ defineDrawing(
+  drawn("flag-checkered", SLATE, {
+    front: [line("M4.4 2.8v18.4", 2.8), path("M5 3.4H19.6Q22 3.4 22 5.8V12.6Q22 15 19.6 15H5Z")],
+    mark: [
+      rect(7.2, 4.9, 4.27, 4.3, 0.6),
+      rect(15.47, 4.9, 4.27, 4.3, 0.6),
+      rect(11.33, 9.2, 4.27, 4.3, 0.6),
+    ],
+  }),
+);
+export const FlagPennantIcon = /* @__PURE__ */ defineDrawing(
+  drawn("flag-pennant", ORANGE, { front: [line("M4.4 2.8v18.4", 2.8), path("M5 3.4L20.6 7.9Q22.4 8.7 20.6 9.5L5 14.6Z")] }),
+);
+export const FlagSwallowtailIcon = /* @__PURE__ */ defineDrawing(
+  drawn("flag-swallowtail", BLUE, { front: [line("M4.4 2.8v18.4", 2.8), path("M5 3.4H20.4Q22.4 3.4 21.6 4.9L18.8 9.2L21.6 13.5Q22.4 15 20.4 15H5Z")] }),
+);
+export const FlagOffIcon = /* @__PURE__ */ defineDrawing(struck("flag-off", FlagIcon));
