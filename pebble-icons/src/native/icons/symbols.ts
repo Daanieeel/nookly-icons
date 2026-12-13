@@ -7,10 +7,18 @@ import { createPebbleIcon } from "../icon.tsx";
 export const ActivityIcon = /* @__PURE__ */ createPebbleIcon(drawings.ActivityIcon);
 export const AtIcon = /* @__PURE__ */ createPebbleIcon(drawings.AtIcon, dances.AtIcon);
 export const BanIcon = /* @__PURE__ */ createPebbleIcon(drawings.BanIcon, dances.BanIcon);
+export const BanknoteIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.BanknoteIcon,
+  dances.BanknoteIcon,
+);
 export const BikeIcon = /* @__PURE__ */ createPebbleIcon(drawings.BikeIcon, dances.BikeIcon);
 export const BinaryTreeIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.BinaryTreeIcon,
   dances.BinaryTreeIcon,
+);
+export const ChartPieIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.ChartPieIcon,
+  dances.ChartPieIcon,
 );
 export const CheckCheckIcon = /* @__PURE__ */ createPebbleIcon(drawings.CheckCheckIcon);
 export const CheckIcon = /* @__PURE__ */ createPebbleIcon(drawings.CheckIcon, dances.CheckIcon);
@@ -30,11 +38,20 @@ export const CircleOffIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.CircleOffIcon,
   dances.CircleOffIcon,
 );
+export const CircleSegmentsIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.CircleSegmentsIcon,
+  dances.CircleSegmentsIcon,
+);
 export const CloseIcon = /* @__PURE__ */ createPebbleIcon(drawings.CloseIcon, dances.CloseIcon);
 export const CommandIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.CommandIcon,
   dances.CommandIcon,
 );
+export const CreditCardIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.CreditCardIcon,
+  dances.CreditCardIcon,
+);
+export const DiceIcon = /* @__PURE__ */ createPebbleIcon(drawings.DiceIcon, dances.DiceIcon);
 export const DotIcon = /* @__PURE__ */ createPebbleIcon(drawings.DotIcon, dances.DotIcon);
 export const DotsIcon = /* @__PURE__ */ createPebbleIcon(drawings.DotsIcon, dances.DotsIcon);
 export const DotsVerticalIcon = /* @__PURE__ */ createPebbleIcon(
@@ -96,7 +113,15 @@ export const ProgressIcon = /* @__PURE__ */ createPebbleIcon(
   dances.ProgressIcon,
 );
 export const QuoteIcon = /* @__PURE__ */ createPebbleIcon(drawings.QuoteIcon, dances.QuoteIcon);
+export const ReceiptIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.ReceiptIcon,
+  dances.ReceiptIcon,
+);
 export const RouteIcon = /* @__PURE__ */ createPebbleIcon(drawings.RouteIcon, dances.RouteIcon);
+export const SamplingIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.SamplingIcon,
+  dances.SamplingIcon,
+);
 export const ScaleIcon = /* @__PURE__ */ createPebbleIcon(drawings.ScaleIcon, dances.ScaleIcon);
 export const SchemaIcon = /* @__PURE__ */ createPebbleIcon(drawings.SchemaIcon, dances.SchemaIcon);
 export const ScissorsIcon = /* @__PURE__ */ createPebbleIcon(
@@ -133,6 +158,7 @@ export const TopologyIcon = /* @__PURE__ */ createPebbleIcon(
   dances.TopologyIcon,
 );
 export const UnlinkIcon = /* @__PURE__ */ createPebbleIcon(drawings.UnlinkIcon, dances.UnlinkIcon);
+export const VennIcon = /* @__PURE__ */ createPebbleIcon(drawings.VennIcon, dances.VennIcon);
 export const WandIcon = /* @__PURE__ */ createPebbleIcon(drawings.WandIcon, dances.WandIcon);
 export const WifiIcon = /* @__PURE__ */ createPebbleIcon(drawings.WifiIcon, dances.WifiIcon);
 export const WifiOffIcon = /* @__PURE__ */ createPebbleIcon(

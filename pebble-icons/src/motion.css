@@ -501,7 +501,8 @@
     .pebble-arrow-line-left__front,
     .pebble-arrow-bar-to-left__front,
     .pebble-arrow-autofit-width__left,
-    .pebble-chevron-left__front {
+    .pebble-chevron-left__front,
+    .pebble-venn__b {
       --pebble-play: pebble-lunge-left 0.55s ease-in-out;
     }
 
@@ -514,7 +515,8 @@
     .pebble-caret-right__front,
     .pebble-play__front,
     .pebble-logout__front,
-    .pebble-list-end__out {
+    .pebble-list-end__out,
+    .pebble-venn__a {
       --pebble-play: pebble-lunge-right 0.55s ease-in-out;
     }
 
@@ -560,7 +562,9 @@
     .pebble-cloud-off__front,
     .pebble-floppy__front,
     .pebble-cloud-download__front,
-    .pebble-sticky-note__front {
+    .pebble-sticky-note__front,
+    .pebble-dice__front,
+    .pebble-receipt__front {
       transform-origin: 12px 21.4px;
       --pebble-play: pebble-jelly 0.6s ease-in-out;
     }
@@ -635,6 +639,7 @@
     .pebble-unplug__socket,
     .pebble-copy-plus__back,
     .pebble-paper-plane__plane,
+    .pebble-chart-pie__slice,
     .pebble-link__front,
     .pebble-link-plus__front,
     .pebble-unlink__front {
@@ -1460,7 +1465,8 @@
     }
 
     .pebble-mail__front,
-    .pebble-mail-alert__front {
+    .pebble-mail-alert__front,
+    .pebble-credit-card__front {
       transform-origin: 12px 19.8px;
       --pebble-play: pebble-jelly 0.6s ease-in-out;
     }
@@ -2254,6 +2260,47 @@
       --pebble-play: pebble-jelly 0.6s ease-in-out 0.08s;
     }
 
+    .pebble-circle-segments__tr {
+      transform-origin: 12px 12px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-circle-segments__tl {
+      transform-origin: 12px 12px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.06s;
+    }
+
+    .pebble-circle-segments__bl {
+      transform-origin: 12px 12px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.12s;
+    }
+
+    .pebble-circle-segments__br {
+      transform-origin: 12px 12px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.18s;
+    }
+
+    .pebble-dice__mark,
+    .pebble-sampling__pick-2,
+    .pebble-credit-card__mark,
+    .pebble-banknote__mark,
+    .pebble-circle-dot__core {
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.1s;
+    }
+
+    .pebble-sampling__pick-1 {
+      --pebble-play: pebble-pop 0.5s ease-in-out;
+    }
+
+    .pebble-sampling__pick-3 {
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.2s;
+    }
+
+    .pebble-banknote__front {
+      transform-origin: 12px 18.6px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
     .pebble-flag-off__front {
       transform-origin: 4.4px 21.2px;
       --pebble-play: pebble-shake 0.6s ease-in-out;
@@ -2345,10 +2392,6 @@
 
     .pebble-dot__front {
       --pebble-play: pebble-boing 0.5s ease-in-out;
-    }
-
-    .pebble-circle-dot__core {
-      --pebble-play: pebble-pop 0.5s ease-in-out 0.1s;
     }
 
     .pebble-circle-dashed__front {

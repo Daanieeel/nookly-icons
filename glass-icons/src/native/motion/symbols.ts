@@ -10,6 +10,11 @@ export const BanIcon: Dance = {
   front: { acts: [{ frames: "shake", time: 0.6 }] },
 };
 
+export const BanknoteIcon: Dance = {
+  front: { at: [12, 18.6], acts: [{ frames: "jelly", time: 0.6 }] },
+  mark: { acts: [{ frames: "pop", time: 0.5, delay: 0.1 }] },
+};
+
 export const BikeIcon: Dance = {
   front: { at: [5.6, 21], acts: [{ frames: "ride", time: 0.8 }] },
   back: { at: [5.6, 21], acts: [{ frames: "ride", time: 0.8 }] },
@@ -21,6 +26,10 @@ export const BinaryTreeIcon: Dance = {
   "node-3": { at: [17.4, 12.4], acts: [{ frames: "pop", time: 0.5, delay: 0.16 }] },
   "node-4": { at: [3.8, 19.8], acts: [{ frames: "pop", time: 0.5, delay: 0.26 }] },
   "node-5": { at: [10.2, 19.8], acts: [{ frames: "pop", time: 0.5, delay: 0.3 }] },
+};
+
+export const ChartPieIcon: Dance = {
+  slice: { acts: [{ frames: "lunge-ne", time: 0.55 }] },
 };
 
 export const CheckIcon: Dance = {
@@ -45,12 +54,29 @@ export const CircleOffIcon: Dance = {
   front: { acts: [{ frames: "shake", time: 0.6 }] },
 };
 
+export const CircleSegmentsIcon: Dance = {
+  tr: { at: [12, 12], acts: [{ frames: "jelly", time: 0.6 }] },
+  tl: { at: [12, 12], acts: [{ frames: "jelly", time: 0.6, delay: 0.06 }] },
+  bl: { at: [12, 12], acts: [{ frames: "jelly", time: 0.6, delay: 0.12 }] },
+  br: { at: [12, 12], acts: [{ frames: "jelly", time: 0.6, delay: 0.18 }] },
+};
+
 export const CloseIcon: Dance = {
   cross: { at: [12, 12], acts: [{ frames: "spin", time: 0.55 }], hold: { r: 90 } },
 };
 
 export const CommandIcon: Dance = {
   front: { acts: [{ frames: "spin", time: 0.55 }] },
+};
+
+export const CreditCardIcon: Dance = {
+  front: { at: [12, 19.8], acts: [{ frames: "jelly", time: 0.6 }] },
+  mark: { acts: [{ frames: "pop", time: 0.5, delay: 0.1 }] },
+};
+
+export const DiceIcon: Dance = {
+  front: { at: [12, 21.4], acts: [{ frames: "jelly", time: 0.6 }] },
+  mark: { acts: [{ frames: "pop", time: 0.5, delay: 0.1 }] },
 };
 
 export const DotIcon: Dance = {
@@ -156,9 +182,19 @@ export const QuoteIcon: Dance = {
   "quote-2": { at: [17.2, 18.8], acts: [{ frames: "hop", time: 0.6, delay: 0.12 }] },
 };
 
+export const ReceiptIcon: Dance = {
+  front: { at: [12, 21.4], acts: [{ frames: "jelly", time: 0.6 }] },
+};
+
 export const RouteIcon: Dance = {
   start: { at: [5.2, 18.4], acts: [{ frames: "pop", time: 0.5 }] },
   end: { at: [18.8, 5.6], acts: [{ frames: "pop", time: 0.5, delay: 0.5 }] },
+};
+
+export const SamplingIcon: Dance = {
+  "pick-1": { acts: [{ frames: "pop", time: 0.5 }] },
+  "pick-2": { acts: [{ frames: "pop", time: 0.5, delay: 0.1 }] },
+  "pick-3": { acts: [{ frames: "pop", time: 0.5, delay: 0.2 }] },
 };
 
 export const ScaleIcon: Dance = {
@@ -238,6 +274,11 @@ export const UnlinkIcon: Dance = {
   front: { acts: [{ frames: "lunge-ne", time: 0.55 }] },
   back: { acts: [{ frames: "lunge-sw", time: 0.55 }] },
   spark: { acts: [{ frames: "twinkle", time: 0.65, delay: 0.16 }] },
+};
+
+export const VennIcon: Dance = {
+  a: { acts: [{ frames: "lunge-right", time: 0.55 }] },
+  b: { acts: [{ frames: "lunge-left", time: 0.55 }] },
 };
 
 export const WandIcon: Dance = {

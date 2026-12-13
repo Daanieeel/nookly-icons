@@ -2,7 +2,7 @@
 
 import { defineDrawing } from "../drawing.ts";
 import { circle, path, rect, turned, moving, line } from "../geometry.ts";
-import { PIN_HEAD, PIN_NEEDLE, PLUS, STAR, badged, struck, SLATE, LIME, BERRY, BLUE, DISC, drawn, ORANGE } from "./shapes.ts";
+import { PIN_HEAD, PIN_NEEDLE, PLUS, STAR, badged, struck, SLATE, LIME, BERRY, BLUE, DISC, drawn, ORANGE, GRAPE, TEAL } from "./shapes.ts";
 import { FlagIcon } from "./interface.ts";
 import { drawing, head, ring, stroke, symbol } from "./symbol.ts";
 
@@ -338,3 +338,66 @@ export const FlagSwallowtailIcon = /* @__PURE__ */ defineDrawing(
   drawn("flag-swallowtail", BLUE, { front: [line("M4.4 2.8v18.4", 2.8), path("M5 3.4H20.4Q22.4 3.4 21.6 4.9L18.8 9.2L21.6 13.5Q22.4 15 20.4 15H5Z")] }),
 );
 export const FlagOffIcon = /* @__PURE__ */ defineDrawing(struck("flag-off", FlagIcon));
+
+const solid = (d: string, width = 2) => [path(d), line(d, width)];
+
+export const ChartPieIcon = /* @__PURE__ */ defineDrawing(
+  drawn("chart-pie", BLUE, {
+    front: [...solid("M9.4 13.8V6.4A7.4 7.4 0 1 0 16.8 13.8Z"), ...moving("slice", solid("M13 10.2V2.8A7.4 7.4 0 0 1 20.4 10.2Z"))],
+  }),
+);
+export const CircleSegmentsIcon = /* @__PURE__ */ defineDrawing(
+  drawn("circle-segments", TEAL, {
+    front: [
+      ...moving("tr", solid("M14.2 9.8V3.27A9 9 0 0 1 20.73 9.8Z")),
+      ...moving("tl", solid("M9.8 9.8H3.27A9 9 0 0 1 9.8 3.27Z")),
+      ...moving("bl", solid("M9.8 14.2V20.73A9 9 0 0 1 3.27 14.2Z")),
+      ...moving("br", solid("M14.2 14.2H20.73A9 9 0 0 1 14.2 20.73Z")),
+    ],
+  }),
+);
+export const VennIcon = /* @__PURE__ */ defineDrawing(
+  drawn("venn", GRAPE, {
+    front: [...moving("a", [circle(8.4, 12, 6.8)]), ...moving("b", [circle(15.6, 12, 6.8)])],
+    mark: [path("M12 6.1A6.8 6.8 0 0 0 12 17.9A6.8 6.8 0 0 0 12 6.1Z")],
+  }),
+);
+export const DiceIcon = /* @__PURE__ */ defineDrawing(
+  drawn("dice", BERRY, {
+    front: [rect(2.6, 2.6, 18.8, 18.8, 4.8)],
+    mark: [circle(8, 8, 1.9), circle(12, 12, 1.9), circle(16, 16, 1.9)],
+  }),
+);
+export const SamplingIcon = /* @__PURE__ */ defineDrawing(
+  drawn("sampling", LIME, {
+    front: [
+      ...moving("pick-1", [circle(5.5, 5.5, 3)]),
+      ...moving("pick-2", [circle(18.5, 12, 3)]),
+      ...moving("pick-3", [circle(12, 18.5, 3)]),
+      circle(12, 5.5, 1.4),
+      circle(18.5, 5.5, 1.4),
+      circle(5.5, 12, 1.4),
+      circle(12, 12, 1.4),
+      circle(5.5, 18.5, 1.4),
+      circle(18.5, 18.5, 1.4),
+    ],
+  }),
+);
+export const CreditCardIcon = /* @__PURE__ */ defineDrawing(
+  drawn("credit-card", BLUE, {
+    front: [rect(1.8, 4.2, 20.4, 15.6, 4)],
+    mark: [line("M1.8 10H22.2", 2.6), line("M5.8 15.4h4", 2)],
+  }),
+);
+export const ReceiptIcon = /* @__PURE__ */ defineDrawing(
+  drawn("receipt", SLATE, {
+    front: [path("M5 4.4Q5 2.4 7 2.4H17Q19 2.4 19 4.4V21.4L16 19.4L13 21.4L10 19.4L7.4 21.4L5 19.8Z")],
+    mark: [line("M8.6 7.4h6.8M8.6 11.2h6.8M8.6 15h3.6", 1.9)],
+  }),
+);
+export const BanknoteIcon = /* @__PURE__ */ defineDrawing(
+  drawn("banknote", LIME, {
+    front: [rect(1.8, 5.4, 20.4, 13.2, 4)],
+    mark: [circle(12, 12, 3.2), circle(5.8, 12, 1.1), circle(18.2, 12, 1.1)],
+  }),
+);

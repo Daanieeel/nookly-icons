@@ -144,6 +144,14 @@ const popped = (parts: [string, [number, number]][], delay = 0, step = 0.08) =>
   cascade(pop, parts, { delay, step });
 
 export const symbols: Table = {
+  "chart-pie": [lunge.ne("slice")],
+  "circle-segments": [jelly("tr", { at: [12, 12] }), jelly("tl", { at: [12, 12], delay: 0.06 }), jelly("bl", { at: [12, 12], delay: 0.12 }), jelly("br", { at: [12, 12], delay: 0.18 })],
+  venn: [lunge.right("a"), lunge.left("b")],
+  dice: [jelly("front", { at: [12, 21.4] }), pop("mark", { delay: 0.1 })],
+  sampling: [pop("pick-1"), pop("pick-2", { delay: 0.1 }), pop("pick-3", { delay: 0.2 })],
+  "credit-card": [jelly("front", { at: [12, 19.8] }), pop("mark", { delay: 0.1 })],
+  receipt: [jelly("front", { at: [12, 21.4] })],
+  banknote: [jelly("front", { at: [12, 18.6] }), pop("mark", { delay: 0.1 })],
   "flag-checkered": [wave("front", { at: [4.4, 12] }), pop("mark", { delay: 0.12 })],
   "flag-pennant": [wave("front", { at: [4.4, 12] })],
   "flag-swallowtail": [wave("front", { at: [4.4, 12] })],

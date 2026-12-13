@@ -501,7 +501,8 @@
     .duotone-arrow-line-left__front,
     .duotone-arrow-bar-to-left__front,
     .duotone-arrow-autofit-width__left,
-    .duotone-chevron-left__front {
+    .duotone-chevron-left__front,
+    .duotone-venn__b {
       --duotone-play: duotone-lunge-left 0.55s ease-in-out;
     }
 
@@ -514,7 +515,8 @@
     .duotone-caret-right__front,
     .duotone-play__front,
     .duotone-logout__front,
-    .duotone-list-end__out {
+    .duotone-list-end__out,
+    .duotone-venn__a {
       --duotone-play: duotone-lunge-right 0.55s ease-in-out;
     }
 
@@ -560,7 +562,9 @@
     .duotone-cloud-off__front,
     .duotone-floppy__front,
     .duotone-cloud-download__front,
-    .duotone-sticky-note__front {
+    .duotone-sticky-note__front,
+    .duotone-dice__front,
+    .duotone-receipt__front {
       transform-origin: 12px 21.4px;
       --duotone-play: duotone-jelly 0.6s ease-in-out;
     }
@@ -635,6 +639,7 @@
     .duotone-unplug__socket,
     .duotone-copy-plus__back,
     .duotone-paper-plane__plane,
+    .duotone-chart-pie__slice,
     .duotone-link__front,
     .duotone-link-plus__front,
     .duotone-unlink__front {
@@ -1460,7 +1465,8 @@
     }
 
     .duotone-mail__front,
-    .duotone-mail-alert__front {
+    .duotone-mail-alert__front,
+    .duotone-credit-card__front {
       transform-origin: 12px 19.8px;
       --duotone-play: duotone-jelly 0.6s ease-in-out;
     }
@@ -2254,6 +2260,47 @@
       --duotone-play: duotone-jelly 0.6s ease-in-out 0.08s;
     }
 
+    .duotone-circle-segments__tr {
+      transform-origin: 12px 12px;
+      --duotone-play: duotone-jelly 0.6s ease-in-out;
+    }
+
+    .duotone-circle-segments__tl {
+      transform-origin: 12px 12px;
+      --duotone-play: duotone-jelly 0.6s ease-in-out 0.06s;
+    }
+
+    .duotone-circle-segments__bl {
+      transform-origin: 12px 12px;
+      --duotone-play: duotone-jelly 0.6s ease-in-out 0.12s;
+    }
+
+    .duotone-circle-segments__br {
+      transform-origin: 12px 12px;
+      --duotone-play: duotone-jelly 0.6s ease-in-out 0.18s;
+    }
+
+    .duotone-dice__mark,
+    .duotone-sampling__pick-2,
+    .duotone-credit-card__mark,
+    .duotone-banknote__mark,
+    .duotone-circle-dot__core {
+      --duotone-play: duotone-pop 0.5s ease-in-out 0.1s;
+    }
+
+    .duotone-sampling__pick-1 {
+      --duotone-play: duotone-pop 0.5s ease-in-out;
+    }
+
+    .duotone-sampling__pick-3 {
+      --duotone-play: duotone-pop 0.5s ease-in-out 0.2s;
+    }
+
+    .duotone-banknote__front {
+      transform-origin: 12px 18.6px;
+      --duotone-play: duotone-jelly 0.6s ease-in-out;
+    }
+
     .duotone-flag-off__front {
       transform-origin: 4.4px 21.2px;
       --duotone-play: duotone-shake 0.6s ease-in-out;
@@ -2345,10 +2392,6 @@
 
     .duotone-dot__front {
       --duotone-play: duotone-boing 0.5s ease-in-out;
-    }
-
-    .duotone-circle-dot__core {
-      --duotone-play: duotone-pop 0.5s ease-in-out 0.1s;
     }
 
     .duotone-circle-dashed__front {

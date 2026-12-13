@@ -539,7 +539,8 @@
     .glass-arrow-line-left__front,
     .glass-arrow-bar-to-left__front,
     .glass-arrow-autofit-width__left,
-    .glass-chevron-left__front {
+    .glass-chevron-left__front,
+    .glass-venn__b {
       --glass-play: glass-lunge-left 0.55s ease-in-out;
     }
 
@@ -552,7 +553,8 @@
     .glass-caret-right__front,
     .glass-play__front,
     .glass-logout__front,
-    .glass-list-end__out {
+    .glass-list-end__out,
+    .glass-venn__a {
       --glass-play: glass-lunge-right 0.55s ease-in-out;
     }
 
@@ -598,7 +600,9 @@
     .glass-cloud-off__front,
     .glass-floppy__front,
     .glass-cloud-download__front,
-    .glass-sticky-note__front {
+    .glass-sticky-note__front,
+    .glass-dice__front,
+    .glass-receipt__front {
       transform-origin: 12px 21.4px;
       --glass-play: glass-jelly 0.6s ease-in-out;
     }
@@ -647,6 +651,7 @@
     .glass-unplug__socket,
     .glass-copy-plus__back,
     .glass-paper-plane__plane,
+    .glass-chart-pie__slice,
     .glass-link__front,
     .glass-link-plus__front,
     .glass-unlink__front {
@@ -1465,7 +1470,8 @@
     }
 
     .glass-mail__front,
-    .glass-mail-alert__front {
+    .glass-mail-alert__front,
+    .glass-credit-card__front {
       transform-origin: 12px 19.8px;
       --glass-play: glass-jelly 0.6s ease-in-out;
     }
@@ -2259,6 +2265,47 @@
       --glass-play: glass-jelly 0.6s ease-in-out 0.08s;
     }
 
+    .glass-circle-segments__tr {
+      transform-origin: 12px 12px;
+      --glass-play: glass-jelly 0.6s ease-in-out;
+    }
+
+    .glass-circle-segments__tl {
+      transform-origin: 12px 12px;
+      --glass-play: glass-jelly 0.6s ease-in-out 0.06s;
+    }
+
+    .glass-circle-segments__bl {
+      transform-origin: 12px 12px;
+      --glass-play: glass-jelly 0.6s ease-in-out 0.12s;
+    }
+
+    .glass-circle-segments__br {
+      transform-origin: 12px 12px;
+      --glass-play: glass-jelly 0.6s ease-in-out 0.18s;
+    }
+
+    .glass-dice__mark,
+    .glass-sampling__pick-2,
+    .glass-credit-card__mark,
+    .glass-banknote__mark,
+    .glass-circle-dot__core {
+      --glass-play: glass-pop 0.5s ease-in-out 0.1s;
+    }
+
+    .glass-sampling__pick-1 {
+      --glass-play: glass-pop 0.5s ease-in-out;
+    }
+
+    .glass-sampling__pick-3 {
+      --glass-play: glass-pop 0.5s ease-in-out 0.2s;
+    }
+
+    .glass-banknote__front {
+      transform-origin: 12px 18.6px;
+      --glass-play: glass-jelly 0.6s ease-in-out;
+    }
+
     .glass-flag-off__front {
       transform-origin: 4.4px 21.2px;
       --glass-play: glass-shake 0.6s ease-in-out;
@@ -2350,10 +2397,6 @@
 
     .glass-dot__front {
       --glass-play: glass-boing 0.5s ease-in-out;
-    }
-
-    .glass-circle-dot__core {
-      --glass-play: glass-pop 0.5s ease-in-out 0.1s;
     }
 
     .glass-circle-dashed__front {
