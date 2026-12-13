@@ -1,6 +1,6 @@
 {
   "name": "@nookly/glass-icons",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Soft glass gummy icons for React and React Native, drawn as SVG.",
   "repository": {
     "type": "git",
