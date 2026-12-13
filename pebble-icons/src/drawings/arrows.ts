@@ -185,6 +185,22 @@ export const ChevronUpIcon = /* @__PURE__ */ defineDrawing({
   ],
 });
 
+export const ChevronsDownUpIcon = /* @__PURE__ */ defineDrawing({
+  name: "chevrons-down-up",
+  front: [
+    ...moving("top", [line("M6.4 3.4L12 9l5.6-5.6", 3.6)]),
+    ...moving("bottom", [line("M6.4 20.6L12 15l5.6 5.6", 3.6)]),
+  ],
+});
+
+export const ChevronsUpDownIcon = /* @__PURE__ */ defineDrawing({
+  name: "chevrons-up-down",
+  front: [
+    ...moving("up", [line("M6.4 9.2L12 3.6l5.6 5.6", 3.6)]),
+    ...moving("down", [line("M6.4 14.8L12 20.4l5.6-5.6", 3.6)]),
+  ],
+});
+
 export const DownloadIcon = /* @__PURE__ */ defineDrawing({
   name: "download",
   back: [

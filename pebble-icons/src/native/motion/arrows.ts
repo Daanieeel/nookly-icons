@@ -99,6 +99,16 @@ export const ChevronUpIcon: Dance = {
   front: { acts: [{ frames: "lunge-up", time: 0.55 }] },
 };
 
+export const ChevronsDownUpIcon: Dance = {
+  top: { acts: [{ frames: "lunge-down", time: 0.55 }] },
+  bottom: { acts: [{ frames: "lunge-up", time: 0.55 }] },
+};
+
+export const ChevronsUpDownIcon: Dance = {
+  up: { acts: [{ frames: "lunge-up", time: 0.55 }] },
+  down: { acts: [{ frames: "lunge-down", time: 0.55 }] },
+};
+
 export const DownloadIcon: Dance = {
   arrow: { at: [12, 16.4], acts: [{ frames: "fall", time: 0.6 }] },
   tray: { at: [12, 20.6], acts: [{ frames: "jelly", time: 0.5, delay: 0.25 }] },

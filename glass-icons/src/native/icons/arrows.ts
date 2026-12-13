@@ -84,6 +84,14 @@ export const ChevronUpIcon = /* @__PURE__ */ createGlassIcon(
   drawings.ChevronUpIcon,
   dances.ChevronUpIcon,
 );
+export const ChevronsDownUpIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.ChevronsDownUpIcon,
+  dances.ChevronsDownUpIcon,
+);
+export const ChevronsUpDownIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.ChevronsUpDownIcon,
+  dances.ChevronsUpDownIcon,
+);
 export const DownloadIcon = /* @__PURE__ */ createGlassIcon(
   drawings.DownloadIcon,
   dances.DownloadIcon,

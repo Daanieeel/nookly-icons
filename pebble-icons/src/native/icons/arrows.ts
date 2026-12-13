@@ -92,6 +92,14 @@ export const ChevronUpIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.ChevronUpIcon,
   dances.ChevronUpIcon,
 );
+export const ChevronsDownUpIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.ChevronsDownUpIcon,
+  dances.ChevronsDownUpIcon,
+);
+export const ChevronsUpDownIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.ChevronsUpDownIcon,
+  dances.ChevronsUpDownIcon,
+);
 export const DownloadIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.DownloadIcon,
   dances.DownloadIcon,

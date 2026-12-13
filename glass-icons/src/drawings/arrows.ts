@@ -77,6 +77,14 @@ export const ChevronRightIcon = /* @__PURE__ */ symbol(
   "chevron-right",
   moving("tip", [stroke("M8.8 5.4l6.6 6.6-6.6 6.6", 4)]),
 );
+export const ChevronsDownUpIcon = /* @__PURE__ */ symbol("chevrons-down-up", [
+  ...moving("top", [stroke("M6.4 3.4L12 9l5.6-5.6", 3.6)]),
+  ...moving("bottom", [stroke("M6.4 20.6L12 15l5.6 5.6", 3.6)]),
+]);
+export const ChevronsUpDownIcon = /* @__PURE__ */ symbol("chevrons-up-down", [
+  ...moving("up", [stroke("M6.4 9.2L12 3.6l5.6 5.6", 3.6)]),
+  ...moving("down", [stroke("M6.4 14.8L12 20.4l5.6-5.6", 3.6)]),
+]);
 export const SelectorIcon = /* @__PURE__ */ symbol("selector", [
   ...moving("up", [head(12, 2.4, -90, 1.05)]),
   ...moving("down", [head(12, 21.6, 90, 1.05)]),

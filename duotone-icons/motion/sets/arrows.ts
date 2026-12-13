@@ -85,6 +85,8 @@ export const arrows: Table = {
   "arrows-maximize": [lunge.ne("ne"), lunge.sw("sw")],
   "arrows-minimize": [lunge.sw("ne"), lunge.ne("sw")],
   "chevron-up": [lunge.up("front")],
+  "chevrons-up-down": [lunge.up("up"), lunge.down("down")],
+  "chevrons-down-up": [lunge.down("top"), lunge.up("bottom")],
   "chevron-down": [lunge.down("front")],
   "chevron-left": [lunge.left("front")],
   "chevron-right": [dashed("tip", "right", [12, 12])],

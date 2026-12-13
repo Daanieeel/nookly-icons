@@ -91,6 +91,8 @@
     .glass-arrow-up__front,
     .glass-arrow-line-up__front,
     .glass-chevron-up__front,
+    .glass-chevrons-up-down__up,
+    .glass-chevrons-down-up__bottom,
     .glass-selector__up,
     .glass-math-fraction__top,
     .glass-separator__up,
@@ -100,6 +102,8 @@
 
     .glass-arrow-down__front,
     .glass-arrow-line-down__front,
+    .glass-chevrons-up-down__down,
+    .glass-chevrons-down-up__top,
     .glass-chevron-down__front,
     .glass-selector__down,
     .glass-caret-down__front,

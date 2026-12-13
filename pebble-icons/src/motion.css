@@ -596,6 +596,8 @@
     .pebble-arrow-up__front,
     .pebble-arrow-line-up__front,
     .pebble-chevron-up__front,
+    .pebble-chevrons-up-down__up,
+    .pebble-chevrons-down-up__bottom,
     .pebble-selector__up,
     .pebble-math-fraction__top,
     .pebble-separator__up,
@@ -605,6 +607,8 @@
 
     .pebble-arrow-down__front,
     .pebble-arrow-line-down__front,
+    .pebble-chevrons-up-down__down,
+    .pebble-chevrons-down-up__top,
     .pebble-chevron-down__front,
     .pebble-selector__down,
     .pebble-caret-down__front,

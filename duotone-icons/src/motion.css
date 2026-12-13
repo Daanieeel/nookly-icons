@@ -596,6 +596,8 @@
     .duotone-arrow-up__front,
     .duotone-arrow-line-up__front,
     .duotone-chevron-up__front,
+    .duotone-chevrons-up-down__up,
+    .duotone-chevrons-down-up__bottom,
     .duotone-selector__up,
     .duotone-math-fraction__top,
     .duotone-separator__up,
@@ -605,6 +607,8 @@
 
     .duotone-arrow-down__front,
     .duotone-arrow-line-down__front,
+    .duotone-chevrons-up-down__down,
+    .duotone-chevrons-down-up__top,
     .duotone-chevron-down__front,
     .duotone-selector__down,
     .duotone-caret-down__front,
