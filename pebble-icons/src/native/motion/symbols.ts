@@ -162,6 +162,11 @@ export const PaperclipIcon: Dance = {
   back: { at: [9.3, 22], acts: [{ frames: "jelly", time: 0.6, delay: 0.2 }] },
 };
 
+export const PercentIcon: Dance = {
+  front: { at: [12, 12], acts: [{ frames: "jelly", time: 0.6 }] },
+  mark: { acts: [{ frames: "pop", time: 0.5, delay: 0.1 }] },
+};
+
 export const PinOutlineIcon: Dance = {
   head: { at: [12, 12], acts: [{ frames: "stab", time: 0.6 }], hold: { x: -1.3, y: 1.3 } },
   front: { at: [12, 12], acts: [{ frames: "stab", time: 0.6 }], hold: { x: -1.3, y: 1.3 } },

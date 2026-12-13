@@ -65,3 +65,7 @@ export const HourglassIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.HourglassIcon,
   dances.HourglassIcon,
 );
+export const StopwatchIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.StopwatchIcon,
+  dances.StopwatchIcon,
+);

@@ -401,3 +401,10 @@ export const BanknoteIcon = /* @__PURE__ */ defineDrawing(
     mark: [circle(12, 12, 3.2), circle(5.8, 12, 1.1), circle(18.2, 12, 1.1)],
   }),
 );
+
+export const PercentIcon = /* @__PURE__ */ defineDrawing(
+  drawn("percent", TEAL, {
+    front: [circle(6.4, 6.4, 4), circle(17.6, 17.6, 4), line("M18.8 5.2L5.2 18.8", 3)],
+    mark: [circle(6.4, 6.4, 1.5), circle(17.6, 17.6, 1.5)],
+  }),
+);

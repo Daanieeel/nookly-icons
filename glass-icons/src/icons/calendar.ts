@@ -19,3 +19,4 @@ export const ClockEditIcon = /* @__PURE__ */ createGlassIcon(drawings.ClockEditI
 export const ClockIcon = /* @__PURE__ */ createGlassIcon(drawings.ClockIcon);
 export const ClockPlusIcon = /* @__PURE__ */ createGlassIcon(drawings.ClockPlusIcon);
 export const HourglassIcon = /* @__PURE__ */ createGlassIcon(drawings.HourglassIcon);
+export const StopwatchIcon = /* @__PURE__ */ createGlassIcon(drawings.StopwatchIcon);

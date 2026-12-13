@@ -297,4 +297,5 @@ export const symbols: Table = {
   ],
   paperclip: [clipOn("front", { at: [14.8, 18] }), jelly("back", { at: [9.3, 22], delay: 0.2 })],
   quote: [hop("quote-1", { at: [7, 18.8] }), hop("quote-2", { at: [17.2, 18.8], delay: 0.12 })],
+  percent: [jelly("front", { at: [12, 12] }), pop("mark", { delay: 0.1 })],
 };

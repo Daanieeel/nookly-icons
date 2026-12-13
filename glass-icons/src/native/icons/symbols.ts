@@ -103,6 +103,10 @@ export const PaperclipIcon = /* @__PURE__ */ createGlassIcon(
   drawings.PaperclipIcon,
   dances.PaperclipIcon,
 );
+export const PercentIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.PercentIcon,
+  dances.PercentIcon,
+);
 export const PinOutlineIcon = /* @__PURE__ */ createGlassIcon(
   drawings.PinOutlineIcon,
   dances.PinOutlineIcon,

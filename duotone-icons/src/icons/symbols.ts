@@ -39,6 +39,7 @@ export const LinkPlusIcon = /* @__PURE__ */ createDuotoneIcon(drawings.LinkPlusI
 export const MenuIcon = /* @__PURE__ */ createDuotoneIcon(drawings.MenuIcon);
 export const MinusIcon = /* @__PURE__ */ createDuotoneIcon(drawings.MinusIcon);
 export const PaperclipIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PaperclipIcon);
+export const PercentIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PercentIcon);
 export const PinOutlineIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PinOutlineIcon);
 export const PlusIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PlusIcon);
 export const ProgressIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ProgressIcon);

@@ -103,6 +103,10 @@ export const PaperclipIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.PaperclipIcon,
   dances.PaperclipIcon,
 );
+export const PercentIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.PercentIcon,
+  dances.PercentIcon,
+);
 export const PinOutlineIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.PinOutlineIcon,
   dances.PinOutlineIcon,

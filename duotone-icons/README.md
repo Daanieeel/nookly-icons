@@ -179,7 +179,7 @@ import { TrashIcon } from "@nookly/duotone-icons/native";
 
 ## Icons
 
-353 icons, from `AlarmClockIcon` to `ZoomOutIcon`, the same as in `@nookly/pebble-icons`. They
+355 icons, from `AlarmClockIcon` to `ZoomOutIcon`, the same as in `@nookly/pebble-icons`. They
 are exported from the package, and by family from `@nookly/duotone-icons/icons/<family>`
 (`arrows`, `brands`, `calendar`, `core`, `devices`, `documents`, `editor`, `interface`, `symbols`
 and `world`), so a bundler that does not shake trees can take only a family.
@@ -225,23 +225,23 @@ and `world`), so a bundler that does not shake trees can take only a family.
 `MegaphoneIcon`, `MenuIcon`, `MessagesIcon`, `MinusIcon`, `MobileIcon`, `MoonIcon`, `MovieIcon`,
 `MusicIcon`, `NotebookIcon`, `NoteIcon`, `NumberIcon`, `OctagonAlertIcon`, `PaletteIcon`,
 `PaperclipIcon`, `PaperPlaneIcon`, `PapersIcon`, `PauseIcon`, `PawIcon`, `PencilIcon`,
-`PencilPlusIcon`, `PencilRulerIcon`, `PepperIcon`, `PhotoIcon`, `PigIcon`, `PinIcon`, `PinOffIcon`,
-`PinOutlineIcon`, `PlaneIcon`, `PlantIcon`, `PlayIcon`, `PlugIcon`, `PlusIcon`, `PotIcon`,
-`PresentationIcon`, `ProgressIcon`, `PuzzleIcon`, `QueueIcon`, `QuoteIcon`, `ReceiptIcon`,
-`RectangleIcon`, `RectangleTallIcon`, `RefreshIcon`, `RegexIcon`, `RepeatIcon`, `RepeatOffIcon`,
-`ReplaceIcon`, `RestoreIcon`, `RobotIcon`, `RocketIcon`, `RouteIcon`, `RowInsertBottomIcon`,
-`RowInsertTopIcon`, `RowRemoveIcon`, `RowsIcon`, `RunnerIcon`, `SaladIcon`, `SamplingIcon`,
-`ScaleIcon`, `SchemaIcon`, `ScissorsIcon`, `ScreenIcon`, `SearchIcon`, `SearchXIcon`,
-`SeedlingIcon`, `SelectAllIcon`, `SelectorIcon`, `SeparatorIcon`, `ServerIcon`, `ShareIcon`,
-`SheetStackIcon`, `ShieldCheckIcon`, `ShieldLockIcon`, `SidebarLeftCollapseIcon`,
+`PencilPlusIcon`, `PencilRulerIcon`, `PepperIcon`, `PercentIcon`, `PhotoIcon`, `PigIcon`, `PinIcon`,
+`PinOffIcon`, `PinOutlineIcon`, `PlaneIcon`, `PlantIcon`, `PlayIcon`, `PlugIcon`, `PlusIcon`,
+`PotIcon`, `PresentationIcon`, `ProgressIcon`, `PuzzleIcon`, `QueueIcon`, `QuoteIcon`,
+`ReceiptIcon`, `RectangleIcon`, `RectangleTallIcon`, `RefreshIcon`, `RegexIcon`, `RepeatIcon`,
+`RepeatOffIcon`, `ReplaceIcon`, `RestoreIcon`, `RobotIcon`, `RocketIcon`, `RouteIcon`,
+`RowInsertBottomIcon`, `RowInsertTopIcon`, `RowRemoveIcon`, `RowsIcon`, `RunnerIcon`, `SaladIcon`,
+`SamplingIcon`, `ScaleIcon`, `SchemaIcon`, `ScissorsIcon`, `ScreenIcon`, `SearchIcon`,
+`SearchXIcon`, `SeedlingIcon`, `SelectAllIcon`, `SelectorIcon`, `SeparatorIcon`, `ServerIcon`,
+`ShareIcon`, `SheetStackIcon`, `ShieldCheckIcon`, `ShieldLockIcon`, `SidebarLeftCollapseIcon`,
 `SidebarLeftExpandIcon`, `SidebarLeftIcon`, `SidebarRightCollapseIcon`, `SidebarRightExpandIcon`,
 `SidebarRightIcon`, `SlackIcon`, `SlidersIcon`, `SmileIcon`, `SnowflakeIcon`, `SoupIcon`,
 `SparklesIcon`, `SpellcheckIcon`, `SquareCheckIcon`, `StackIcon`, `StarFilledIcon`, `StarIcon`,
-`StarOffIcon`, `SteakIcon`, `StickyNoteIcon`, `StopIcon`, `StrikethroughIcon`, `SubtaskIcon`,
-`SumIcon`, `SunIcon`, `SwatchIcon`, `TableIcon`, `TableOffIcon`, `TableRowIcon`, `TabletIcon`,
-`TagIcon`, `TagOffIcon`, `TargetArrowIcon`, `TargetIcon`, `TelegramIcon`, `TerminalIcon`,
-`TextSizeIcon`, `TimelineIcon`, `ToggleIcon`, `TopologyIcon`, `TransformIcon`, `TrashIcon`,
-`TrashXIcon`, `TrendingDownIcon`, `TrendingUpIcon`, `TrophyIcon`, `UnlinkIcon`, `UnplugIcon`,
-`UploadIcon`, `UserCircleIcon`, `UserIcon`, `UserMinusIcon`, `UsersIcon`, `VennIcon`, `WandIcon`,
-`WarningIcon`, `WebhookIcon`, `WifiIcon`, `WifiOffIcon`, `WindowsIcon`, `WorldIcon`, `WrenchIcon`,
-`WritingIcon`, `ZoomInIcon`, `ZoomOutIcon`.
+`StarOffIcon`, `SteakIcon`, `StickyNoteIcon`, `StopIcon`, `StopwatchIcon`, `StrikethroughIcon`,
+`SubtaskIcon`, `SumIcon`, `SunIcon`, `SwatchIcon`, `TableIcon`, `TableOffIcon`, `TableRowIcon`,
+`TabletIcon`, `TagIcon`, `TagOffIcon`, `TargetArrowIcon`, `TargetIcon`, `TelegramIcon`,
+`TerminalIcon`, `TextSizeIcon`, `TimelineIcon`, `ToggleIcon`, `TopologyIcon`, `TransformIcon`,
+`TrashIcon`, `TrashXIcon`, `TrendingDownIcon`, `TrendingUpIcon`, `TrophyIcon`, `UnlinkIcon`,
+`UnplugIcon`, `UploadIcon`, `UserCircleIcon`, `UserIcon`, `UserMinusIcon`, `UsersIcon`, `VennIcon`,
+`WandIcon`, `WarningIcon`, `WebhookIcon`, `WifiIcon`, `WifiOffIcon`, `WindowsIcon`, `WorldIcon`,
+`WrenchIcon`, `WritingIcon`, `ZoomInIcon`, `ZoomOutIcon`.

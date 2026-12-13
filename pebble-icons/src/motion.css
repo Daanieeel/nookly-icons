@@ -942,6 +942,7 @@
     .pebble-clock__front,
     .pebble-clock-plus__front,
     .pebble-clock-edit__front,
+    .pebble-stopwatch__front,
     .pebble-circle-check__disc,
     .pebble-circle-alert__front,
     .pebble-circle-info__front,
@@ -979,6 +980,11 @@
     .pebble-alarm-clock__hands {
       transform-origin: 12px 21.8px;
       --pebble-play: pebble-shake 0.6s ease-in-out;
+    }
+
+    .pebble-stopwatch__hand {
+      transform-origin: 12px 13.4px;
+      --pebble-play: pebble-whirl 0.75s ease-in-out;
     }
 
     .pebble-webhook__node-top {
@@ -2260,7 +2266,8 @@
       --pebble-play: pebble-jelly 0.6s ease-in-out 0.08s;
     }
 
-    .pebble-circle-segments__tr {
+    .pebble-circle-segments__tr,
+    .pebble-percent__front {
       transform-origin: 12px 12px;
       --pebble-play: pebble-jelly 0.6s ease-in-out;
     }
@@ -2284,7 +2291,8 @@
     .pebble-sampling__pick-2,
     .pebble-credit-card__mark,
     .pebble-banknote__mark,
-    .pebble-circle-dot__core {
+    .pebble-circle-dot__core,
+    .pebble-percent__mark {
       --pebble-play: pebble-pop 0.5s ease-in-out 0.1s;
     }
 

@@ -86,4 +86,5 @@ export const calendar: Table = {
     shake("face", { at: [12, 21.8] }),
     shake("hands", { at: [12, 21.8] }),
   ],
+  stopwatch: [jelly("front", { at: [12, 22.2] }), whirl("hand", { at: [12, 13.4] })],
 };

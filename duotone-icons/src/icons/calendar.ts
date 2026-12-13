@@ -19,3 +19,4 @@ export const ClockEditIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ClockEdi
 export const ClockIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ClockIcon);
 export const ClockPlusIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ClockPlusIcon);
 export const HourglassIcon = /* @__PURE__ */ createDuotoneIcon(drawings.HourglassIcon);
+export const StopwatchIcon = /* @__PURE__ */ createDuotoneIcon(drawings.StopwatchIcon);

@@ -19,3 +19,4 @@ export const ClockEditIcon = /* @__PURE__ */ createPebbleIcon(drawings.ClockEdit
 export const ClockIcon = /* @__PURE__ */ createPebbleIcon(drawings.ClockIcon);
 export const ClockPlusIcon = /* @__PURE__ */ createPebbleIcon(drawings.ClockPlusIcon);
 export const HourglassIcon = /* @__PURE__ */ createPebbleIcon(drawings.HourglassIcon);
+export const StopwatchIcon = /* @__PURE__ */ createPebbleIcon(drawings.StopwatchIcon);

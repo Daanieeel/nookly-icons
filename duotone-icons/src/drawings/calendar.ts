@@ -321,3 +321,19 @@ export const HourglassIcon = /* @__PURE__ */ defineDrawing({
     ]),
   ],
 });
+
+export const StopwatchIcon = /* @__PURE__ */ defineDrawing({
+  name: "stopwatch",
+  back: [
+    rect(9.4, 1.2, 5.2, 3.6, 1.8),
+    line("M18.4 6.8l1.8-1.8", 2.4),
+  ],
+  front: [
+    circle(12, 13.4, 8.8),
+  ],
+  mark: [
+    ...moving("hand", [
+      line("M12 13.4L15.4 9.2", 2.6),
+    ]),
+  ],
+});

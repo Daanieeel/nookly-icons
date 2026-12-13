@@ -97,3 +97,8 @@ export const ClockPlusIcon: Dance = {
 export const HourglassIcon: Dance = {
   glass: { at: [12, 12], acts: [{ frames: "tip-over", time: 0.7 }], hold: { r: 180 } },
 };
+
+export const StopwatchIcon: Dance = {
+  front: { at: [12, 22.2], acts: [{ frames: "jelly", time: 0.6 }] },
+  hand: { at: [12, 13.4], acts: [{ frames: "whirl", time: 0.75 }] },
+};

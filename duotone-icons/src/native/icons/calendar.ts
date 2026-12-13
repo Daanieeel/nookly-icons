@@ -65,3 +65,7 @@ export const HourglassIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.HourglassIcon,
   dances.HourglassIcon,
 );
+export const StopwatchIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.StopwatchIcon,
+  dances.StopwatchIcon,
+);

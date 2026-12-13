@@ -942,6 +942,7 @@
     .duotone-clock__front,
     .duotone-clock-plus__front,
     .duotone-clock-edit__front,
+    .duotone-stopwatch__front,
     .duotone-circle-check__disc,
     .duotone-circle-alert__front,
     .duotone-circle-info__front,
@@ -979,6 +980,11 @@
     .duotone-alarm-clock__hands {
       transform-origin: 12px 21.8px;
       --duotone-play: duotone-shake 0.6s ease-in-out;
+    }
+
+    .duotone-stopwatch__hand {
+      transform-origin: 12px 13.4px;
+      --duotone-play: duotone-whirl 0.75s ease-in-out;
     }
 
     .duotone-webhook__node-top {
@@ -2260,7 +2266,8 @@
       --duotone-play: duotone-jelly 0.6s ease-in-out 0.08s;
     }
 
-    .duotone-circle-segments__tr {
+    .duotone-circle-segments__tr,
+    .duotone-percent__front {
       transform-origin: 12px 12px;
       --duotone-play: duotone-jelly 0.6s ease-in-out;
     }
@@ -2284,7 +2291,8 @@
     .duotone-sampling__pick-2,
     .duotone-credit-card__mark,
     .duotone-banknote__mark,
-    .duotone-circle-dot__core {
+    .duotone-circle-dot__core,
+    .duotone-percent__mark {
       --duotone-play: duotone-pop 0.5s ease-in-out 0.1s;
     }
 

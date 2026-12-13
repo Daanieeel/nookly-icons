@@ -39,6 +39,7 @@ export const LinkPlusIcon = /* @__PURE__ */ createGlassIcon(drawings.LinkPlusIco
 export const MenuIcon = /* @__PURE__ */ createGlassIcon(drawings.MenuIcon);
 export const MinusIcon = /* @__PURE__ */ createGlassIcon(drawings.MinusIcon);
 export const PaperclipIcon = /* @__PURE__ */ createGlassIcon(drawings.PaperclipIcon);
+export const PercentIcon = /* @__PURE__ */ createGlassIcon(drawings.PercentIcon);
 export const PinOutlineIcon = /* @__PURE__ */ createGlassIcon(drawings.PinOutlineIcon);
 export const PlusIcon = /* @__PURE__ */ createGlassIcon(drawings.PlusIcon);
 export const ProgressIcon = /* @__PURE__ */ createGlassIcon(drawings.ProgressIcon);
