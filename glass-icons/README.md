@@ -259,6 +259,20 @@ npm publish
 
 The package in this folder is marked private, so only the built `dist/` can be published.
 
+## Trademarks
+
+The logos in this pack (`AppleLogoIcon`, `BunIcon`, `DenoIcon`, `DiscordIcon`, `DockerIcon`,
+`DotNetIcon`, `GithubIcon`, `GoIcon`, `JavaIcon`, `JavaScriptIcon`, `KubernetesIcon`, `LinuxIcon`,
+`NodeJsIcon`, `OpenTelemetryIcon`, `PythonIcon`, `RustIcon`, `SlackIcon`, `TelegramIcon`,
+`TypeScriptIcon` and `WindowsIcon`) are redrawn in this pack's style to name the product, language
+or service they stand for. All names and logos are trademarks of their respective owners. This pack
+is not affiliated with, endorsed by or sponsored by any of them, and the MIT license of this
+repository does not cover their marks: your use of a logo is governed by its owner's brand
+guidelines. Some owners restrict modified versions of their logo, so check them before you ship an
+icon in a product, and leave out the ones you do not need. Owners who want a logo changed or
+removed can open an issue at https://github.com/Daanieeel/nookly-icons/issues and it will be
+handled promptly.
+
 ## License
 
 [MIT](LICENSE).

@@ -27,3 +27,17 @@ Push a tag to publish a pack to npm. The tag has to match the version in the pac
 
 - `<pack>-v<version>`, for example `pebble-icons-v0.1.0`.
 - `v<version>` publishes `glass-icons`, as it always did.
+
+## Trademarks
+
+The brand logos in the packs (`AppleLogoIcon`, `BunIcon`, `DenoIcon`, `DiscordIcon`, `DockerIcon`,
+`DotNetIcon`, `GithubIcon`, `GoIcon`, `JavaIcon`, `JavaScriptIcon`, `KubernetesIcon`, `LinuxIcon`,
+`NodeJsIcon`, `OpenTelemetryIcon`, `PythonIcon`, `RustIcon`, `SlackIcon`, `TelegramIcon`,
+`TypeScriptIcon` and `WindowsIcon`) are redrawn in each pack's style to name the product, language
+or service they stand for. All names and logos are trademarks of their respective owners. These packs
+are not affiliated with, endorsed by or sponsored by any of them, and the MIT license of this
+repository does not cover their marks: your use of a logo is governed by its owner's brand
+guidelines. Some owners restrict modified versions of their logo, so check them before you ship an
+icon in a product, and leave out the ones you do not need. Owners who want a logo changed or
+removed can open an issue at https://github.com/Daanieeel/nookly-icons/issues and it will be
+handled promptly.
