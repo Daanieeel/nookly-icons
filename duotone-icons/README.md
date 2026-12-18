@@ -179,7 +179,7 @@ import { TrashIcon } from "@nookly/duotone-icons/native";
 
 ## Icons
 
-355 icons, from `AlarmClockIcon` to `ZoomOutIcon`, the same as in `@nookly/pebble-icons`. They
+361 icons, from `AlarmClockIcon` to `ZoomOutIcon`, the same as in `@nookly/pebble-icons`. They
 are exported from the package, and by family from `@nookly/duotone-icons/icons/<family>`
 (`arrows`, `brands`, `calendar`, `core`, `devices`, `documents`, `editor`, `interface`, `symbols`
 and `world`), so a bundler that does not shake trees can take only a family.
@@ -191,7 +191,7 @@ and `world`), so a bundler that does not shake trees can take only a family.
 `ArrowsMaximizeIcon`, `ArrowsMinimizeIcon`, `ArrowUpIcon`, `ArrowUpRightIcon`, `AtIcon`,
 `BackpackIcon`, `BanIcon`, `BanknoteIcon`, `BeerIcon`, `BellIcon`, `BikeIcon`, `BinaryTreeIcon`,
 `BoldIcon`, `BoltIcon`, `BookIcon`, `BookmarkIcon`, `BookmarkPlusIcon`, `BoxIcon`, `BreadIcon`,
-`BriefcaseIcon`, `BugIcon`, `BuildingIcon`, `BulbIcon`, `CakeIcon`, `CalendarBlankIcon`,
+`BriefcaseIcon`, `BugIcon`, `BuildingIcon`, `BulbIcon`, `BunIcon`, `CakeIcon`, `CalendarBlankIcon`,
 `CalendarCheckIcon`, `CalendarClockIcon`, `CalendarDotIcon`, `CalendarDueIcon`, `CalendarGridIcon`,
 `CalendarIcon`, `CalendarMonthIcon`, `CalendarOffIcon`, `CalendarPlusIcon`, `CalendarStatsIcon`,
 `CalendarUserIcon`, `CalendarWeekIcon`, `CalendarXIcon`, `CameraIcon`, `CardsIcon`, `CaretDownIcon`,
@@ -217,17 +217,18 @@ and `world`), so a bundler that does not shake trees can take only a family.
 `GithubIcon`, `GraduationCapIcon`, `GridIcon`, `GridPlusIcon`, `GripHorizontalIcon`,
 `GripVerticalIcon`, `Heading1Icon`, `Heading2Icon`, `Heading3Icon`, `Heading4Icon`, `Heading5Icon`,
 `Heading6Icon`, `HeadingIcon`, `HeartIcon`, `HierarchyIcon`, `HighlighterIcon`, `HistoryIcon`,
-`HomeIcon`, `HourglassIcon`, `InboxIcon`, `ItalicIcon`, `KanbanIcon`, `KeyboardIcon`, `KeyIcon`,
-`LaptopIcon`, `LaptopOffIcon`, `LeafIcon`, `LetterCaseIcon`, `LineChartIcon`, `LinkIcon`,
-`LinkPlusIcon`, `LinuxIcon`, `ListChecksIcon`, `ListDetailsIcon`, `ListEndIcon`, `ListIcon`,
-`ListNumbersIcon`, `LoaderIcon`, `LockIcon`, `LockOpenIcon`, `LogoutIcon`, `MailAlertIcon`,
-`MailIcon`, `MapPinIcon`, `MarkdownIcon`, `MathFractionIcon`, `MathSymbolsIcon`, `MaximizeIcon`,
-`MegaphoneIcon`, `MenuIcon`, `MessagesIcon`, `MinusIcon`, `MobileIcon`, `MoonIcon`, `MovieIcon`,
-`MusicIcon`, `NotebookIcon`, `NoteIcon`, `NumberIcon`, `OctagonAlertIcon`, `PaletteIcon`,
-`PaperclipIcon`, `PaperPlaneIcon`, `PapersIcon`, `PauseIcon`, `PawIcon`, `PencilIcon`,
-`PencilPlusIcon`, `PencilRulerIcon`, `PepperIcon`, `PercentIcon`, `PhotoIcon`, `PigIcon`, `PinIcon`,
-`PinOffIcon`, `PinOutlineIcon`, `PlaneIcon`, `PlantIcon`, `PlayIcon`, `PlugIcon`, `PlusIcon`,
-`PotIcon`, `PresentationIcon`, `ProgressIcon`, `PuzzleIcon`, `QueueIcon`, `QuoteIcon`,
+`HomeIcon`, `HourglassIcon`, `InboxIcon`, `ItalicIcon`, `JavaScriptIcon`, `KanbanIcon`,
+`KeyboardIcon`, `KeyIcon`, `LaptopIcon`, `LaptopOffIcon`, `LeafIcon`, `LetterCaseIcon`,
+`LineChartIcon`, `LinkIcon`, `LinkPlusIcon`, `LinuxIcon`, `ListChecksIcon`, `ListDetailsIcon`,
+`ListEndIcon`, `ListIcon`, `ListNumbersIcon`, `LoaderIcon`, `LockIcon`, `LockOpenIcon`,
+`LogoutIcon`, `MailAlertIcon`, `MailIcon`, `MapPinIcon`, `MarkdownIcon`, `MathFractionIcon`,
+`MathSymbolsIcon`, `MaximizeIcon`, `MegaphoneIcon`, `MenuIcon`, `MessagesIcon`, `MinusIcon`,
+`MobileIcon`, `MoonIcon`, `MovieIcon`, `MusicIcon`, `NodeJsIcon`, `NotebookIcon`, `NoteIcon`,
+`NumberIcon`, `OctagonAlertIcon`, `OpenTelemetryIcon`, `PaletteIcon`, `PaperclipIcon`,
+`PaperPlaneIcon`, `PapersIcon`, `PauseIcon`, `PawIcon`, `PencilIcon`, `PencilPlusIcon`,
+`PencilRulerIcon`, `PepperIcon`, `PercentIcon`, `PhotoIcon`, `PigIcon`, `PinIcon`, `PinOffIcon`,
+`PinOutlineIcon`, `PlaneIcon`, `PlantIcon`, `PlayIcon`, `PlugIcon`, `PlusIcon`, `PotIcon`,
+`PresentationIcon`, `ProgressIcon`, `PuzzleIcon`, `PythonIcon`, `QueueIcon`, `QuoteIcon`,
 `ReceiptIcon`, `RectangleIcon`, `RectangleTallIcon`, `RefreshIcon`, `RegexIcon`, `RepeatIcon`,
 `RepeatOffIcon`, `ReplaceIcon`, `RestoreIcon`, `RobotIcon`, `RocketIcon`, `RouteIcon`,
 `RowInsertBottomIcon`, `RowInsertTopIcon`, `RowRemoveIcon`, `RowsIcon`, `RunnerIcon`, `SaladIcon`,
@@ -241,7 +242,7 @@ and `world`), so a bundler that does not shake trees can take only a family.
 `SubtaskIcon`, `SumIcon`, `SunIcon`, `SwatchIcon`, `TableIcon`, `TableOffIcon`, `TableRowIcon`,
 `TabletIcon`, `TagIcon`, `TagOffIcon`, `TargetArrowIcon`, `TargetIcon`, `TelegramIcon`,
 `TerminalIcon`, `TextSizeIcon`, `TimelineIcon`, `ToggleIcon`, `TopologyIcon`, `TransformIcon`,
-`TrashIcon`, `TrashXIcon`, `TrendingDownIcon`, `TrendingUpIcon`, `TrophyIcon`, `UnlinkIcon`,
-`UnplugIcon`, `UploadIcon`, `UserCircleIcon`, `UserIcon`, `UserMinusIcon`, `UsersIcon`, `VennIcon`,
-`WandIcon`, `WarningIcon`, `WebhookIcon`, `WifiIcon`, `WifiOffIcon`, `WindowsIcon`, `WorldIcon`,
-`WrenchIcon`, `WritingIcon`, `ZoomInIcon`, `ZoomOutIcon`.
+`TrashIcon`, `TrashXIcon`, `TrendingDownIcon`, `TrendingUpIcon`, `TrophyIcon`, `TypeScriptIcon`,
+`UnlinkIcon`, `UnplugIcon`, `UploadIcon`, `UserCircleIcon`, `UserIcon`, `UserMinusIcon`,
+`UsersIcon`, `VennIcon`, `WandIcon`, `WarningIcon`, `WebhookIcon`, `WifiIcon`, `WifiOffIcon`,
+`WindowsIcon`, `WorldIcon`, `WrenchIcon`, `WritingIcon`, `ZoomInIcon`, `ZoomOutIcon`.

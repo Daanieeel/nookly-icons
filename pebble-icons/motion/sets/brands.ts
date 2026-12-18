@@ -44,4 +44,10 @@ export const brands: Table = {
     thud(["foot-l", "foot-r"], { at: [12, 22] }),
   ],
   "apple-logo": [jelly("body", { at: [12, 22] }), swell("leaf", { at: [12.4, 5.2] })],
+  "node-js": [jelly("mark", { at: [12, 22] })],
+  "bun": [jelly("mark", { at: [12, 22] })],
+  python: [jelly("blue", { at: [12, 22] }), jelly("yellow", { at: [12, 22], delay: 0.08 })],
+  "typescript": [jelly("mark", { at: [12, 22] })],
+  "javascript": [jelly("mark", { at: [12, 22] })],
+  "opentelemetry": [jelly("mark", { at: [12, 22] })],
 };

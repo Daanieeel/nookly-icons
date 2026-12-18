@@ -7,12 +7,20 @@ export const AppleLogoIcon: Dance = {
   leaf: { at: [12.4, 5.2], acts: [{ frames: "swell", time: 0.55 }] },
 };
 
+export const BunIcon: Dance = {
+  mark: { at: [12, 22], acts: [{ frames: "jelly", time: 0.6 }] },
+};
+
 export const DiscordIcon: Dance = {
   head: { at: [12, 20], acts: [{ frames: "jelly", time: 0.6 }] },
   eyes: { acts: [{ frames: "blink", time: 0.8, delay: 0.1, ease: "steps(1)", times: 2 }] },
 };
 
 export const GithubIcon: Dance = {
+  mark: { at: [12, 22], acts: [{ frames: "jelly", time: 0.6 }] },
+};
+
+export const JavaScriptIcon: Dance = {
   mark: { at: [12, 22], acts: [{ frames: "jelly", time: 0.6 }] },
 };
 
@@ -25,6 +33,19 @@ export const LinuxIcon: Dance = {
   "foot-r": { at: [12, 22], acts: [{ frames: "thud", time: 0.55 }] },
 };
 
+export const NodeJsIcon: Dance = {
+  mark: { at: [12, 22], acts: [{ frames: "jelly", time: 0.6 }] },
+};
+
+export const OpenTelemetryIcon: Dance = {
+  mark: { at: [12, 22], acts: [{ frames: "jelly", time: 0.6 }] },
+};
+
+export const PythonIcon: Dance = {
+  blue: { at: [12, 22], acts: [{ frames: "jelly", time: 0.6 }] },
+  yellow: { at: [12, 22], acts: [{ frames: "jelly", time: 0.6, delay: 0.08 }] },
+};
+
 export const SlackIcon: Dance = {
   "bit-1": { at: [7, 7], acts: [{ frames: "boing", time: 0.5 }] },
   "bit-2": { at: [17, 7], acts: [{ frames: "boing", time: 0.5, delay: 0.07 }] },
@@ -34,6 +55,10 @@ export const SlackIcon: Dance = {
 
 export const TelegramIcon: Dance = {
   plane: { acts: [{ frames: "lunge-ne", time: 0.55 }] },
+};
+
+export const TypeScriptIcon: Dance = {
+  mark: { at: [12, 22], acts: [{ frames: "jelly", time: 0.6 }] },
 };
 
 export const WindowsIcon: Dance = {

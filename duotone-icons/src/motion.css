@@ -777,6 +777,12 @@
 
     .duotone-github__mark,
     .duotone-apple-logo__body,
+    .duotone-node-js__mark,
+    .duotone-bun__mark,
+    .duotone-python__blue,
+    .duotone-typescript__mark,
+    .duotone-javascript__mark,
+    .duotone-opentelemetry__mark,
     .duotone-folder-plus__flap,
     .duotone-folder-search__flap,
     .duotone-folder-share__flap,
@@ -855,6 +861,11 @@
     .duotone-apple-logo__leaf {
       transform-origin: 12.4px 5.2px;
       --duotone-play: duotone-swell 0.55s ease-in-out;
+    }
+
+    .duotone-python__yellow {
+      transform-origin: 12px 22px;
+      --duotone-play: duotone-jelly 0.6s ease-in-out 0.08s;
     }
 
     .duotone-calendar-blank__mark {

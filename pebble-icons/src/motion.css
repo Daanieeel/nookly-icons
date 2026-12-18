@@ -777,6 +777,12 @@
 
     .pebble-github__mark,
     .pebble-apple-logo__body,
+    .pebble-node-js__mark,
+    .pebble-bun__mark,
+    .pebble-python__blue,
+    .pebble-typescript__mark,
+    .pebble-javascript__mark,
+    .pebble-opentelemetry__mark,
     .pebble-folder-plus__flap,
     .pebble-folder-search__flap,
     .pebble-folder-share__flap,
@@ -855,6 +861,11 @@
     .pebble-apple-logo__leaf {
       transform-origin: 12.4px 5.2px;
       --pebble-play: pebble-swell 0.55s ease-in-out;
+    }
+
+    .pebble-python__yellow {
+      transform-origin: 12px 22px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.08s;
     }
 
     .pebble-calendar-blank__mark {

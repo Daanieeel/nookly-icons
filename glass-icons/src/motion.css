@@ -789,6 +789,12 @@
 
     .glass-github__mark,
     .glass-apple-logo__body,
+    .glass-node-js__mark,
+    .glass-bun__mark,
+    .glass-python__blue,
+    .glass-typescript__mark,
+    .glass-javascript__mark,
+    .glass-opentelemetry__mark,
     .glass-folder-plus__flap,
     .glass-folder-search__flap,
     .glass-folder-share__flap,
@@ -867,6 +873,11 @@
     .glass-apple-logo__leaf {
       transform-origin: 12.4px 5.2px;
       --glass-play: glass-swell 0.55s ease-in-out;
+    }
+
+    .glass-python__yellow {
+      transform-origin: 12px 22px;
+      --glass-play: glass-jelly 0.6s ease-in-out 0.08s;
     }
 
     .glass-calendar-blank__mark {
