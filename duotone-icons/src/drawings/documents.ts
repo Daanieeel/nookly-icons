@@ -1,7 +1,7 @@
 /// Files, folders, notes and the other things that hold writing.
 
 import { defineDrawing } from "../drawing.ts";
-import { circle, line, moving, path, rect, sheer } from "../geometry.ts";
+import { branded, circle, line, moving, path, rect, sheer } from "../geometry.ts";
 
 export const ArchiveIcon = /* @__PURE__ */ defineDrawing({
   name: "archive",
@@ -424,6 +424,65 @@ export const InboxIcon = /* @__PURE__ */ defineDrawing({
   ],
   front: [
     path("M12 21.8C10.56 21.8 9.12 21.8 7.68 21.8C6.17 21.8 4.49 21.91 3.27 20.85C1.72 19.52 2 17.23 2 15.4C2 14.43 1.81 13.17 2.19 12.28C2.55 11.44 3.37 10.86 4.28 10.8C5.25 10.75 6.37 10.72 7.18 11.31C7.83 11.8 8.01 12.6 8.5 13.22C9.46 14.44 10.95 14.9 12.46 14.78C13.73 14.69 14.87 14.11 15.61 13.06C15.99 12.54 16.15 11.89 16.65 11.45C17.58 10.63 19.82 10.5 20.88 11.18C22.35 12.12 22 14.16 22 15.68C22 17.43 22.21 19.55 20.76 20.83C19.54 21.91 17.84 21.8 16.32 21.8C14.88 21.8 13.44 21.8 12 21.8Z"),
+  ],
+});
+
+/// A bold pair of curly braces, a JSON file. In the brand tone it is amber, a shade deeper on a
+/// light surface so it holds there.
+const JSON_COLOUR = ["#CA8A04", "#FBBF24"] as const;
+
+export const JsonIcon = /* @__PURE__ */ defineDrawing({
+  name: "json",
+  front: branded(JSON_COLOUR, [
+    ...moving("brace-l", [line("M9.9 3.2Q7.6 3.2 7.6 6.4V9.6Q7.6 11.8 3.2 12Q7.6 12.2 7.6 14.4V17.6Q7.6 20.8 9.9 20.8", 3.2)]),
+    ...moving("brace-r", [line("M14.1 3.2Q16.4 3.2 16.4 6.4V9.6Q16.4 11.8 20.8 12Q16.4 12.2 16.4 14.4V17.6Q16.4 20.8 14.1 20.8", 3.2)]),
+  ]),
+});
+
+/// A bold "Y", a YAML file. Violet in the brand tone.
+const YAML_COLOUR = ["#7C3AED", "#A78BFA"] as const;
+
+export const YamlIcon = /* @__PURE__ */ defineDrawing({
+  name: "yaml",
+  front: branded(YAML_COLOUR, [line("M5.2 4.2L12 13L18.8 4.2M12 13V20.2", 3.6)]),
+});
+
+/// A dot with two arcs growing out of it, an XML file. Orange in the brand tone.
+const XML_COLOUR = ["#EA580C", "#FB923C"] as const;
+
+export const XmlIcon = /* @__PURE__ */ defineDrawing({
+  name: "xml",
+  front: branded(XML_COLOUR, [
+    ...moving("dot", [circle(5.4, 18.6, 2.5)]),
+    ...moving("arc-1", [line("M5.4 10A8.6 8.6 0 0 1 14 18.6", 3)]),
+    ...moving("arc-2", [line("M5.4 3.4A15.2 15.2 0 0 1 20.6 18.6", 3)]),
+  ]),
+});
+
+/// A rounded square of rows of a dot and a bar, a CSV file. Teal in the brand tone.
+const CSV_COLOUR = ["#0D9488", "#2DD4BF"] as const;
+
+export const CsvIcon = /* @__PURE__ */ defineDrawing({
+  name: "csv",
+  front: branded(CSV_COLOUR, [rect(2.4, 2.4, 19.2, 19.2, 5.6)]),
+  mark: [
+    line("M7 8.2h.01M10.4 8.2h6.8M7 12h.01M10.4 12h6.8M7 15.8h.01M10.4 15.8h6.8", 2.3),
+  ],
+});
+
+/// A sticking plaster, a patch or a diff. Red in the brand tone.
+const PATCH_COLOUR = ["#DC2626", "#F87171"] as const;
+const PATCH_TURN = "rotate(-45 12 12)";
+
+export const PatchIcon = /* @__PURE__ */ defineDrawing({
+  name: "patch",
+  front: branded(PATCH_COLOUR, [rect(0.8, 7.6, 22.4, 8.8, 4.4, PATCH_TURN)]),
+  mark: [
+    line("M7.7 7.6V16.4M16.3 7.6V16.4", 1.3, PATCH_TURN),
+    circle(10.8, 10.8, 0.9, PATCH_TURN),
+    circle(13.2, 10.8, 0.9, PATCH_TURN),
+    circle(10.8, 13.2, 0.9, PATCH_TURN),
+    circle(13.2, 13.2, 0.9, PATCH_TURN),
   ],
 });
 

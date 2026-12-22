@@ -26,6 +26,7 @@ export const CopyPlusIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.CopyPlusIcon,
   dances.CopyPlusIcon,
 );
+export const CsvIcon = /* @__PURE__ */ createDuotoneIcon(drawings.CsvIcon, dances.CsvIcon);
 export const FeatherIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.FeatherIcon,
   dances.FeatherIcon,
@@ -103,6 +104,7 @@ export const FolderShareIcon = /* @__PURE__ */ createDuotoneIcon(
   dances.FolderShareIcon,
 );
 export const InboxIcon = /* @__PURE__ */ createDuotoneIcon(drawings.InboxIcon, dances.InboxIcon);
+export const JsonIcon = /* @__PURE__ */ createDuotoneIcon(drawings.JsonIcon, dances.JsonIcon);
 export const MailAlertIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.MailAlertIcon,
   dances.MailAlertIcon,
@@ -117,6 +119,7 @@ export const NotebookIcon = /* @__PURE__ */ createDuotoneIcon(
   dances.NotebookIcon,
 );
 export const PapersIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PapersIcon, dances.PapersIcon);
+export const PatchIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PatchIcon, dances.PatchIcon);
 export const PencilPlusIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.PencilPlusIcon,
   dances.PencilPlusIcon,
@@ -137,3 +140,5 @@ export const WritingIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.WritingIcon,
   dances.WritingIcon,
 );
+export const XmlIcon = /* @__PURE__ */ createDuotoneIcon(drawings.XmlIcon, dances.XmlIcon);
+export const YamlIcon = /* @__PURE__ */ createDuotoneIcon(drawings.YamlIcon, dances.YamlIcon);

@@ -42,7 +42,7 @@ function svgOf(node: React.ReactElement): SVGSVGElement {
 
 describe("the set", () => {
   it("has the drawings it advertises", () => {
-    expect(ICONS).toHaveLength(361);
+    expect(ICONS).toHaveLength(366);
     expect(ICONS.map(([name]) => name)).toEqual(expect.arrayContaining(["HomeIcon", "TagIcon"]));
   });
 

@@ -142,6 +142,19 @@ export const documents: Table = {
   // --- end issue-2 icons ---
   "file-text": file(draw("mark", { delay: 0.1, time: 0.55 })),
   "file-code": file(spread("mark", { at: [10.6, 15.4], delay: 0.08 })),
+  json: [lunge.left("brace-l"), lunge.right("brace-r")],
+  yaml: [jelly("front", { at: [12, 20] })],
+  xml: cascade(
+    pop,
+    [
+      ["dot", [5.4, 18.6]],
+      ["arc-1", [5.4, 18.6]],
+      ["arc-2", [5.4, 18.6]],
+    ],
+    { step: 0.09 },
+  ),
+  csv: [jelly("front", { at: [12, 22] })],
+  patch: [shake("front", { at: [12, 12] })],
   "file-download": file(fall("mark", { at: [10.6, 15], delay: 0.08 })),
   "file-upload": file(rise("mark", { at: [10.6, 15], delay: 0.08 })),
   "file-export": file(lunge.right("mark", { delay: 0.08 })),

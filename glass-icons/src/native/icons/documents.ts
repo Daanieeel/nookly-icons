@@ -26,6 +26,7 @@ export const CopyPlusIcon = /* @__PURE__ */ createGlassIcon(
   drawings.CopyPlusIcon,
   dances.CopyPlusIcon,
 );
+export const CsvIcon = /* @__PURE__ */ createGlassIcon(drawings.CsvIcon, dances.CsvIcon);
 export const FeatherIcon = /* @__PURE__ */ createGlassIcon(
   drawings.FeatherIcon,
   dances.FeatherIcon,
@@ -99,6 +100,7 @@ export const FolderShareIcon = /* @__PURE__ */ createGlassIcon(
   dances.FolderShareIcon,
 );
 export const InboxIcon = /* @__PURE__ */ createGlassIcon(drawings.InboxIcon, dances.InboxIcon);
+export const JsonIcon = /* @__PURE__ */ createGlassIcon(drawings.JsonIcon, dances.JsonIcon);
 export const MailAlertIcon = /* @__PURE__ */ createGlassIcon(
   drawings.MailAlertIcon,
   dances.MailAlertIcon,
@@ -113,6 +115,7 @@ export const NotebookIcon = /* @__PURE__ */ createGlassIcon(
   dances.NotebookIcon,
 );
 export const PapersIcon = /* @__PURE__ */ createGlassIcon(drawings.PapersIcon, dances.PapersIcon);
+export const PatchIcon = /* @__PURE__ */ createGlassIcon(drawings.PatchIcon, dances.PatchIcon);
 export const PencilPlusIcon = /* @__PURE__ */ createGlassIcon(
   drawings.PencilPlusIcon,
   dances.PencilPlusIcon,
@@ -133,3 +136,5 @@ export const WritingIcon = /* @__PURE__ */ createGlassIcon(
   drawings.WritingIcon,
   dances.WritingIcon,
 );
+export const XmlIcon = /* @__PURE__ */ createGlassIcon(drawings.XmlIcon, dances.XmlIcon);
+export const YamlIcon = /* @__PURE__ */ createGlassIcon(drawings.YamlIcon, dances.YamlIcon);

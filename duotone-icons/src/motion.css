@@ -502,6 +502,7 @@
     .duotone-arrow-bar-to-left__front,
     .duotone-arrow-autofit-width__left,
     .duotone-chevron-left__front,
+    .duotone-json__brace-l,
     .duotone-venn__b {
       --duotone-play: duotone-lunge-left 0.55s ease-in-out;
     }
@@ -516,6 +517,7 @@
     .duotone-play__front,
     .duotone-logout__front,
     .duotone-list-end__out,
+    .duotone-json__brace-r,
     .duotone-venn__a {
       --duotone-play: duotone-lunge-right 0.55s ease-in-out;
     }
@@ -783,6 +785,7 @@
     .duotone-typescript__mark,
     .duotone-javascript__mark,
     .duotone-opentelemetry__mark,
+    .duotone-csv__front,
     .duotone-folder-plus__flap,
     .duotone-folder-search__flap,
     .duotone-folder-share__flap,
@@ -812,7 +815,8 @@
       --duotone-play: duotone-boing 0.5s ease-in-out 0.21s;
     }
 
-    .duotone-discord__head {
+    .duotone-discord__head,
+    .duotone-yaml__front {
       transform-origin: 12px 20px;
       --duotone-play: duotone-jelly 0.6s ease-in-out;
     }
@@ -1267,6 +1271,29 @@
     .duotone-file-code__mark {
       transform-origin: 10.6px 15.4px;
       --duotone-play: duotone-spread 0.55s ease-in-out 0.08s;
+    }
+
+    .duotone-xml__dot {
+      transform-origin: 5.4px 18.6px;
+      --duotone-play: duotone-pop 0.5s ease-in-out;
+    }
+
+    .duotone-xml__arc-1 {
+      transform-origin: 5.4px 18.6px;
+      --duotone-play: duotone-pop 0.5s ease-in-out 0.09s;
+    }
+
+    .duotone-xml__arc-2 {
+      transform-origin: 5.4px 18.6px;
+      --duotone-play: duotone-pop 0.5s ease-in-out 0.18s;
+    }
+
+    .duotone-patch__front,
+    .duotone-pencil-ruler__ruler,
+    .duotone-wrench__front,
+    .duotone-eye-off__front {
+      transform-origin: 12px 12px;
+      --duotone-play: duotone-shake 0.6s ease-in-out;
     }
 
     .duotone-file-download__mark {
@@ -1926,13 +1953,6 @@
     .duotone-pencil-ruler__pencil {
       transform-origin: 4px 20px;
       --duotone-play: duotone-scribble 0.75s ease-in-out;
-    }
-
-    .duotone-pencil-ruler__ruler,
-    .duotone-wrench__front,
-    .duotone-eye-off__front {
-      transform-origin: 12px 12px;
-      --duotone-play: duotone-shake 0.6s ease-in-out;
     }
 
     .duotone-bug__legs {

@@ -42,6 +42,10 @@ export const CopyPlusIcon: Dance = {
   mark: { at: [8.8, 15.2], acts: [{ frames: "spin", time: 0.55 }] },
 };
 
+export const CsvIcon: Dance = {
+  front: { at: [12, 22], acts: [{ frames: "jelly", time: 0.6 }] },
+};
+
 export const FeatherIcon: Dance = {
   quill: { at: [12, 12], acts: [{ frames: "drift", time: 1.1 }] },
 };
@@ -152,6 +156,11 @@ export const InboxIcon: Dance = {
   front: { at: [12, 21.8], acts: [{ frames: "jelly", time: 0.6, delay: 0.2 }] },
 };
 
+export const JsonIcon: Dance = {
+  "brace-l": { acts: [{ frames: "lunge-left", time: 0.55 }] },
+  "brace-r": { acts: [{ frames: "lunge-right", time: 0.55 }] },
+};
+
 export const MailAlertIcon: Dance = {
   front: { at: [12, 19.8], acts: [{ frames: "jelly", time: 0.6 }] },
   mark: { at: [12, 9], acts: [{ frames: "envelope", time: 0.65, delay: 0.08 }] },
@@ -176,6 +185,10 @@ export const PapersIcon: Dance = {
   "sheet-right": { at: [12, 18], acts: [{ frames: "swing-right", time: 0.6 }] },
   front: { at: [12, 22.6], acts: [{ frames: "jelly", time: 0.6 }] },
   mark: { at: [12, 22.6], acts: [{ frames: "jelly", time: 0.6 }] },
+};
+
+export const PatchIcon: Dance = {
+  front: { at: [12, 12], acts: [{ frames: "shake", time: 0.6 }] },
 };
 
 export const PencilPlusIcon: Dance = {
@@ -204,4 +217,14 @@ export const WritingIcon: Dance = {
   front: { at: [10, 21.2], acts: [{ frames: "scribble", time: 0.75 }] },
   mark: { at: [10, 21.2], acts: [{ frames: "scribble", time: 0.75 }] },
   back: { at: [8.8, 20.6], acts: [{ frames: "jelly", time: 0.6, delay: 0.2 }] },
+};
+
+export const XmlIcon: Dance = {
+  dot: { at: [5.4, 18.6], acts: [{ frames: "pop", time: 0.5 }] },
+  "arc-1": { at: [5.4, 18.6], acts: [{ frames: "pop", time: 0.5, delay: 0.09 }] },
+  "arc-2": { at: [5.4, 18.6], acts: [{ frames: "pop", time: 0.5, delay: 0.18 }] },
+};
+
+export const YamlIcon: Dance = {
+  front: { at: [12, 20], acts: [{ frames: "jelly", time: 0.6 }] },
 };

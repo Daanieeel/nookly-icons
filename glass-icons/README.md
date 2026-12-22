@@ -43,7 +43,7 @@ Every other SVG attribute is passed to the `<svg>`. `GlassIconProvider` sets `th
 `WindowsIcon`, `LinuxIcon` and `AppleLogoIcon` are the logos of the three systems an app runs on.
 With `tone="brand"` every part of the logo is glass in its own brand colour: Windows in its four
 colours, Linux in black, white and yellow, and Apple's mark, which has no colour, in black on a
-light surface and white on a dark one (`theme`). Every other icon stays grey. A `color` that is
+light surface and white on a dark one (`theme`). `JsonIcon`, `YamlIcon`, `XmlIcon`, `CsvIcon` and `PatchIcon` are file types: with `tone="brand"` each takes the colour of its type, amber, violet, orange, teal and red (a shade deeper on a light surface). Every other icon stays grey. A `color` that is
 asked for wins over the brand colours.
 
 ```tsx
@@ -206,7 +206,7 @@ import { CalendarIcon } from "@nookly/glass-icons/native";
 `CloudDownloadIcon`, `CloudIcon`, `CloudOffIcon`, `CloudStormIcon`, `CloudUpIcon`, `CloudXIcon`,
 `CodeIcon`, `CoffeeIcon`, `ColumnInsertLeftIcon`, `ColumnInsertRightIcon`, `ColumnRemoveIcon`,
 `ColumnsIcon`, `CommandIcon`, `ConfettiIcon`, `CopyIcon`, `CopyPlusIcon`, `CreditCardIcon`,
-`DashboardIcon`, `DatabaseIcon`, `DatabaseZapIcon`, `DesktopAlertIcon`, `DesktopIcon`,
+`CsvIcon`, `DashboardIcon`, `DatabaseIcon`, `DatabaseZapIcon`, `DesktopAlertIcon`, `DesktopIcon`,
 `DevicesIcon`, `DiceIcon`, `DiscordIcon`, `DotIcon`, `DotsIcon`, `DotsVerticalIcon`, `DownloadIcon`,
 `DrumstickIcon`, `EqualIcon`, `EraserIcon`, `ExternalLinkIcon`, `EyeIcon`, `EyeOffIcon`,
 `FeatherIcon`, `FileCodeIcon`, `FileDocxIcon`, `FileDownloadIcon`, `FileExportIcon`, `FileIcon`,
@@ -219,7 +219,7 @@ import { CalendarIcon } from "@nookly/glass-icons/native";
 `GithubIcon`, `GraduationCapIcon`, `GridIcon`, `GridPlusIcon`, `GripHorizontalIcon`,
 `GripVerticalIcon`, `Heading1Icon`, `Heading2Icon`, `Heading3Icon`, `Heading4Icon`, `Heading5Icon`,
 `Heading6Icon`, `HeadingIcon`, `HeartIcon`, `HierarchyIcon`, `HighlighterIcon`, `HistoryIcon`,
-`HomeIcon`, `HourglassIcon`, `InboxIcon`, `ItalicIcon`, `JavaScriptIcon`, `KanbanIcon`,
+`HomeIcon`, `HourglassIcon`, `InboxIcon`, `ItalicIcon`, `JavaScriptIcon`, `JsonIcon`, `KanbanIcon`,
 `KeyboardIcon`, `KeyIcon`, `LaptopIcon`, `LaptopOffIcon`, `LeafIcon`, `LetterCaseIcon`,
 `LineChartIcon`, `LinkIcon`, `LinkPlusIcon`, `LinuxIcon`, `ListChecksIcon`, `ListDetailsIcon`,
 `ListEndIcon`, `ListIcon`, `ListNumbersIcon`, `LoaderIcon`, `LockIcon`, `LockOpenIcon`,
@@ -227,7 +227,7 @@ import { CalendarIcon } from "@nookly/glass-icons/native";
 `MathSymbolsIcon`, `MaximizeIcon`, `MegaphoneIcon`, `MenuIcon`, `MessagesIcon`, `MinusIcon`,
 `MobileIcon`, `MoonIcon`, `MovieIcon`, `MusicIcon`, `NodeJsIcon`, `NotebookIcon`, `NoteIcon`,
 `NumberIcon`, `OctagonAlertIcon`, `OpenTelemetryIcon`, `PaletteIcon`, `PaperclipIcon`,
-`PaperPlaneIcon`, `PapersIcon`, `PauseIcon`, `PawIcon`, `PencilIcon`, `PencilPlusIcon`,
+`PaperPlaneIcon`, `PapersIcon`, `PatchIcon`, `PauseIcon`, `PawIcon`, `PencilIcon`, `PencilPlusIcon`,
 `PencilRulerIcon`, `PepperIcon`, `PercentIcon`, `PhotoIcon`, `PigIcon`, `PinIcon`, `PinOffIcon`,
 `PinOutlineIcon`, `PlaneIcon`, `PlantIcon`, `PlayIcon`, `PlugIcon`, `PlusIcon`, `PotIcon`,
 `PresentationIcon`, `ProgressIcon`, `PuzzleIcon`, `PythonIcon`, `QueueIcon`, `QuoteIcon`,
@@ -247,7 +247,8 @@ import { CalendarIcon } from "@nookly/glass-icons/native";
 `TrashIcon`, `TrashXIcon`, `TrendingDownIcon`, `TrendingUpIcon`, `TrophyIcon`, `TypeScriptIcon`,
 `UnlinkIcon`, `UnplugIcon`, `UploadIcon`, `UserCircleIcon`, `UserIcon`, `UserMinusIcon`,
 `UsersIcon`, `VennIcon`, `WandIcon`, `WarningIcon`, `WebhookIcon`, `WifiIcon`, `WifiOffIcon`,
-`WindowsIcon`, `WorldIcon`, `WrenchIcon`, `WritingIcon`, `ZoomInIcon`, `ZoomOutIcon`.
+`WindowsIcon`, `WorldIcon`, `WrenchIcon`, `WritingIcon`, `XmlIcon`, `YamlIcon`, `ZoomInIcon`,
+`ZoomOutIcon`.
 
 ## Publishing
 

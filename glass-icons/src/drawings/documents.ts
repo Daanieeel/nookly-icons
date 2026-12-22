@@ -221,6 +221,83 @@ const ENVELOPE = drawn("mail", BLUE, {
 });
 
 export const MailIcon = /* @__PURE__ */ defineDrawing(ENVELOPE);
+/// A bold pair of curly braces, a JSON file. In the brand tone it is amber, a shade deeper on a
+/// light surface so it holds there.
+const JSON_COLOUR = ["#CA8A04", "#FBBF24"] as const;
+const JSON_BRACES: Part[] = [
+  ...moving("brace-l", [line("M9.9 3.2Q7.6 3.2 7.6 6.4V9.6Q7.6 11.8 3.2 12Q7.6 12.2 7.6 14.4V17.6Q7.6 20.8 9.9 20.8", 3.2)]),
+  ...moving("brace-r", [line("M14.1 3.2Q16.4 3.2 16.4 6.4V9.6Q16.4 11.8 20.8 12Q16.4 12.2 16.4 14.4V17.6Q16.4 20.8 14.1 20.8", 3.2)]),
+];
+
+export const JsonIcon = /* @__PURE__ */ defineDrawing(
+  drawn("json", YELLOW, {
+    front: JSON_BRACES,
+    brand: [{ color: JSON_COLOUR, strength: 0.12, front: JSON_BRACES }],
+  }),
+);
+
+/// A bold "Y", a YAML file. Violet in the brand tone.
+const YAML_COLOUR = ["#7C3AED", "#A78BFA"] as const;
+const YAML_Y: Part[] = [line("M5.2 4.2L12 13L18.8 4.2M12 13V20.2", 3.6)];
+
+export const YamlIcon = /* @__PURE__ */ defineDrawing(
+  drawn("yaml", GRAPE, {
+    front: YAML_Y,
+    brand: [{ color: YAML_COLOUR, strength: 0.12, front: YAML_Y }],
+  }),
+);
+
+/// A dot with two arcs growing out of it, an XML file. Orange in the brand tone.
+const XML_COLOUR = ["#EA580C", "#FB923C"] as const;
+const XML_PARTS: Part[] = [
+  ...moving("dot", [circle(5.4, 18.6, 2.5)]),
+  ...moving("arc-1", [line("M5.4 10A8.6 8.6 0 0 1 14 18.6", 3)]),
+  ...moving("arc-2", [line("M5.4 3.4A15.2 15.2 0 0 1 20.6 18.6", 3)]),
+];
+
+export const XmlIcon = /* @__PURE__ */ defineDrawing(
+  drawn("xml", ORANGE, {
+    front: XML_PARTS,
+    brand: [{ color: XML_COLOUR, strength: 0.12, front: XML_PARTS }],
+  }),
+);
+
+/// A rounded square of rows of a dot and a bar, a CSV file. Teal in the brand tone.
+const CSV_COLOUR = ["#0D9488", "#2DD4BF"] as const;
+const CSV_SQUARE: Part[] = [rect(2.4, 2.4, 19.2, 19.2, 5.6)];
+const CSV_ROWS: Part[] = [
+  line("M7 8.2h.01M10.4 8.2h6.8M7 12h.01M10.4 12h6.8M7 15.8h.01M10.4 15.8h6.8", 2.3),
+];
+
+export const CsvIcon = /* @__PURE__ */ defineDrawing(
+  drawn("csv", TEAL, {
+    front: CSV_SQUARE,
+    mark: CSV_ROWS,
+    shine: [path("M4.6 8C4.8 6 6 4.8 8 4.6")],
+    brand: [{ color: CSV_COLOUR, strength: 0.12, front: CSV_SQUARE, mark: CSV_ROWS }],
+  }),
+);
+
+/// A sticking plaster, a patch or a diff. Red in the brand tone.
+const PATCH_COLOUR = ["#DC2626", "#F87171"] as const;
+const PATCH_TURN = "rotate(-45 12 12)";
+const PATCH_BODY: Part[] = [rect(0.8, 7.6, 22.4, 8.8, 4.4, PATCH_TURN)];
+const PATCH_MARKS: Part[] = turned(PATCH_TURN, [
+  line("M7.7 7.6V16.4M16.3 7.6V16.4", 1.3),
+  circle(10.8, 10.8, 0.9),
+  circle(13.2, 10.8, 0.9),
+  circle(10.8, 13.2, 0.9),
+  circle(13.2, 13.2, 0.9),
+]);
+
+export const PatchIcon = /* @__PURE__ */ defineDrawing(
+  drawn("patch", BERRY, {
+    front: PATCH_BODY,
+    mark: PATCH_MARKS,
+    brand: [{ color: PATCH_COLOUR, strength: 0.12, front: PATCH_BODY, mark: PATCH_MARKS }],
+  }),
+);
+
 export const MailAlertIcon = /* @__PURE__ */ defineDrawing(
   badged("mail-alert", { ...ENVELOPE, hue: BERRY }, EXCLAMATION),
 );

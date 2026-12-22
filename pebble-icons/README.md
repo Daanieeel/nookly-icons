@@ -37,7 +37,7 @@ Every other SVG attribute is passed to the `<svg>`.
 With `tone="brand"` they are painted in the colours of their brand: Windows in its four colours,
 Linux in black, white and yellow. Tux is black, which vanishes on a dark surface, so say
 `theme="dark"` there and he is charcoal. Apple's mark has no colour of its own, so it stays the
-colour of the text. Every other icon ignores `tone`.
+colour of the text. `JsonIcon`, `YamlIcon`, `XmlIcon`, `CsvIcon` and `PatchIcon` are file types: with `tone="brand"` each takes the colour of its type, amber, violet, orange, teal and red (a shade deeper on a light surface). Every other icon ignores `tone`.
 
 ```tsx
 <WindowsIcon size={32} tone="brand" />
@@ -178,7 +178,7 @@ import { TrashIcon } from "@nookly/pebble-icons/native";
 
 ## Icons
 
-361 icons, from `AlarmClockIcon` to `ZoomOutIcon`. They are exported from the package, and
+366 icons, from `AlarmClockIcon` to `ZoomOutIcon`. They are exported from the package, and
 by family from `@nookly/pebble-icons/icons/<family>` (`arrows`, `brands`, `calendar`, `core`,
 `devices`, `documents`, `editor`, `interface`, `symbols` and `world`), so a bundler that does not
 shake trees can take only a family.
@@ -203,7 +203,7 @@ shake trees can take only a family.
 `CloudDownloadIcon`, `CloudIcon`, `CloudOffIcon`, `CloudStormIcon`, `CloudUpIcon`, `CloudXIcon`,
 `CodeIcon`, `CoffeeIcon`, `ColumnInsertLeftIcon`, `ColumnInsertRightIcon`, `ColumnRemoveIcon`,
 `ColumnsIcon`, `CommandIcon`, `ConfettiIcon`, `CopyIcon`, `CopyPlusIcon`, `CreditCardIcon`,
-`DashboardIcon`, `DatabaseIcon`, `DatabaseZapIcon`, `DesktopAlertIcon`, `DesktopIcon`,
+`CsvIcon`, `DashboardIcon`, `DatabaseIcon`, `DatabaseZapIcon`, `DesktopAlertIcon`, `DesktopIcon`,
 `DevicesIcon`, `DiceIcon`, `DiscordIcon`, `DotIcon`, `DotsIcon`, `DotsVerticalIcon`, `DownloadIcon`,
 `DrumstickIcon`, `EqualIcon`, `EraserIcon`, `ExternalLinkIcon`, `EyeIcon`, `EyeOffIcon`,
 `FeatherIcon`, `FileCodeIcon`, `FileDocxIcon`, `FileDownloadIcon`, `FileExportIcon`, `FileIcon`,
@@ -216,7 +216,7 @@ shake trees can take only a family.
 `GithubIcon`, `GraduationCapIcon`, `GridIcon`, `GridPlusIcon`, `GripHorizontalIcon`,
 `GripVerticalIcon`, `Heading1Icon`, `Heading2Icon`, `Heading3Icon`, `Heading4Icon`, `Heading5Icon`,
 `Heading6Icon`, `HeadingIcon`, `HeartIcon`, `HierarchyIcon`, `HighlighterIcon`, `HistoryIcon`,
-`HomeIcon`, `HourglassIcon`, `InboxIcon`, `ItalicIcon`, `JavaScriptIcon`, `KanbanIcon`,
+`HomeIcon`, `HourglassIcon`, `InboxIcon`, `ItalicIcon`, `JavaScriptIcon`, `JsonIcon`, `KanbanIcon`,
 `KeyboardIcon`, `KeyIcon`, `LaptopIcon`, `LaptopOffIcon`, `LeafIcon`, `LetterCaseIcon`,
 `LineChartIcon`, `LinkIcon`, `LinkPlusIcon`, `LinuxIcon`, `ListChecksIcon`, `ListDetailsIcon`,
 `ListEndIcon`, `ListIcon`, `ListNumbersIcon`, `LoaderIcon`, `LockIcon`, `LockOpenIcon`,
@@ -224,7 +224,7 @@ shake trees can take only a family.
 `MathSymbolsIcon`, `MaximizeIcon`, `MegaphoneIcon`, `MenuIcon`, `MessagesIcon`, `MinusIcon`,
 `MobileIcon`, `MoonIcon`, `MovieIcon`, `MusicIcon`, `NodeJsIcon`, `NotebookIcon`, `NoteIcon`,
 `NumberIcon`, `OctagonAlertIcon`, `OpenTelemetryIcon`, `PaletteIcon`, `PaperclipIcon`,
-`PaperPlaneIcon`, `PapersIcon`, `PauseIcon`, `PawIcon`, `PencilIcon`, `PencilPlusIcon`,
+`PaperPlaneIcon`, `PapersIcon`, `PatchIcon`, `PauseIcon`, `PawIcon`, `PencilIcon`, `PencilPlusIcon`,
 `PencilRulerIcon`, `PepperIcon`, `PercentIcon`, `PhotoIcon`, `PigIcon`, `PinIcon`, `PinOffIcon`,
 `PinOutlineIcon`, `PlaneIcon`, `PlantIcon`, `PlayIcon`, `PlugIcon`, `PlusIcon`, `PotIcon`,
 `PresentationIcon`, `ProgressIcon`, `PuzzleIcon`, `PythonIcon`, `QueueIcon`, `QuoteIcon`,
@@ -244,7 +244,8 @@ shake trees can take only a family.
 `TrashIcon`, `TrashXIcon`, `TrendingDownIcon`, `TrendingUpIcon`, `TrophyIcon`, `TypeScriptIcon`,
 `UnlinkIcon`, `UnplugIcon`, `UploadIcon`, `UserCircleIcon`, `UserIcon`, `UserMinusIcon`,
 `UsersIcon`, `VennIcon`, `WandIcon`, `WarningIcon`, `WebhookIcon`, `WifiIcon`, `WifiOffIcon`,
-`WindowsIcon`, `WorldIcon`, `WrenchIcon`, `WritingIcon`, `ZoomInIcon`, `ZoomOutIcon`.
+`WindowsIcon`, `WorldIcon`, `WrenchIcon`, `WritingIcon`, `XmlIcon`, `YamlIcon`, `ZoomInIcon`,
+`ZoomOutIcon`.
 
 ## Trademarks
 
