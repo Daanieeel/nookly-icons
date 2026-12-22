@@ -4,6 +4,7 @@ import * as drawings from "../drawings/documents.ts";
 import { createPebbleIcon } from "../icon.tsx";
 
 export const ArchiveIcon = /* @__PURE__ */ createPebbleIcon(drawings.ArchiveIcon);
+export const AudioIcon = /* @__PURE__ */ createPebbleIcon(drawings.AudioIcon);
 export const BookmarkPlusIcon = /* @__PURE__ */ createPebbleIcon(drawings.BookmarkPlusIcon);
 export const BoxIcon = /* @__PURE__ */ createPebbleIcon(drawings.BoxIcon);
 export const ClipboardIcon = /* @__PURE__ */ createPebbleIcon(drawings.ClipboardIcon);
@@ -32,6 +33,7 @@ export const FolderSearchIcon = /* @__PURE__ */ createPebbleIcon(drawings.Folder
 export const FolderShareIcon = /* @__PURE__ */ createPebbleIcon(drawings.FolderShareIcon);
 export const InboxIcon = /* @__PURE__ */ createPebbleIcon(drawings.InboxIcon);
 export const JsonIcon = /* @__PURE__ */ createPebbleIcon(drawings.JsonIcon);
+export const LicenseIcon = /* @__PURE__ */ createPebbleIcon(drawings.LicenseIcon);
 export const MailAlertIcon = /* @__PURE__ */ createPebbleIcon(drawings.MailAlertIcon);
 export const MailIcon = /* @__PURE__ */ createPebbleIcon(drawings.MailIcon);
 export const MarkdownIcon = /* @__PURE__ */ createPebbleIcon(drawings.MarkdownIcon);
@@ -42,6 +44,7 @@ export const PencilPlusIcon = /* @__PURE__ */ createPebbleIcon(drawings.PencilPl
 export const SheetStackIcon = /* @__PURE__ */ createPebbleIcon(drawings.SheetStackIcon);
 export const SquareCheckIcon = /* @__PURE__ */ createPebbleIcon(drawings.SquareCheckIcon);
 export const StickyNoteIcon = /* @__PURE__ */ createPebbleIcon(drawings.StickyNoteIcon);
+export const TextIcon = /* @__PURE__ */ createPebbleIcon(drawings.TextIcon);
 export const WritingIcon = /* @__PURE__ */ createPebbleIcon(drawings.WritingIcon);
 export const XmlIcon = /* @__PURE__ */ createPebbleIcon(drawings.XmlIcon);
 export const YamlIcon = /* @__PURE__ */ createPebbleIcon(drawings.YamlIcon);

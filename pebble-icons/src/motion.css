@@ -638,6 +638,7 @@
     .pebble-arrows-minimize__sw,
     .pebble-external-link__front,
     .pebble-telegram__plane,
+    .pebble-swift__mark,
     .pebble-unplug__socket,
     .pebble-copy-plus__back,
     .pebble-paper-plane__plane,
@@ -785,6 +786,16 @@
     .pebble-typescript__mark,
     .pebble-javascript__mark,
     .pebble-opentelemetry__mark,
+    .pebble-go__mark,
+    .pebble-rust__mark,
+    .pebble-dot-net__mark,
+    .pebble-deno__mark,
+    .pebble-docker__mark,
+    .pebble-kubernetes__mark,
+    .pebble-java__cup,
+    .pebble-c__mark,
+    .pebble-cplusplus__mark,
+    .pebble-kotlin__mark,
     .pebble-csv__front,
     .pebble-folder-plus__flap,
     .pebble-folder-search__flap,
@@ -816,6 +827,7 @@
     }
 
     .pebble-discord__head,
+    .pebble-npm__mark,
     .pebble-yaml__front {
       transform-origin: 12px 20px;
       --pebble-play: pebble-jelly 0.6s ease-in-out;
@@ -869,6 +881,46 @@
 
     .pebble-python__yellow {
       transform-origin: 12px 22px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.08s;
+    }
+
+    .pebble-java__steam {
+      transform-origin: 12px 9px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out 0.08s;
+    }
+
+    .pebble-ruby__mark,
+    .pebble-license__front {
+      transform-origin: 12px 12px;
+      --pebble-play: pebble-swell 0.55s ease-in-out;
+    }
+
+    .pebble-php__mark {
+      transform-origin: 12px 12px;
+      --pebble-play: pebble-boing 0.5s ease-in-out;
+    }
+
+    .pebble-git__mark,
+    .pebble-patch__front,
+    .pebble-pencil-ruler__ruler,
+    .pebble-wrench__front,
+    .pebble-eye-off__front {
+      transform-origin: 12px 12px;
+      --pebble-play: pebble-shake 0.6s ease-in-out;
+    }
+
+    .pebble-react__mark {
+      transform-origin: 12px 12px;
+      --pebble-play: pebble-whirl 0.75s ease-in-out;
+    }
+
+    .pebble-csharp__c {
+      transform-origin: 8px 12px;
+      --pebble-play: pebble-jelly 0.6s ease-in-out;
+    }
+
+    .pebble-csharp__hash {
+      transform-origin: 19px 12px;
       --pebble-play: pebble-jelly 0.6s ease-in-out 0.08s;
     }
 
@@ -1273,6 +1325,46 @@
       --pebble-play: pebble-spread 0.55s ease-in-out 0.08s;
     }
 
+    .pebble-audio__bar-1 {
+      transform-origin: 3.6px 12px;
+      --pebble-play: pebble-stretch-y 0.55s ease-in-out;
+    }
+
+    .pebble-audio__bar-2 {
+      transform-origin: 7.8px 12px;
+      --pebble-play: pebble-stretch-y 0.55s ease-in-out 0.07s;
+    }
+
+    .pebble-audio__bar-3 {
+      transform-origin: 12px 12px;
+      --pebble-play: pebble-stretch-y 0.55s ease-in-out 0.14s;
+    }
+
+    .pebble-audio__bar-4 {
+      transform-origin: 16.2px 12px;
+      --pebble-play: pebble-stretch-y 0.55s ease-in-out 0.21s;
+    }
+
+    .pebble-audio__bar-5 {
+      transform-origin: 20.4px 12px;
+      --pebble-play: pebble-stretch-y 0.55s ease-in-out 0.28s;
+    }
+
+    .pebble-text__line-1 {
+      transform-origin: 3.6px 5.8px;
+      --pebble-play: pebble-stretch-x 0.55s ease-in-out;
+    }
+
+    .pebble-text__line-2 {
+      transform-origin: 3.6px 12px;
+      --pebble-play: pebble-stretch-x 0.55s ease-in-out 0.08s;
+    }
+
+    .pebble-text__line-3 {
+      transform-origin: 3.6px 18.2px;
+      --pebble-play: pebble-stretch-x 0.55s ease-in-out 0.16s;
+    }
+
     .pebble-xml__dot {
       transform-origin: 5.4px 18.6px;
       --pebble-play: pebble-pop 0.5s ease-in-out;
@@ -1286,14 +1378,6 @@
     .pebble-xml__arc-2 {
       transform-origin: 5.4px 18.6px;
       --pebble-play: pebble-pop 0.5s ease-in-out 0.18s;
-    }
-
-    .pebble-patch__front,
-    .pebble-pencil-ruler__ruler,
-    .pebble-wrench__front,
-    .pebble-eye-off__front {
-      transform-origin: 12px 12px;
-      --pebble-play: pebble-shake 0.6s ease-in-out;
     }
 
     .pebble-file-download__mark {
@@ -3431,6 +3515,27 @@
   }
 }
 
+@keyframes pebble-shake {
+  0% {
+    transform: rotate(0);
+  }
+  15% {
+    transform: rotate(calc(var(--pebble-spring) * -13deg));
+  }
+  35% {
+    transform: rotate(calc(var(--pebble-spring) * 11deg));
+  }
+  55% {
+    transform: rotate(calc(var(--pebble-spring) * -8deg));
+  }
+  75% {
+    transform: rotate(calc(var(--pebble-spring) * 4deg));
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
 @keyframes pebble-scan {
   0% {
     transform: translate(0, 0) rotate(0) scale(1, 1);
@@ -4270,27 +4375,6 @@
   }
 }
 
-@keyframes pebble-shake {
-  0% {
-    transform: rotate(0);
-  }
-  15% {
-    transform: rotate(calc(var(--pebble-spring) * -13deg));
-  }
-  35% {
-    transform: rotate(calc(var(--pebble-spring) * 11deg));
-  }
-  55% {
-    transform: rotate(calc(var(--pebble-spring) * -8deg));
-  }
-  75% {
-    transform: rotate(calc(var(--pebble-spring) * 4deg));
-  }
-  100% {
-    transform: rotate(0);
-  }
-}
-
 @keyframes pebble-flash {
   0% {
     opacity: 1;
@@ -4644,6 +4728,27 @@
   }
   82% {
     transform: scale(calc(1 + var(--pebble-spring) * -0.05), 1);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes pebble-stretch-y {
+  0% {
+    transform: scale(1, 1);
+  }
+  25% {
+    transform: scale(
+      calc(1 + var(--pebble-spring) * 0.12),
+      max(0.1, 1 + var(--pebble-spring) * -0.3)
+    );
+  }
+  58% {
+    transform: scale(calc(1 + var(--pebble-spring) * -0.14), calc(1 + var(--pebble-spring) * 0.22));
+  }
+  80% {
+    transform: scale(calc(1 + var(--pebble-spring) * 0.04), calc(1 + var(--pebble-spring) * -0.05));
   }
   100% {
     transform: scale(1, 1);
@@ -5015,27 +5120,6 @@
   }
   100% {
     transform: rotate(0) scale(1, 1);
-  }
-}
-
-@keyframes pebble-stretch-y {
-  0% {
-    transform: scale(1, 1);
-  }
-  25% {
-    transform: scale(
-      calc(1 + var(--pebble-spring) * 0.12),
-      max(0.1, 1 + var(--pebble-spring) * -0.3)
-    );
-  }
-  58% {
-    transform: scale(calc(1 + var(--pebble-spring) * -0.14), calc(1 + var(--pebble-spring) * 0.22));
-  }
-  80% {
-    transform: scale(calc(1 + var(--pebble-spring) * 0.04), calc(1 + var(--pebble-spring) * -0.05));
-  }
-  100% {
-    transform: scale(1, 1);
   }
 }
 

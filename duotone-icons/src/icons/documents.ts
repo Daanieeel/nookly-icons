@@ -4,6 +4,7 @@ import * as drawings from "../drawings/documents.ts";
 import { createDuotoneIcon } from "../icon.tsx";
 
 export const ArchiveIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ArchiveIcon);
+export const AudioIcon = /* @__PURE__ */ createDuotoneIcon(drawings.AudioIcon);
 export const BookmarkPlusIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BookmarkPlusIcon);
 export const BoxIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BoxIcon);
 export const ClipboardIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ClipboardIcon);
@@ -32,6 +33,7 @@ export const FolderSearchIcon = /* @__PURE__ */ createDuotoneIcon(drawings.Folde
 export const FolderShareIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FolderShareIcon);
 export const InboxIcon = /* @__PURE__ */ createDuotoneIcon(drawings.InboxIcon);
 export const JsonIcon = /* @__PURE__ */ createDuotoneIcon(drawings.JsonIcon);
+export const LicenseIcon = /* @__PURE__ */ createDuotoneIcon(drawings.LicenseIcon);
 export const MailAlertIcon = /* @__PURE__ */ createDuotoneIcon(drawings.MailAlertIcon);
 export const MailIcon = /* @__PURE__ */ createDuotoneIcon(drawings.MailIcon);
 export const MarkdownIcon = /* @__PURE__ */ createDuotoneIcon(drawings.MarkdownIcon);
@@ -42,6 +44,7 @@ export const PencilPlusIcon = /* @__PURE__ */ createDuotoneIcon(drawings.PencilP
 export const SheetStackIcon = /* @__PURE__ */ createDuotoneIcon(drawings.SheetStackIcon);
 export const SquareCheckIcon = /* @__PURE__ */ createDuotoneIcon(drawings.SquareCheckIcon);
 export const StickyNoteIcon = /* @__PURE__ */ createDuotoneIcon(drawings.StickyNoteIcon);
+export const TextIcon = /* @__PURE__ */ createDuotoneIcon(drawings.TextIcon);
 export const WritingIcon = /* @__PURE__ */ createDuotoneIcon(drawings.WritingIcon);
 export const XmlIcon = /* @__PURE__ */ createDuotoneIcon(drawings.XmlIcon);
 export const YamlIcon = /* @__PURE__ */ createDuotoneIcon(drawings.YamlIcon);

@@ -638,6 +638,7 @@
     .duotone-arrows-minimize__sw,
     .duotone-external-link__front,
     .duotone-telegram__plane,
+    .duotone-swift__mark,
     .duotone-unplug__socket,
     .duotone-copy-plus__back,
     .duotone-paper-plane__plane,
@@ -785,6 +786,16 @@
     .duotone-typescript__mark,
     .duotone-javascript__mark,
     .duotone-opentelemetry__mark,
+    .duotone-go__mark,
+    .duotone-rust__mark,
+    .duotone-dot-net__mark,
+    .duotone-deno__mark,
+    .duotone-docker__mark,
+    .duotone-kubernetes__mark,
+    .duotone-java__cup,
+    .duotone-c__mark,
+    .duotone-cplusplus__mark,
+    .duotone-kotlin__mark,
     .duotone-csv__front,
     .duotone-folder-plus__flap,
     .duotone-folder-search__flap,
@@ -816,6 +827,7 @@
     }
 
     .duotone-discord__head,
+    .duotone-npm__mark,
     .duotone-yaml__front {
       transform-origin: 12px 20px;
       --duotone-play: duotone-jelly 0.6s ease-in-out;
@@ -869,6 +881,46 @@
 
     .duotone-python__yellow {
       transform-origin: 12px 22px;
+      --duotone-play: duotone-jelly 0.6s ease-in-out 0.08s;
+    }
+
+    .duotone-java__steam {
+      transform-origin: 12px 9px;
+      --duotone-play: duotone-jelly 0.6s ease-in-out 0.08s;
+    }
+
+    .duotone-ruby__mark,
+    .duotone-license__front {
+      transform-origin: 12px 12px;
+      --duotone-play: duotone-swell 0.55s ease-in-out;
+    }
+
+    .duotone-php__mark {
+      transform-origin: 12px 12px;
+      --duotone-play: duotone-boing 0.5s ease-in-out;
+    }
+
+    .duotone-git__mark,
+    .duotone-patch__front,
+    .duotone-pencil-ruler__ruler,
+    .duotone-wrench__front,
+    .duotone-eye-off__front {
+      transform-origin: 12px 12px;
+      --duotone-play: duotone-shake 0.6s ease-in-out;
+    }
+
+    .duotone-react__mark {
+      transform-origin: 12px 12px;
+      --duotone-play: duotone-whirl 0.75s ease-in-out;
+    }
+
+    .duotone-csharp__c {
+      transform-origin: 8px 12px;
+      --duotone-play: duotone-jelly 0.6s ease-in-out;
+    }
+
+    .duotone-csharp__hash {
+      transform-origin: 19px 12px;
       --duotone-play: duotone-jelly 0.6s ease-in-out 0.08s;
     }
 
@@ -1273,6 +1325,46 @@
       --duotone-play: duotone-spread 0.55s ease-in-out 0.08s;
     }
 
+    .duotone-audio__bar-1 {
+      transform-origin: 3.6px 12px;
+      --duotone-play: duotone-stretch-y 0.55s ease-in-out;
+    }
+
+    .duotone-audio__bar-2 {
+      transform-origin: 7.8px 12px;
+      --duotone-play: duotone-stretch-y 0.55s ease-in-out 0.07s;
+    }
+
+    .duotone-audio__bar-3 {
+      transform-origin: 12px 12px;
+      --duotone-play: duotone-stretch-y 0.55s ease-in-out 0.14s;
+    }
+
+    .duotone-audio__bar-4 {
+      transform-origin: 16.2px 12px;
+      --duotone-play: duotone-stretch-y 0.55s ease-in-out 0.21s;
+    }
+
+    .duotone-audio__bar-5 {
+      transform-origin: 20.4px 12px;
+      --duotone-play: duotone-stretch-y 0.55s ease-in-out 0.28s;
+    }
+
+    .duotone-text__line-1 {
+      transform-origin: 3.6px 5.8px;
+      --duotone-play: duotone-stretch-x 0.55s ease-in-out;
+    }
+
+    .duotone-text__line-2 {
+      transform-origin: 3.6px 12px;
+      --duotone-play: duotone-stretch-x 0.55s ease-in-out 0.08s;
+    }
+
+    .duotone-text__line-3 {
+      transform-origin: 3.6px 18.2px;
+      --duotone-play: duotone-stretch-x 0.55s ease-in-out 0.16s;
+    }
+
     .duotone-xml__dot {
       transform-origin: 5.4px 18.6px;
       --duotone-play: duotone-pop 0.5s ease-in-out;
@@ -1286,14 +1378,6 @@
     .duotone-xml__arc-2 {
       transform-origin: 5.4px 18.6px;
       --duotone-play: duotone-pop 0.5s ease-in-out 0.18s;
-    }
-
-    .duotone-patch__front,
-    .duotone-pencil-ruler__ruler,
-    .duotone-wrench__front,
-    .duotone-eye-off__front {
-      transform-origin: 12px 12px;
-      --duotone-play: duotone-shake 0.6s ease-in-out;
     }
 
     .duotone-file-download__mark {
@@ -3470,6 +3554,27 @@
   }
 }
 
+@keyframes duotone-shake {
+  0% {
+    transform: rotate(0);
+  }
+  15% {
+    transform: rotate(calc(var(--duotone-spring) * -13deg));
+  }
+  35% {
+    transform: rotate(calc(var(--duotone-spring) * 11deg));
+  }
+  55% {
+    transform: rotate(calc(var(--duotone-spring) * -8deg));
+  }
+  75% {
+    transform: rotate(calc(var(--duotone-spring) * 4deg));
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
 @keyframes duotone-scan {
   0% {
     transform: translate(0, 0) rotate(0) scale(1, 1);
@@ -4327,27 +4432,6 @@
   }
 }
 
-@keyframes duotone-shake {
-  0% {
-    transform: rotate(0);
-  }
-  15% {
-    transform: rotate(calc(var(--duotone-spring) * -13deg));
-  }
-  35% {
-    transform: rotate(calc(var(--duotone-spring) * 11deg));
-  }
-  55% {
-    transform: rotate(calc(var(--duotone-spring) * -8deg));
-  }
-  75% {
-    transform: rotate(calc(var(--duotone-spring) * 4deg));
-  }
-  100% {
-    transform: rotate(0);
-  }
-}
-
 @keyframes duotone-flash {
   0% {
     opacity: 1;
@@ -4707,6 +4791,33 @@
   }
   82% {
     transform: scale(calc(1 + var(--duotone-spring) * -0.05), 1);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes duotone-stretch-y {
+  0% {
+    transform: scale(1, 1);
+  }
+  25% {
+    transform: scale(
+      calc(1 + var(--duotone-spring) * 0.12),
+      max(0.1, 1 + var(--duotone-spring) * -0.3)
+    );
+  }
+  58% {
+    transform: scale(
+      calc(1 + var(--duotone-spring) * -0.14),
+      calc(1 + var(--duotone-spring) * 0.22)
+    );
+  }
+  80% {
+    transform: scale(
+      calc(1 + var(--duotone-spring) * 0.04),
+      calc(1 + var(--duotone-spring) * -0.05)
+    );
   }
   100% {
     transform: scale(1, 1);
@@ -5091,33 +5202,6 @@
   }
   100% {
     transform: rotate(0) scale(1, 1);
-  }
-}
-
-@keyframes duotone-stretch-y {
-  0% {
-    transform: scale(1, 1);
-  }
-  25% {
-    transform: scale(
-      calc(1 + var(--duotone-spring) * 0.12),
-      max(0.1, 1 + var(--duotone-spring) * -0.3)
-    );
-  }
-  58% {
-    transform: scale(
-      calc(1 + var(--duotone-spring) * -0.14),
-      calc(1 + var(--duotone-spring) * 0.22)
-    );
-  }
-  80% {
-    transform: scale(
-      calc(1 + var(--duotone-spring) * 0.04),
-      calc(1 + var(--duotone-spring) * -0.05)
-    );
-  }
-  100% {
-    transform: scale(1, 1);
   }
 }
 

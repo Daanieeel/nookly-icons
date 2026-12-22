@@ -4,6 +4,7 @@ import * as drawings from "../drawings/documents.ts";
 import { createGlassIcon } from "../glass-icon.tsx";
 
 export const ArchiveIcon = /* @__PURE__ */ createGlassIcon(drawings.ArchiveIcon);
+export const AudioIcon = /* @__PURE__ */ createGlassIcon(drawings.AudioIcon);
 export const BookmarkPlusIcon = /* @__PURE__ */ createGlassIcon(drawings.BookmarkPlusIcon);
 export const BoxIcon = /* @__PURE__ */ createGlassIcon(drawings.BoxIcon);
 export const ClipboardIcon = /* @__PURE__ */ createGlassIcon(drawings.ClipboardIcon);
@@ -31,6 +32,7 @@ export const FolderSearchIcon = /* @__PURE__ */ createGlassIcon(drawings.FolderS
 export const FolderShareIcon = /* @__PURE__ */ createGlassIcon(drawings.FolderShareIcon);
 export const InboxIcon = /* @__PURE__ */ createGlassIcon(drawings.InboxIcon);
 export const JsonIcon = /* @__PURE__ */ createGlassIcon(drawings.JsonIcon);
+export const LicenseIcon = /* @__PURE__ */ createGlassIcon(drawings.LicenseIcon);
 export const MailAlertIcon = /* @__PURE__ */ createGlassIcon(drawings.MailAlertIcon);
 export const MailIcon = /* @__PURE__ */ createGlassIcon(drawings.MailIcon);
 export const MarkdownIcon = /* @__PURE__ */ createGlassIcon(drawings.MarkdownIcon);
@@ -41,6 +43,7 @@ export const PencilPlusIcon = /* @__PURE__ */ createGlassIcon(drawings.PencilPlu
 export const SheetStackIcon = /* @__PURE__ */ createGlassIcon(drawings.SheetStackIcon);
 export const SquareCheckIcon = /* @__PURE__ */ createGlassIcon(drawings.SquareCheckIcon);
 export const StickyNoteIcon = /* @__PURE__ */ createGlassIcon(drawings.StickyNoteIcon);
+export const TextIcon = /* @__PURE__ */ createGlassIcon(drawings.TextIcon);
 export const WritingIcon = /* @__PURE__ */ createGlassIcon(drawings.WritingIcon);
 export const XmlIcon = /* @__PURE__ */ createGlassIcon(drawings.XmlIcon);
 export const YamlIcon = /* @__PURE__ */ createGlassIcon(drawings.YamlIcon);

@@ -8,6 +8,7 @@ export const ArchiveIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.ArchiveIcon,
   dances.ArchiveIcon,
 );
+export const AudioIcon = /* @__PURE__ */ createDuotoneIcon(drawings.AudioIcon, dances.AudioIcon);
 export const BookmarkPlusIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.BookmarkPlusIcon,
   dances.BookmarkPlusIcon,
@@ -105,6 +106,10 @@ export const FolderShareIcon = /* @__PURE__ */ createDuotoneIcon(
 );
 export const InboxIcon = /* @__PURE__ */ createDuotoneIcon(drawings.InboxIcon, dances.InboxIcon);
 export const JsonIcon = /* @__PURE__ */ createDuotoneIcon(drawings.JsonIcon, dances.JsonIcon);
+export const LicenseIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.LicenseIcon,
+  dances.LicenseIcon,
+);
 export const MailAlertIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.MailAlertIcon,
   dances.MailAlertIcon,
@@ -136,6 +141,7 @@ export const StickyNoteIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.StickyNoteIcon,
   dances.StickyNoteIcon,
 );
+export const TextIcon = /* @__PURE__ */ createDuotoneIcon(drawings.TextIcon, dances.TextIcon);
 export const WritingIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.WritingIcon,
   dances.WritingIcon,

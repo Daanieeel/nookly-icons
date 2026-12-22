@@ -8,6 +8,17 @@ export const ArchiveIcon: Dance = {
   mark: { at: [12, 21.8], acts: [{ frames: "jelly", time: 0.6, delay: 0.12 }] },
 };
 
+export const AudioIcon: Dance = {
+  "bar-1": { at: [3.6, 12], acts: [{ frames: "stretch-y", time: 0.55 }] },
+  "bar-2": { at: [7.8, 12], acts: [{ frames: "stretch-y", time: 0.55, delay: 0.07 }] },
+  "bar-3": { at: [12, 12], acts: [{ frames: "stretch-y", time: 0.55, delay: 0.14 }] },
+  "bar-4": {
+    at: [16.2, 12],
+    acts: [{ frames: "stretch-y", time: 0.55, delay: 0.21000000000000002 }],
+  },
+  "bar-5": { at: [20.4, 12], acts: [{ frames: "stretch-y", time: 0.55, delay: 0.28 }] },
+};
+
 export const BookmarkPlusIcon: Dance = {
   front: { at: [12, 22], acts: [{ frames: "drop", time: 0.6 }] },
   mark: { at: [12, 10], acts: [{ frames: "spin", time: 0.55 }] },
@@ -161,6 +172,10 @@ export const JsonIcon: Dance = {
   "brace-r": { acts: [{ frames: "lunge-right", time: 0.55 }] },
 };
 
+export const LicenseIcon: Dance = {
+  front: { at: [12, 12], acts: [{ frames: "swell", time: 0.55 }] },
+};
+
 export const MailAlertIcon: Dance = {
   front: { at: [12, 19.8], acts: [{ frames: "jelly", time: 0.6 }] },
   mark: { at: [12, 9], acts: [{ frames: "envelope", time: 0.65, delay: 0.08 }] },
@@ -211,6 +226,12 @@ export const SquareCheckIcon: Dance = {
 export const StickyNoteIcon: Dance = {
   front: { at: [12, 21.4], acts: [{ frames: "jelly", time: 0.6 }] },
   back: { at: [14.8, 14.8], acts: [{ frames: "peel", time: 0.65 }] },
+};
+
+export const TextIcon: Dance = {
+  "line-1": { at: [3.6, 5.8], acts: [{ frames: "stretch-x", time: 0.55 }] },
+  "line-2": { at: [3.6, 12], acts: [{ frames: "stretch-x", time: 0.55, delay: 0.08 }] },
+  "line-3": { at: [3.6, 18.2], acts: [{ frames: "stretch-x", time: 0.55, delay: 0.16 }] },
 };
 
 export const WritingIcon: Dance = {

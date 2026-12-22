@@ -7,8 +7,10 @@ import {
   cascade,
   jelly,
   lunge,
+  shake,
   swell,
   thud,
+  whirl,
 } from "../shared.ts";
 
 export const brands: Table = {
@@ -50,4 +52,22 @@ export const brands: Table = {
   "typescript": [jelly("mark", { at: [12, 22] })],
   "javascript": [jelly("mark", { at: [12, 22] })],
   "opentelemetry": [jelly("mark", { at: [12, 22] })],
+  "go": [jelly("mark", { at: [12, 22] })],
+  "rust": [jelly("mark", { at: [12, 22] })],
+  "dot-net": [jelly("mark", { at: [12, 22] })],
+  "deno": [jelly("mark", { at: [12, 22] })],
+  "docker": [jelly("mark", { at: [12, 22] })],
+  "kubernetes": [jelly("mark", { at: [12, 22] })],
+  java: [jelly("cup", { at: [12, 22] }), jelly("steam", { at: [12, 9], delay: 0.08 })],
+  // --- file types and languages ---
+  c: [jelly("mark", { at: [12, 22] })],
+  cplusplus: [jelly("mark", { at: [12, 22] })],
+  swift: [lunge.ne("mark")],
+  kotlin: [jelly("mark", { at: [12, 22] })],
+  ruby: [swell("mark", { at: [12, 12] })],
+  php: [boing("mark", { at: [12, 12] })],
+  git: [shake("mark", { at: [12, 12] })],
+  react: [whirl("mark", { at: [12, 12] })],
+  npm: [jelly("mark", { at: [12, 20] })],
+  csharp: [jelly("c", { at: [8, 12] }), jelly("hash", { at: [19, 12], delay: 0.08 })],
 };

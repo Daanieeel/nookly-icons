@@ -8,6 +8,7 @@ export const ArchiveIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.ArchiveIcon,
   dances.ArchiveIcon,
 );
+export const AudioIcon = /* @__PURE__ */ createPebbleIcon(drawings.AudioIcon, dances.AudioIcon);
 export const BookmarkPlusIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.BookmarkPlusIcon,
   dances.BookmarkPlusIcon,
@@ -105,6 +106,10 @@ export const FolderShareIcon = /* @__PURE__ */ createPebbleIcon(
 );
 export const InboxIcon = /* @__PURE__ */ createPebbleIcon(drawings.InboxIcon, dances.InboxIcon);
 export const JsonIcon = /* @__PURE__ */ createPebbleIcon(drawings.JsonIcon, dances.JsonIcon);
+export const LicenseIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.LicenseIcon,
+  dances.LicenseIcon,
+);
 export const MailAlertIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.MailAlertIcon,
   dances.MailAlertIcon,
@@ -136,6 +141,7 @@ export const StickyNoteIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.StickyNoteIcon,
   dances.StickyNoteIcon,
 );
+export const TextIcon = /* @__PURE__ */ createPebbleIcon(drawings.TextIcon, dances.TextIcon);
 export const WritingIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.WritingIcon,
   dances.WritingIcon,

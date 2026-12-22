@@ -8,6 +8,7 @@ export const ArchiveIcon = /* @__PURE__ */ createGlassIcon(
   drawings.ArchiveIcon,
   dances.ArchiveIcon,
 );
+export const AudioIcon = /* @__PURE__ */ createGlassIcon(drawings.AudioIcon, dances.AudioIcon);
 export const BookmarkPlusIcon = /* @__PURE__ */ createGlassIcon(
   drawings.BookmarkPlusIcon,
   dances.BookmarkPlusIcon,
@@ -101,6 +102,10 @@ export const FolderShareIcon = /* @__PURE__ */ createGlassIcon(
 );
 export const InboxIcon = /* @__PURE__ */ createGlassIcon(drawings.InboxIcon, dances.InboxIcon);
 export const JsonIcon = /* @__PURE__ */ createGlassIcon(drawings.JsonIcon, dances.JsonIcon);
+export const LicenseIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.LicenseIcon,
+  dances.LicenseIcon,
+);
 export const MailAlertIcon = /* @__PURE__ */ createGlassIcon(
   drawings.MailAlertIcon,
   dances.MailAlertIcon,
@@ -132,6 +137,7 @@ export const StickyNoteIcon = /* @__PURE__ */ createGlassIcon(
   drawings.StickyNoteIcon,
   dances.StickyNoteIcon,
 );
+export const TextIcon = /* @__PURE__ */ createGlassIcon(drawings.TextIcon, dances.TextIcon);
 export const WritingIcon = /* @__PURE__ */ createGlassIcon(
   drawings.WritingIcon,
   dances.WritingIcon,

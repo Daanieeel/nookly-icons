@@ -16,6 +16,8 @@ import {
   rise,
   scribble,
   shake,
+  stretchX,
+  stretchY,
   swell,
   thud,
 } from "../shared.ts";
@@ -140,6 +142,27 @@ export const documents: Table = {
   "file-text": file(draw("mark", { delay: 0.1, time: 0.55 })),
   "file-code": file(spread("mark", { at: [10.6, 15.4], delay: 0.08 })),
   json: [lunge.left("brace-l"), lunge.right("brace-r")],
+  license: [swell("front", { at: [12, 12] })],
+  audio: cascade(
+    stretchY,
+    [
+      ["bar-1", [3.6, 12]],
+      ["bar-2", [7.8, 12]],
+      ["bar-3", [12, 12]],
+      ["bar-4", [16.2, 12]],
+      ["bar-5", [20.4, 12]],
+    ],
+    { step: 0.07 },
+  ),
+  text: cascade(
+    stretchX,
+    [
+      ["line-1", [3.6, 5.8]],
+      ["line-2", [3.6, 12]],
+      ["line-3", [3.6, 18.2]],
+    ],
+    { step: 0.08 },
+  ),
   yaml: [jelly("front", { at: [12, 20] })],
   xml: cascade(
     pop,

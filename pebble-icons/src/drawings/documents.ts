@@ -486,6 +486,35 @@ export const PatchIcon = /* @__PURE__ */ defineDrawing({
   ],
 });
 
+/// A copyright sign in a disc, a LICENSE file.
+export const LicenseIcon = /* @__PURE__ */ defineDrawing({
+  name: "license",
+  front: [circle(12, 12, 10.2)],
+  mark: [line("M15.77 9.36A4.6 4.6 0 1 0 15.77 14.64", 2.3)],
+});
+
+/// A sound wave of five bars, an audio file.
+export const AudioIcon = /* @__PURE__ */ defineDrawing({
+  name: "audio",
+  front: [
+    ...moving("bar-1", [line("M3.6 9.6v4.8", 2.8)]),
+    ...moving("bar-2", [line("M7.8 5.6v12.8", 2.8)]),
+    ...moving("bar-3", [line("M12 2.8v18.4", 2.8)]),
+    ...moving("bar-4", [line("M16.2 7v10", 2.8)]),
+    ...moving("bar-5", [line("M20.4 9.6v4.8", 2.8)]),
+  ],
+});
+
+/// Three lines of plain text, a text file.
+export const TextIcon = /* @__PURE__ */ defineDrawing({
+  name: "text",
+  front: [
+    ...moving("line-1", [line("M3.6 5.8h16.8", 2.8)]),
+    ...moving("line-2", [line("M3.6 12h11.4", 2.8)]),
+    ...moving("line-3", [line("M3.6 18.2h14.2", 2.8)]),
+  ],
+});
+
 export const MailAlertIcon = /* @__PURE__ */ defineDrawing({
   name: "mail-alert",
   front: [
