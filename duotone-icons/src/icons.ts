@@ -2,7 +2,6 @@
 /// uses it for.
 
 export * from "./icons/arrows.ts";
-export * from "./icons/brands.ts";
 export * from "./icons/calendar.ts";
 export * from "./icons/core.ts";
 export * from "./icons/devices.ts";

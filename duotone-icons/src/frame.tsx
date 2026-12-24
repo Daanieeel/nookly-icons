@@ -7,11 +7,10 @@ export interface DuotoneIconProps extends Omit<ComponentPropsWithoutRef<"svg">, 
   size?: number | string;
   /// Names the icon for screen readers. Without it the icon counts as decoration.
   title?: string;
-  /// `mono` is the colour of the text round the icon. `brand` paints the logos (Windows, Linux)
-  /// and the file types (JSON, YAML) in the colours of their brand; every other icon stays as it
-  /// is. Default `mono`.
+  /// `mono` is the colour of the text round the icon. `brand` paints the file types (JSON,
+  /// YAML) in the colour of their type; every other icon stays as it is. Default `mono`.
   tone?: "mono" | "brand";
-  /// The surface a `brand` icon sits on, for logos that need another colour on a dark one.
+  /// The surface a `brand` icon sits on, for colours that need another shade on a dark one.
   /// Default `light`.
   theme?: "light" | "dark";
 }

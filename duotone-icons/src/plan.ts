@@ -2,10 +2,10 @@
 /// back shape is cut into sheets, and what its layers are made of. Worked out once here, for
 /// every renderer.
 
-import type { Drawing, SolidDrawing } from "./drawing.ts";
+import type { Drawing } from "./drawing.ts";
 import type { Part, Surface } from "./geometry.ts";
 
-/// The surface a logo in its brand tone sits on. Nothing without the tone.
+/// The surface an icon in its brand tone sits on. Nothing without the tone.
 export const brandOf = (
   tone: "mono" | "brand" | undefined,
   theme: Surface | undefined,
@@ -48,13 +48,4 @@ export function layerOf(parts: readonly Part[]) {
   const shapes = parts.filter((part) => part.kind !== "line");
   const lines = parts.filter((part) => part.kind === "line");
   return { shapes, lines, joined: shapes.length + lines.length > 1 };
-}
-
-export function planSolid(
-  drawing: SolidDrawing,
-  tone: "mono" | "brand" | undefined,
-  theme: Surface | undefined,
-) {
-  const { back = [], front, hole = [], mark = [], inlay = [] } = drawing;
-  return { back, front, hole, mark, inlay, brand: brandOf(tone, theme) };
 }

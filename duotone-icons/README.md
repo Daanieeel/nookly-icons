@@ -25,23 +25,21 @@ import { HomeIcon, SearchIcon } from "@nookly/duotone-icons";
 | ------- | --------- | --------------------------------------------------------------------- |
 | `size`  | `24`      | Width and height.                                                     |
 | `color` |           | Any CSS colour. Without it the icon takes the text colour around it.  |
-| `tone`  | `"mono"`  | `"brand"` paints the logos in their brand colours, see below.         |
+| `tone`  | `"mono"`  | `"brand"` paints the file types in their colours, see below.          |
 | `theme` | `"light"` | The surface a `brand` icon sits on, `"light"` or `"dark"`.            |
 | `title` |           | Names the icon for screen readers. Without it the icon is decoration. |
 
 Every other SVG attribute is passed to the `<svg>`.
 
-### Logos
+### File types
 
-`WindowsIcon`, `LinuxIcon` and `AppleLogoIcon` are the logos of the three systems an app runs on.
-With `tone="brand"` they are painted in the colours of their brand: Windows in its four colours,
-Linux in black, white and yellow. Tux is black, which vanishes on a dark surface, so say
-`theme="dark"` there and he is charcoal. Apple's mark has no colour of its own, so it stays the
-colour of the text. `JsonIcon`, `YamlIcon`, `XmlIcon`, `CsvIcon` and `PatchIcon` are file types: with `tone="brand"` each takes the colour of its type, amber, violet, orange, teal and red (a shade deeper on a light surface). Every other icon ignores `tone`. Linux is drawn solid, with the second tone on its feet, eyes and beak, because a penguin made of outlines is a tangle.
+`JsonIcon`, `YamlIcon`, `XmlIcon`, `CsvIcon` and `PatchIcon` are file types: with `tone="brand"`
+each takes the colour of its type, amber, violet, orange, teal and red (a shade deeper on a light
+surface). Every other icon ignores `tone`.
 
 ```tsx
-<WindowsIcon size={32} tone="brand" />
-<LinuxIcon size={32} tone="brand" theme="dark" />
+<JsonIcon size={32} tone="brand" />
+<CsvIcon size={32} tone="brand" theme="dark" />
 ```
 
 ## The style
@@ -179,88 +177,70 @@ import { TrashIcon } from "@nookly/duotone-icons/native";
 
 ## Icons
 
-386 icons, from `AlarmClockIcon` to `ZoomOutIcon`, the same as in `@nookly/pebble-icons`. They
+356 icons, from `AlarmClockIcon` to `ZoomOutIcon`, the same as in `@nookly/pebble-icons`. They
 are exported from the package, and by family from `@nookly/duotone-icons/icons/<family>`
-(`arrows`, `brands`, `calendar`, `core`, `devices`, `documents`, `editor`, `interface`, `symbols`
+(`arrows`, `calendar`, `core`, `devices`, `documents`, `editor`, `interface`, `symbols`
 and `world`), so a bundler that does not shake trees can take only a family.
 
-`ActivityIcon`, `AlarmClockIcon`, `AppleIcon`, `AppleLogoIcon`, `AppWindowIcon`, `ArchiveIcon`,
+`ActivityIcon`, `AlarmClockIcon`, `AppleIcon`, `AppWindowIcon`, `ArchiveIcon`,
 `ArrowAutofitWidthIcon`, `ArrowBackUpIcon`, `ArrowBarToLeftIcon`, `ArrowBarToRightIcon`,
 `ArrowDownIcon`, `ArrowForwardUpIcon`, `ArrowLeftIcon`, `ArrowLineDownIcon`, `ArrowLineLeftIcon`,
 `ArrowLineRightIcon`, `ArrowLineUpIcon`, `ArrowRightIcon`, `ArrowsDiffIcon`, `ArrowsExchangeIcon`,
 `ArrowsMaximizeIcon`, `ArrowsMinimizeIcon`, `ArrowUpIcon`, `ArrowUpRightIcon`, `AtIcon`,
 `AudioIcon`, `BackpackIcon`, `BanIcon`, `BanknoteIcon`, `BeerIcon`, `BellIcon`, `BikeIcon`,
 `BinaryTreeIcon`, `BoldIcon`, `BoltIcon`, `BookIcon`, `BookmarkIcon`, `BookmarkPlusIcon`, `BoxIcon`,
-`BreadIcon`, `BriefcaseIcon`, `BugIcon`, `BuildingIcon`, `BulbIcon`, `BunIcon`, `CakeIcon`,
+`BreadIcon`, `BriefcaseIcon`, `BugIcon`, `BuildingIcon`, `BulbIcon`, `CakeIcon`,
 `CalendarBlankIcon`, `CalendarCheckIcon`, `CalendarClockIcon`, `CalendarDotIcon`, `CalendarDueIcon`,
 `CalendarGridIcon`, `CalendarIcon`, `CalendarMonthIcon`, `CalendarOffIcon`, `CalendarPlusIcon`,
 `CalendarStatsIcon`, `CalendarUserIcon`, `CalendarWeekIcon`, `CalendarXIcon`, `CameraIcon`,
 `CardsIcon`, `CaretDownIcon`, `CaretRightIcon`, `CategoryIcon`, `ChartIcon`, `ChartPieIcon`,
 `CheckCheckIcon`, `CheckIcon`, `CheckSquareIcon`, `ChefHatIcon`, `ChevronDownIcon`,
 `ChevronLeftIcon`, `ChevronRightIcon`, `ChevronsDownUpIcon`, `ChevronsUpDownIcon`, `ChevronUpIcon`,
-`ChipIcon`, `CIcon`, `CircleAlertIcon`, `CircleCheckIcon`, `CircleDashedIcon`, `CircleDotIcon`,
+`ChipIcon`, `CircleAlertIcon`, `CircleCheckIcon`, `CircleDashedIcon`, `CircleDotIcon`,
 `CircleHelpIcon`, `CircleInfoIcon`, `CircleOffIcon`, `CircleSegmentsIcon`, `CircleXIcon`,
 `ClipboardCheckIcon`, `ClipboardIcon`, `ClipboardListIcon`, `ClockEditIcon`, `ClockIcon`,
 `ClockPlusIcon`, `CloseIcon`, `CloudCheckIcon`, `CloudDownloadIcon`, `CloudIcon`, `CloudOffIcon`,
 `CloudStormIcon`, `CloudUpIcon`, `CloudXIcon`, `CodeIcon`, `CoffeeIcon`, `ColumnInsertLeftIcon`,
 `ColumnInsertRightIcon`, `ColumnRemoveIcon`, `ColumnsIcon`, `CommandIcon`, `ConfettiIcon`,
-`CopyIcon`, `CopyPlusIcon`, `CPlusPlusIcon`, `CreditCardIcon`, `CSharpIcon`, `CsvIcon`,
-`DashboardIcon`, `DatabaseIcon`, `DatabaseZapIcon`, `DenoIcon`, `DesktopAlertIcon`, `DesktopIcon`,
-`DevicesIcon`, `DiceIcon`, `DiscordIcon`, `DockerIcon`, `DotIcon`, `DotNetIcon`, `DotsIcon`,
-`DotsVerticalIcon`, `DownloadIcon`, `DrumstickIcon`, `EqualIcon`, `EraserIcon`, `ExternalLinkIcon`,
-`EyeIcon`, `EyeOffIcon`, `FeatherIcon`, `FileCodeIcon`, `FileDocxIcon`, `FileDownloadIcon`,
-`FileExportIcon`, `FileIcon`, `FileImportIcon`, `FileOffIcon`, `FilePdfIcon`, `FilePlusIcon`,
-`FileSearchIcon`, `FileSpreadsheetIcon`, `FileTextIcon`, `FileTimeIcon`, `FileUploadIcon`,
-`FileZipIcon`, `FilterIcon`, `FilterOffIcon`, `FingerprintIcon`, `FishIcon`, `FlagCheckeredIcon`,
-`FlagIcon`, `FlagOffIcon`, `FlagPennantIcon`, `FlagSwallowtailIcon`, `FlameIcon`, `FlaskIcon`,
-`FloppyIcon`, `FlowerIcon`, `FolderIcon`, `FolderOffIcon`, `FolderOpenIcon`, `FolderPlusIcon`,
-`FolderSearchIcon`, `FolderShareIcon`, `FootballIcon`, `FriedEggIcon`, `FunctionIcon`, `GearIcon`,
-`GitCompareIcon`, `GithubIcon`, `GitIcon`, `GoIcon`, `GraduationCapIcon`, `GridIcon`,
+`CopyIcon`, `CopyPlusIcon`, `CreditCardIcon`, `CsvIcon`, `DashboardIcon`, `DatabaseIcon`,
+`DatabaseZapIcon`, `DesktopAlertIcon`, `DesktopIcon`, `DevicesIcon`, `DiceIcon`, `DotIcon`,
+`DotsIcon`, `DotsVerticalIcon`, `DownloadIcon`, `DrumstickIcon`, `EqualIcon`, `EraserIcon`,
+`ExternalLinkIcon`, `EyeIcon`, `EyeOffIcon`, `FeatherIcon`, `FileCodeIcon`, `FileDocxIcon`,
+`FileDownloadIcon`, `FileExportIcon`, `FileIcon`, `FileImportIcon`, `FileOffIcon`, `FilePdfIcon`,
+`FilePlusIcon`, `FileSearchIcon`, `FileSpreadsheetIcon`, `FileTextIcon`, `FileTimeIcon`,
+`FileUploadIcon`, `FileZipIcon`, `FilterIcon`, `FilterOffIcon`, `FingerprintIcon`, `FishIcon`,
+`FlagCheckeredIcon`, `FlagIcon`, `FlagOffIcon`, `FlagPennantIcon`, `FlagSwallowtailIcon`,
+`FlameIcon`, `FlaskIcon`, `FloppyIcon`, `FlowerIcon`, `FolderIcon`, `FolderOffIcon`,
+`FolderOpenIcon`, `FolderPlusIcon`, `FolderSearchIcon`, `FolderShareIcon`, `FootballIcon`,
+`FriedEggIcon`, `FunctionIcon`, `GearIcon`, `GitCompareIcon`, `GraduationCapIcon`, `GridIcon`,
 `GridPlusIcon`, `GripHorizontalIcon`, `GripVerticalIcon`, `Heading1Icon`, `Heading2Icon`,
 `Heading3Icon`, `Heading4Icon`, `Heading5Icon`, `Heading6Icon`, `HeadingIcon`, `HeartIcon`,
 `HierarchyIcon`, `HighlighterIcon`, `HistoryIcon`, `HomeIcon`, `HourglassIcon`, `InboxIcon`,
-`ItalicIcon`, `JavaIcon`, `JavaScriptIcon`, `JsonIcon`, `KanbanIcon`, `KeyboardIcon`, `KeyIcon`,
-`KotlinIcon`, `KubernetesIcon`, `LaptopIcon`, `LaptopOffIcon`, `LeafIcon`, `LetterCaseIcon`,
-`LicenseIcon`, `LineChartIcon`, `LinkIcon`, `LinkPlusIcon`, `LinuxIcon`, `ListChecksIcon`,
-`ListDetailsIcon`, `ListEndIcon`, `ListIcon`, `ListNumbersIcon`, `LoaderIcon`, `LockIcon`,
-`LockOpenIcon`, `LogoutIcon`, `MailAlertIcon`, `MailIcon`, `MapPinIcon`, `MarkdownIcon`,
+`ItalicIcon`, `JsonIcon`, `KanbanIcon`, `KeyboardIcon`, `KeyIcon`, `LaptopIcon`, `LaptopOffIcon`,
+`LeafIcon`, `LetterCaseIcon`, `LicenseIcon`, `LineChartIcon`, `LinkIcon`, `LinkPlusIcon`,
+`ListChecksIcon`, `ListDetailsIcon`, `ListEndIcon`, `ListIcon`, `ListNumbersIcon`, `LoaderIcon`,
+`LockIcon`, `LockOpenIcon`, `LogoutIcon`, `MailAlertIcon`, `MailIcon`, `MapPinIcon`, `MarkdownIcon`,
 `MathFractionIcon`, `MathSymbolsIcon`, `MaximizeIcon`, `MegaphoneIcon`, `MenuIcon`, `MessagesIcon`,
-`MinusIcon`, `MobileIcon`, `MoonIcon`, `MovieIcon`, `MusicIcon`, `NodeJsIcon`, `NotebookIcon`,
-`NoteIcon`, `NpmIcon`, `NumberIcon`, `OctagonAlertIcon`, `OpenTelemetryIcon`, `PaletteIcon`,
-`PaperclipIcon`, `PaperPlaneIcon`, `PapersIcon`, `PatchIcon`, `PauseIcon`, `PawIcon`, `PencilIcon`,
-`PencilPlusIcon`, `PencilRulerIcon`, `PepperIcon`, `PercentIcon`, `PhotoIcon`, `PhpIcon`, `PigIcon`,
-`PinIcon`, `PinOffIcon`, `PinOutlineIcon`, `PlaneIcon`, `PlantIcon`, `PlayIcon`, `PlugIcon`,
-`PlusIcon`, `PotIcon`, `PresentationIcon`, `ProgressIcon`, `PuzzleIcon`, `PythonIcon`, `QueueIcon`,
-`QuoteIcon`, `ReactIcon`, `ReceiptIcon`, `RectangleIcon`, `RectangleTallIcon`, `RefreshIcon`,
-`RegexIcon`, `RepeatIcon`, `RepeatOffIcon`, `ReplaceIcon`, `RestoreIcon`, `RobotIcon`, `RocketIcon`,
-`RouteIcon`, `RowInsertBottomIcon`, `RowInsertTopIcon`, `RowRemoveIcon`, `RowsIcon`, `RubyIcon`,
-`RunnerIcon`, `RustIcon`, `SaladIcon`, `SamplingIcon`, `ScaleIcon`, `SchemaIcon`, `ScissorsIcon`,
-`ScreenIcon`, `SearchIcon`, `SearchXIcon`, `SeedlingIcon`, `SelectAllIcon`, `SelectorIcon`,
-`SeparatorIcon`, `ServerIcon`, `ShareIcon`, `SheetStackIcon`, `ShieldCheckIcon`, `ShieldLockIcon`,
-`SidebarLeftCollapseIcon`, `SidebarLeftExpandIcon`, `SidebarLeftIcon`, `SidebarRightCollapseIcon`,
-`SidebarRightExpandIcon`, `SidebarRightIcon`, `SlackIcon`, `SlidersIcon`, `SmileIcon`,
-`SnowflakeIcon`, `SoupIcon`, `SparklesIcon`, `SpellcheckIcon`, `SquareCheckIcon`, `StackIcon`,
-`StarFilledIcon`, `StarIcon`, `StarOffIcon`, `SteakIcon`, `StickyNoteIcon`, `StopIcon`,
+`MinusIcon`, `MobileIcon`, `MoonIcon`, `MovieIcon`, `MusicIcon`, `NotebookIcon`, `NoteIcon`,
+`NumberIcon`, `OctagonAlertIcon`, `PaletteIcon`, `PaperclipIcon`, `PaperPlaneIcon`, `PapersIcon`,
+`PatchIcon`, `PauseIcon`, `PawIcon`, `PencilIcon`, `PencilPlusIcon`, `PencilRulerIcon`,
+`PepperIcon`, `PercentIcon`, `PhotoIcon`, `PigIcon`, `PinIcon`, `PinOffIcon`, `PinOutlineIcon`,
+`PlaneIcon`, `PlantIcon`, `PlayIcon`, `PlugIcon`, `PlusIcon`, `PotIcon`, `PresentationIcon`,
+`ProgressIcon`, `PuzzleIcon`, `QueueIcon`, `QuoteIcon`, `ReceiptIcon`, `RectangleIcon`,
+`RectangleTallIcon`, `RefreshIcon`, `RegexIcon`, `RepeatIcon`, `RepeatOffIcon`, `ReplaceIcon`,
+`RestoreIcon`, `RobotIcon`, `RocketIcon`, `RouteIcon`, `RowInsertBottomIcon`, `RowInsertTopIcon`,
+`RowRemoveIcon`, `RowsIcon`, `RunnerIcon`, `SaladIcon`, `SamplingIcon`, `ScaleIcon`, `SchemaIcon`,
+`ScissorsIcon`, `ScreenIcon`, `SearchIcon`, `SearchXIcon`, `SeedlingIcon`, `SelectAllIcon`,
+`SelectorIcon`, `SeparatorIcon`, `ServerIcon`, `ShareIcon`, `SheetStackIcon`, `ShieldCheckIcon`,
+`ShieldLockIcon`, `SidebarLeftCollapseIcon`, `SidebarLeftExpandIcon`, `SidebarLeftIcon`,
+`SidebarRightCollapseIcon`, `SidebarRightExpandIcon`, `SidebarRightIcon`, `SlidersIcon`,
+`SmileIcon`, `SnowflakeIcon`, `SoupIcon`, `SparklesIcon`, `SpellcheckIcon`, `SquareCheckIcon`,
+`StackIcon`, `StarFilledIcon`, `StarIcon`, `StarOffIcon`, `SteakIcon`, `StickyNoteIcon`, `StopIcon`,
 `StopwatchIcon`, `StrikethroughIcon`, `SubtaskIcon`, `SumIcon`, `SunIcon`, `SwatchIcon`,
-`SwiftIcon`, `TableIcon`, `TableOffIcon`, `TableRowIcon`, `TabletIcon`, `TagIcon`, `TagOffIcon`,
-`TargetArrowIcon`, `TargetIcon`, `TelegramIcon`, `TerminalIcon`, `TextIcon`, `TextSizeIcon`,
-`TimelineIcon`, `ToggleIcon`, `TopologyIcon`, `TransformIcon`, `TrashIcon`, `TrashXIcon`,
-`TrendingDownIcon`, `TrendingUpIcon`, `TrophyIcon`, `TypeScriptIcon`, `UnlinkIcon`, `UnplugIcon`,
-`UploadIcon`, `UserCircleIcon`, `UserIcon`, `UserMinusIcon`, `UsersIcon`, `VennIcon`, `WandIcon`,
-`WarningIcon`, `WebhookIcon`, `WifiIcon`, `WifiOffIcon`, `WindowsIcon`, `WorldIcon`, `WrenchIcon`,
-`WritingIcon`, `XmlIcon`, `YamlIcon`, `ZoomInIcon`, `ZoomOutIcon`.
-
-## Trademarks
-
-The logos in this pack (`AppleLogoIcon`, `BunIcon`, `CIcon`, `CPlusPlusIcon`, `CSharpIcon`,
-`DenoIcon`, `DiscordIcon`, `DockerIcon`, `DotNetIcon`, `GithubIcon`, `GitIcon`, `GoIcon`,
-`JavaIcon`, `JavaScriptIcon`, `KotlinIcon`, `KubernetesIcon`, `LinuxIcon`, `NodeJsIcon`, `NpmIcon`,
-`OpenTelemetryIcon`, `PhpIcon`, `PythonIcon`, `ReactIcon`, `RubyIcon`, `RustIcon`, `SlackIcon`,
-`SwiftIcon`, `TelegramIcon`, `TypeScriptIcon` and `WindowsIcon`) are redrawn in this pack's style to
-name the product, language or service they stand for. All names and logos are trademarks of their
-respective owners. This pack is not affiliated with, endorsed by or sponsored by any of them, and
-the MIT license of this repository does not cover their marks: your use of a logo is governed by its
-owner's brand guidelines. Some owners restrict modified versions of their logo, so check them before
-you ship an icon in a product, and leave out the ones you do not need. Owners who want a logo
-changed or removed can open an issue at https://github.com/Daanieeel/nookly-icons/issues and it will
-be handled promptly.
+`TableIcon`, `TableOffIcon`, `TableRowIcon`, `TabletIcon`, `TagIcon`, `TagOffIcon`,
+`TargetArrowIcon`, `TargetIcon`, `TerminalIcon`, `TextIcon`, `TextSizeIcon`, `TimelineIcon`,
+`ToggleIcon`, `TopologyIcon`, `TransformIcon`, `TrashIcon`, `TrashXIcon`, `TrendingDownIcon`,
+`TrendingUpIcon`, `TrophyIcon`, `UnlinkIcon`, `UnplugIcon`, `UploadIcon`, `UserCircleIcon`,
+`UserIcon`, `UserMinusIcon`, `UsersIcon`, `VennIcon`, `WandIcon`, `WarningIcon`, `WebhookIcon`,
+`WifiIcon`, `WifiOffIcon`, `WorldIcon`, `WrenchIcon`, `WritingIcon`, `XmlIcon`, `YamlIcon`,
+`ZoomInIcon`, `ZoomOutIcon`.

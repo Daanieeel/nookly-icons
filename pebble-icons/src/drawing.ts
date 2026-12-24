@@ -21,9 +21,6 @@ export interface Drawing {
   hole?: Part[];
   /// Details cut through everything.
   mark?: Part[];
-  /// Drawn over everything in the brand tone only, in colours of its own: what the logo has in
-  /// places that are cut out of the icon.
-  inlay?: Part[];
   /// A line on top of the mark.
   over?: string;
   overWidth?: number;
@@ -48,7 +45,6 @@ export function movable(drawing: Drawing): Drawing {
     front: layered("front", drawing.front),
     hole: drawing.hole && layered("front", drawing.hole),
     mark: drawing.mark && layered("mark", drawing.mark),
-    inlay: drawing.inlay && layered("mark", drawing.inlay),
     overMove: drawing.over && (drawing.overMove ?? "over"),
   };
 }

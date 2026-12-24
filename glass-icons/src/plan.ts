@@ -23,7 +23,7 @@ export interface Plan {
   lit: boolean;
   /// The look of the icon as a whole, which a badge takes its colour from.
   look: Look;
-  /// What to paint, from the back to the front. One layer unless a logo is in its brand tone.
+  /// What to paint, from the back to the front. One layer unless an icon is in its brand tone.
   layers: Layer[];
 }
 
@@ -48,7 +48,7 @@ export function plan(
   const strong = strength ?? defaults.strength;
   const look = lookFor(paint, surface, strong ?? DEFAULT_STRENGTH);
   const lit = effects ?? defaults.effects ?? !small(size);
-  // A logo in the brand tone is its layers, each in a colour of its own. A colour asked for wins.
+  // An icon in the brand tone is its layers, each in a colour of its own. A colour asked for wins.
   const branded = chosen === "brand" && color === undefined ? drawing.brand : undefined;
   const layers: Layer[] = branded
     ? branded.map((layer, at) => ({

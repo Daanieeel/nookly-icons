@@ -44,7 +44,7 @@ function Picture({
   const { over, overWidth = 1.9, overMove, badge } = drawing;
   const { tone, theme, pressed, ...rest } = props;
   const dancer = useDancer(dance, pressed, FRAMES, prefersLessMotion);
-  const { front, hole, mark, inlay, brand, sheets, inFront } = plan(drawing, tone, theme);
+  const { front, hole, mark, brand, sheets, inFront } = plan(drawing, tone, theme);
   const holes = `${id}-hole`;
   const marks = `${id}-mark`;
   const clear = `${id}-clear`;
@@ -72,7 +72,6 @@ function Picture({
           <Parts parts={front} paint={INK} brand={brand} />
         </G>
       </G>
-      {brand && inlay.length > 0 && <Parts parts={inlay} paint={INK} brand={brand} />}
       {over && (
         <Movable move={overMove}>
           <Path

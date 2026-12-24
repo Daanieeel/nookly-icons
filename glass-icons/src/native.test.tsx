@@ -156,14 +156,14 @@ describe("ids", () => {
     }
   });
 
-  it("are unique between copies of a logo in its brand tone", () => {
-    const { WindowsIcon, AppleLogoIcon } = native;
+  it("are unique between copies of an icon in its brand tone", () => {
+    const { JsonIcon, CsvIcon } = native;
     const ids = idsOf(
       drawAll(
         <Fragment>
-          <WindowsIcon tone="brand" />
-          <WindowsIcon tone="brand" />
-          <AppleLogoIcon tone="brand" />
+          <JsonIcon tone="brand" />
+          <JsonIcon tone="brand" />
+          <CsvIcon tone="brand" />
         </Fragment>,
       ),
     );
@@ -232,7 +232,7 @@ describe("light effects", () => {
 });
 
 describe("the props", () => {
-  const { CalendarIcon, WindowsIcon, PlusIcon } = native;
+  const { CalendarIcon, JsonIcon, PlusIcon } = native;
   const stops = (element: ReactElement, suffix: string) => {
     const gradient = find(draw(element), "LinearGradient").find((node) =>
       String(node.props.id).endsWith(suffix),
@@ -299,11 +299,8 @@ describe("the props", () => {
     ).toEqual(lookFor(null, "light", 0.25).back);
   });
 
-  it("paints a logo in its brand colours, and a badge on an icon that has one", () => {
-    const logo = find(draw(<WindowsIcon tone="brand" />), "LinearGradient").filter((node) =>
-      String(node.props.id).endsWith("-back"),
-    );
-    expect(logo.length).toBeGreaterThan(1);
+  it("paints a file type in its brand colour, and a badge on an icon that has one", () => {
+    expect(stops(<JsonIcon tone="brand" />, "-back")).not.toEqual(stops(<JsonIcon />, "-back"));
     expect(find(draw(<PlusIcon />), "Mask").length).toBeGreaterThan(0);
     const Badged = native.ClockPlusIcon;
     expect(find(draw(<Badged />), "Mask").map((mask) => String(mask.props.id))).toEqual(

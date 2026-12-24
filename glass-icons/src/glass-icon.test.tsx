@@ -2,7 +2,6 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import * as library from "./index.ts";
 import {
-  AppleLogoIcon,
   CalendarIcon,
   ChartIcon,
   ClockEditIcon,
@@ -26,8 +25,7 @@ import {
   AlarmClockIcon,
   FileTimeIcon,
   HourglassIcon,
-  LinuxIcon,
-  WindowsIcon,
+  JsonIcon,
 } from "./index.ts";
 
 afterEach(cleanup);
@@ -492,30 +490,17 @@ describe("the brand tone", () => {
       stop.getAttribute("stop-color"),
     );
 
-  it("draws every part of a logo as glass of its own", () => {
-    expect(panes(<WindowsIcon tone="brand" />)).toBe(4);
-    expect(panes(<LinuxIcon tone="brand" />)).toBe(5);
-    expect(panes(<AppleLogoIcon tone="brand" />)).toBe(1);
+  it("paints a file type in the colour of its type", () => {
+    expect(colours(<JsonIcon tone="brand" />)).toContain("#ca8a04");
+    expect(colours(<JsonIcon />)).not.toContain("#ca8a04");
   });
 
-  it("draws a logo in one piece in any other tone", () => {
-    expect(panes(<WindowsIcon />)).toBe(1);
-    expect(panes(<WindowsIcon tone="color" />)).toBe(1);
-  });
-
-  it("gives each pane of Windows its colour", () => {
-    expect(colours(<WindowsIcon tone="brand" />)).toEqual(
-      expect.arrayContaining(["#f25022", "#7fba00", "#00a4ef", "#ffb900"]),
-    );
-  });
-
-  it("follows the surface: the Apple logo is white on a dark one", () => {
-    expect(colours(<AppleLogoIcon tone="brand" />)).toContain("#1d1d1f");
-    expect(colours(<AppleLogoIcon tone="brand" theme="dark" />)).toContain("#f5f5f7");
+  it("follows the surface: the colour is lighter on a dark one", () => {
+    expect(colours(<JsonIcon tone="brand" theme="dark" />)).toContain("#fbbf24");
   });
 
   it("lets a colour that is asked for win", () => {
-    expect(panes(<WindowsIcon tone="brand" color="#3b82f6" />)).toBe(1);
+    expect(colours(<JsonIcon tone="brand" color="#3b82f6" />)).not.toContain("#ca8a04");
   });
 
   it("leaves an icon without a brand grey", () => {

@@ -166,7 +166,7 @@ describe("ids", () => {
 });
 
 describe("the props", () => {
-  const { HomeIcon, LinuxIcon, WindowsIcon, AppleLogoIcon, ClockPlusIcon } = native;
+  const { HomeIcon, CsvIcon, ClockPlusIcon } = native;
 
   it("sizes the icon, and takes any other prop of the svg", () => {
     const svg = draw(<HomeIcon size={40} testID="home" />);
@@ -189,14 +189,10 @@ describe("the props", () => {
     expect(fillsOf(svg)).toContain("currentColor");
   });
 
-  it("paints a logo in its brand colours, and leaves other icons as they are", () => {
-    expect(
-      fillsOf(draw(<WindowsIcon tone="brand" />)).filter((fill) => fill.startsWith("#")).length,
-    ).toBeGreaterThan(1);
-    expect(fillsOf(draw(<AppleLogoIcon tone="brand" />))).toEqual(fillsOf(draw(<AppleLogoIcon />)));
+  it("paints a file type in its brand colour, and leaves other icons as they are", () => {
+    expect(fillsOf(draw(<CsvIcon tone="brand" />))).toContain("#0D9488");
+    expect(fillsOf(draw(<CsvIcon tone="brand" theme="dark" />))).toContain("#2DD4BF");
     expect(fillsOf(draw(<HomeIcon tone="brand" />))).toEqual(fillsOf(draw(<HomeIcon />)));
-    expect(fillsOf(draw(<LinuxIcon tone="brand" theme="dark" />))).toContain("#4B4B57");
-    expect(fillsOf(draw(<LinuxIcon tone="brand" />))).toContain("#16161B");
   });
 
   it("has a badge on an icon that has one", () => {

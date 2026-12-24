@@ -21,7 +21,7 @@ export interface Sign {
 export const BADGE = { cx: 17.6, cy: 17.6, r: 6.2 };
 export const CLEAR = 8.4;
 
-/// One part of a logo in its brand colour: its own back shape and pane of glass. Layers lie on
+/// One part of an icon in its brand colour: its own back shape and pane of glass. Layers lie on
 /// top of each other, the last in front.
 export interface BrandLayer extends Partial<
   Pick<Drawing, "back" | "front" | "hole" | "mark" | "shine">

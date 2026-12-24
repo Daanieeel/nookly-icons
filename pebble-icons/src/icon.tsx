@@ -45,7 +45,7 @@ function Picture({ drawing, ...props }: PebbleIconProps & { drawing: Drawing }) 
   const id = `pebble-${useId().replace(/[^\w-]/g, "")}`;
   const { over, overWidth = 1.9, overMove, badge } = drawing;
   const { tone, theme, ...rest } = props;
-  const { front, hole, mark, inlay, brand, sheets, inFront } = plan(drawing, tone, theme);
+  const { front, hole, mark, brand, sheets, inFront } = plan(drawing, tone, theme);
   const icon = drawing.name;
   const holes = `${id}-hole`;
   const marks = `${id}-mark`;
@@ -74,7 +74,6 @@ function Picture({ drawing, ...props }: PebbleIconProps & { drawing: Drawing }) 
           <Parts icon={icon} parts={front} paint={INK} brand={brand} />
         </g>
       </g>
-      {brand && inlay.length > 0 && <Parts icon={icon} parts={inlay} paint={INK} brand={brand} />}
       {over && (
         <Movable icon={icon} move={overMove}>
           <path

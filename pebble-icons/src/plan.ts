@@ -9,8 +9,7 @@ export interface Plan {
   front: Part[];
   hole: Part[];
   mark: Part[];
-  inlay: Part[];
-  /// The surface a logo in its brand tone sits on. Nothing without the tone.
+  /// The surface an icon in its brand tone sits on. Nothing without the tone.
   brand: Surface | undefined;
   /// The back shape, in one piece or in the sheets of a stack, the one behind first.
   sheets: Part[][];
@@ -23,11 +22,11 @@ export function plan(
   tone: "mono" | "brand" | undefined,
   theme: Surface | undefined,
 ): Plan {
-  const { back = [], front, hole = [], mark = [], inlay = [] } = drawing;
+  const { back = [], front, hole = [], mark = [] } = drawing;
   const brand: Surface | undefined = tone === "brand" ? (theme ?? "light") : undefined;
   // A back shape is one shape, however many parts it has, unless the parts are sheets of a stack.
   const stack = back.some((part) => part.opacity !== undefined);
   const sheets = stack ? back.map((part) => [part]) : back.length > 0 ? [back] : [];
   const inFront = sheets.map((_, at) => [...sheets.slice(at + 1).flat(), ...front]);
-  return { back, front, hole, mark, inlay, brand, sheets, inFront };
+  return { back, front, hole, mark, brand, sheets, inFront };
 }

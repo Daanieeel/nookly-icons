@@ -4,11 +4,9 @@ import { createDuotoneIcon } from "./icon.tsx";
 import * as library from "./index.ts";
 import { rect } from "./parts.tsx";
 import {
-  AppleLogoIcon,
   CalendarPlusIcon,
   HomeIcon,
-  LinuxIcon,
-  WindowsIcon,
+  CsvIcon,
   SearchIcon,
   StackIcon,
   type DuotoneIcon,
@@ -18,7 +16,6 @@ afterEach(cleanup);
 
 const FAMILIES = [
   "arrows",
-  "brands",
   "calendar",
   "core",
   "devices",
@@ -42,7 +39,7 @@ function svgOf(node: React.ReactElement): SVGSVGElement {
 
 describe("the set", () => {
   it("has the drawings it advertises", () => {
-    expect(ICONS).toHaveLength(386);
+    expect(ICONS).toHaveLength(356);
     expect(ICONS.map(([name]) => name)).toEqual(expect.arrayContaining(["HomeIcon", "TagIcon"]));
   });
 
@@ -133,29 +130,21 @@ describe("the brand tone", () => {
   const fills = (svg: SVGSVGElement) =>
     [...svg.querySelectorAll("[fill]")].map((node) => node.getAttribute("fill"));
 
-  it("paints the Windows panes in their four colours", () => {
-    expect(fills(svgOf(<WindowsIcon tone="brand" />))).toEqual(
-      expect.arrayContaining(["#F25022", "#7FBA00", "#00A4EF", "#FFB900"]),
-    );
+  it("paints a file type in the colour of its type", () => {
+    expect(fills(svgOf(<CsvIcon tone="brand" />))).toContain("#0D9488");
+    expect(fills(svgOf(<CsvIcon />))).not.toContain("#0D9488");
   });
 
-  it("keeps the colour of the text without it", () => {
-    expect(fills(svgOf(<WindowsIcon />))).not.toContain("#F25022");
-    expect(fills(svgOf(<LinuxIcon />))).not.toContain("#F5B400");
+  it("uses a lighter colour on a dark surface", () => {
+    expect(fills(svgOf(<CsvIcon tone="brand" theme="dark" />))).toContain("#2DD4BF");
   });
 
-  it("gives Linux a lighter body on a dark surface", () => {
-    expect(fills(svgOf(<LinuxIcon tone="brand" />))).toContain("#16161B");
-    expect(fills(svgOf(<LinuxIcon tone="brand" theme="dark" />))).toContain("#4B4B57");
-  });
-
-  it("leaves the Apple logo and every other icon in the colour of the text", () => {
-    expect(fills(svgOf(<AppleLogoIcon tone="brand" />))).toEqual(fills(svgOf(<AppleLogoIcon />)));
+  it("leaves every other icon in the colour of the text", () => {
     expect(fills(svgOf(<HomeIcon tone="brand" />))).toEqual(fills(svgOf(<HomeIcon />)));
   });
 
   it("does not hand its props on to the svg", () => {
-    const svg = svgOf(<LinuxIcon tone="brand" theme="dark" />);
+    const svg = svgOf(<CsvIcon tone="brand" theme="dark" />);
     expect(svg.hasAttribute("tone")).toBe(false);
     expect(svg.hasAttribute("theme")).toBe(false);
   });
