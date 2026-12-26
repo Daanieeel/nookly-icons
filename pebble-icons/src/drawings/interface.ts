@@ -149,7 +149,8 @@ export const EyeOffIcon = /* @__PURE__ */ defineDrawing({
     ]),
   ],
   hole: [
-    circle(12, 12, 4.6),
+    path("M9.89 7.91A4.6 4.6 0 0 1 16.09 14.11Z"),
+    path("M14.11 16.09A4.6 4.6 0 0 1 7.91 9.89Z"),
     ...moving("strike", [
       line("M4.92 1.88l17.2 17.2M1.88 4.92l17.2 17.2", 1.5),
     ]),

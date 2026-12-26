@@ -51,7 +51,16 @@ const EYE = drawn("eye", BLUE, {
 });
 
 export const EyeIcon = /* @__PURE__ */ defineDrawing(EYE);
-export const EyeOffIcon = /* @__PURE__ */ defineDrawing(struck("eye-off", EYE));
+// The pupil is cut in two halves, so that the strike runs through it unbroken.
+export const EyeOffIcon = /* @__PURE__ */ defineDrawing(
+  struck("eye-off", {
+    ...EYE,
+    hole: [
+      path("M9.89 7.91A4.6 4.6 0 0 1 16.09 14.11Z"),
+      path("M14.11 16.09A4.6 4.6 0 0 1 7.91 9.89Z"),
+    ],
+  }),
+);
 
 const FUNNEL = drawn("filter", TEAL, {
   front: [
