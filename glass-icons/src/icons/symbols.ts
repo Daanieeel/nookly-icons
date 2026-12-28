@@ -31,6 +31,7 @@ export const FlagOffIcon = /* @__PURE__ */ createGlassIcon(drawings.FlagOffIcon)
 export const FlagPennantIcon = /* @__PURE__ */ createGlassIcon(drawings.FlagPennantIcon);
 export const FlagSwallowtailIcon = /* @__PURE__ */ createGlassIcon(drawings.FlagSwallowtailIcon);
 export const GitCompareIcon = /* @__PURE__ */ createGlassIcon(drawings.GitCompareIcon);
+export const GitMergeIcon = /* @__PURE__ */ createGlassIcon(drawings.GitMergeIcon);
 export const GripHorizontalIcon = /* @__PURE__ */ createGlassIcon(drawings.GripHorizontalIcon);
 export const GripVerticalIcon = /* @__PURE__ */ createGlassIcon(drawings.GripVerticalIcon);
 export const HierarchyIcon = /* @__PURE__ */ createGlassIcon(drawings.HierarchyIcon);

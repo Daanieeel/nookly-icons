@@ -470,3 +470,16 @@ export const WrenchIcon = /* @__PURE__ */ defineDrawing(
     shine: [path("M5.2 5C5.6 3.8 6.6 3 7.8 2.8")],
   }),
 );
+
+export const ClickIcon = /* @__PURE__ */ defineDrawing(
+  drawn("click", BLUE, {
+    front: [
+      ...moving("pointer", [
+        path("M9.2 10.8Q8.4 8.4 10.8 9.2L21.2 13.1Q23.4 14 21.2 14.9L17.4 16.2Q16.5 16.5 16.2 17.4L14.9 21.2Q14 23.4 13.1 21.2Z"),
+      ]),
+      ...moving("rays", [
+        line("M9 1.8v2.4M1.8 9h2.4M3.9 3.9l1.7 1.7M14.2 3.9l-1.7 1.7M3.9 14.2l1.7-1.7", 2.4),
+      ]),
+    ],
+  }),
+);

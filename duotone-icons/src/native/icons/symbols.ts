@@ -80,6 +80,10 @@ export const GitCompareIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.GitCompareIcon,
   dances.GitCompareIcon,
 );
+export const GitMergeIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.GitMergeIcon,
+  dances.GitMergeIcon,
+);
 export const GripHorizontalIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.GripHorizontalIcon,
   dances.GripHorizontalIcon,

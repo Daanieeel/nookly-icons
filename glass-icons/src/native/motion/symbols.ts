@@ -121,6 +121,11 @@ export const GitCompareIcon: Dance = {
   to: { at: [18.4, 18.6], acts: [{ frames: "pop", time: 0.5, delay: 0.3 }] },
 };
 
+export const GitMergeIcon: Dance = {
+  top: { at: [5.8, 5.4], acts: [{ frames: "pop", time: 0.5 }] },
+  merged: { at: [18, 18.4], acts: [{ frames: "pop", time: 0.5, delay: 0.34 }] },
+};
+
 export const GripHorizontalIcon: Dance = {
   front: { acts: [{ frames: "lunge-up", time: 0.55 }] },
   back: { acts: [{ frames: "lunge-down", time: 0.55 }] },

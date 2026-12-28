@@ -28,6 +28,7 @@ export const CircleXIcon = /* @__PURE__ */ createGlassIcon(
   drawings.CircleXIcon,
   dances.CircleXIcon,
 );
+export const ClickIcon = /* @__PURE__ */ createGlassIcon(drawings.ClickIcon, dances.ClickIcon);
 export const ConfettiIcon = /* @__PURE__ */ createGlassIcon(
   drawings.ConfettiIcon,
   dances.ConfettiIcon,

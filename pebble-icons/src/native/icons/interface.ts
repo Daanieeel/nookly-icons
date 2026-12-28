@@ -28,6 +28,7 @@ export const CircleXIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.CircleXIcon,
   dances.CircleXIcon,
 );
+export const ClickIcon = /* @__PURE__ */ createPebbleIcon(drawings.ClickIcon, dances.ClickIcon);
 export const ConfettiIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.ConfettiIcon,
   dances.ConfettiIcon,

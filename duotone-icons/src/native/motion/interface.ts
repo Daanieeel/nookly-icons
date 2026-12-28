@@ -48,6 +48,11 @@ export const CircleXIcon: Dance = {
   mark: { at: [12, 12], acts: [{ frames: "spin", time: 0.55 }] },
 };
 
+export const ClickIcon: Dance = {
+  pointer: { at: [14, 14], acts: [{ frames: "thud", time: 0.55 }] },
+  rays: { at: [9, 9], acts: [{ frames: "pop", time: 0.5, delay: 0.2 }] },
+};
+
 export const ConfettiIcon: Dance = {
   cone: { at: [2.4, 21.6], acts: [{ frames: "recoil", time: 0.6 }] },
   "bit-1": { at: [19, 15.4], acts: [{ frames: "burst-a", time: 0.7, delay: 0.1 }] },

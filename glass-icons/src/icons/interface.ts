@@ -12,6 +12,7 @@ export const CircleAlertIcon = /* @__PURE__ */ createGlassIcon(drawings.CircleAl
 export const CircleCheckIcon = /* @__PURE__ */ createGlassIcon(drawings.CircleCheckIcon);
 export const CircleInfoIcon = /* @__PURE__ */ createGlassIcon(drawings.CircleInfoIcon);
 export const CircleXIcon = /* @__PURE__ */ createGlassIcon(drawings.CircleXIcon);
+export const ClickIcon = /* @__PURE__ */ createGlassIcon(drawings.ClickIcon);
 export const ConfettiIcon = /* @__PURE__ */ createGlassIcon(drawings.ConfettiIcon);
 export const EraserIcon = /* @__PURE__ */ createGlassIcon(drawings.EraserIcon);
 export const EyeIcon = /* @__PURE__ */ createGlassIcon(drawings.EyeIcon);

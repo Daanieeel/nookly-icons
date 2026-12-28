@@ -217,6 +217,12 @@ export const symbols: Table = {
       0.3,
     ),
   ],
+  "git-merge": [
+    pop("top", { at: [5.8, 5.4] }),
+    draw("trunk", { delay: 0.12 }),
+    draw("branch", { delay: 0.12, time: 0.45 }),
+    pop("merged", { at: [18, 18.4], delay: 0.34 }),
+  ],
   hierarchy: [
     pop("node-1", { at: [12, 5.2] }),
     draw("back", { delay: 0.1 }),

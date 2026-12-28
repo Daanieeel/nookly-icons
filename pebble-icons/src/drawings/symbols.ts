@@ -799,3 +799,21 @@ export const PercentIcon = /* @__PURE__ */ defineDrawing({
     circle(17.6, 17.6, 1.5),
   ],
 });
+
+export const GitMergeIcon = /* @__PURE__ */ defineDrawing({
+  name: "git-merge",
+  front: [
+    ...moving("trunk", [
+      line("M5.8 21.4V9.4", 2.8),
+    ]),
+    ...moving("branch", [
+      line("M5.8 9.4c.8 5.3 5 9 8.3 9", 2.8),
+    ]),
+    ...moving("top", [
+      circle(5.8, 5.4, 3.9),
+    ]),
+    ...moving("merged", [
+      circle(18, 18.4, 3.9),
+    ]),
+  ],
+});

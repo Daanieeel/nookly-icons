@@ -12,6 +12,7 @@ export const CircleAlertIcon = /* @__PURE__ */ createDuotoneIcon(drawings.Circle
 export const CircleCheckIcon = /* @__PURE__ */ createDuotoneIcon(drawings.CircleCheckIcon);
 export const CircleInfoIcon = /* @__PURE__ */ createDuotoneIcon(drawings.CircleInfoIcon);
 export const CircleXIcon = /* @__PURE__ */ createDuotoneIcon(drawings.CircleXIcon);
+export const ClickIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ClickIcon);
 export const ConfettiIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ConfettiIcon);
 export const EraserIcon = /* @__PURE__ */ createDuotoneIcon(drawings.EraserIcon);
 export const EyeIcon = /* @__PURE__ */ createDuotoneIcon(drawings.EyeIcon);

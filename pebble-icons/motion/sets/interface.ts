@@ -197,6 +197,7 @@ export const interfaceIcons: Table = {
   "octagon-alert": [shake("front", { at: [12, 22] }), alarm("mark", { at: [12, 18.6] })],
   eye: [wink(["front", "over"], { at: [12, 12] })],
   "eye-off": [shake("front", { at: [12, 12] })],
+  click: [thud("pointer", { at: [14, 14] }), pop("rays", { at: [9, 9], delay: 0.2 })],
   filter: [funnel("front", { at: [12, 13] })],
   "filter-off": [shake("front", { at: [12, 13] })],
   tag: [dangle("front", { at: [7.8, 7.8] })],

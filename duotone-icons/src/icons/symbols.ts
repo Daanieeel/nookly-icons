@@ -31,6 +31,7 @@ export const FlagOffIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FlagOffIco
 export const FlagPennantIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FlagPennantIcon);
 export const FlagSwallowtailIcon = /* @__PURE__ */ createDuotoneIcon(drawings.FlagSwallowtailIcon);
 export const GitCompareIcon = /* @__PURE__ */ createDuotoneIcon(drawings.GitCompareIcon);
+export const GitMergeIcon = /* @__PURE__ */ createDuotoneIcon(drawings.GitMergeIcon);
 export const GripHorizontalIcon = /* @__PURE__ */ createDuotoneIcon(drawings.GripHorizontalIcon);
 export const GripVerticalIcon = /* @__PURE__ */ createDuotoneIcon(drawings.GripVerticalIcon);
 export const HierarchyIcon = /* @__PURE__ */ createDuotoneIcon(drawings.HierarchyIcon);

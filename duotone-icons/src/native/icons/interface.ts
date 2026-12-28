@@ -28,6 +28,7 @@ export const CircleXIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.CircleXIcon,
   dances.CircleXIcon,
 );
+export const ClickIcon = /* @__PURE__ */ createDuotoneIcon(drawings.ClickIcon, dances.ClickIcon);
 export const ConfettiIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.ConfettiIcon,
   dances.ConfettiIcon,

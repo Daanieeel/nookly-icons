@@ -144,6 +144,13 @@ export const GitCompareIcon = /* @__PURE__ */ symbol(
     ],
   },
 );
+// A branch joining the main line.
+export const GitMergeIcon = /* @__PURE__ */ symbol("git-merge", [
+  ...moving("trunk", [line("M5.8 21.4V9.4", 2.8)]),
+  ...moving("branch", [line("M5.8 9.4c.8 5.3 5 9 8.3 9", 2.8)]),
+  ...moving("top", [circle(5.8, 5.4, 3.9)]),
+  ...moving("merged", [circle(18, 18.4, 3.9)]),
+]);
 export const HierarchyIcon = /* @__PURE__ */ symbol(
   "hierarchy",
   [
