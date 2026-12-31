@@ -348,3 +348,80 @@ export const RunnerIcon = /* @__PURE__ */ defineDrawing({
     path("M10 8.6Q10 7.9 10.6 8.3L15.4 11.4Q16 12 15.4 12.6L10.6 15.7Q10 16.1 10 15.4Z"),
   ],
 });
+
+export const VolumeIcon = /* @__PURE__ */ defineDrawing({
+  name: "volume",
+  front: [
+    path("M1.8 9.6Q1.8 7.8 3.6 7.8H6L10.6 3.6Q13 1.6 13 4.8V19.2Q13 22.4 10.6 20.4L6 16.2H3.6Q1.8 16.2 1.8 14.4Z"),
+  ],
+});
+
+export const VolumeLowIcon = /* @__PURE__ */ defineDrawing({
+  name: "volume-low",
+  front: [
+    path("M1.8 9.6Q1.8 7.8 3.6 7.8H6L10.6 3.6Q13 1.6 13 4.8V19.2Q13 22.4 10.6 20.4L6 16.2H3.6Q1.8 16.2 1.8 14.4Z"),
+    ...moving("arc-1", [
+      line("M16.2 9a4.4 4.4 0 0 1 0 6", 2.5),
+    ]),
+  ],
+});
+
+export const VolumeHighIcon = /* @__PURE__ */ defineDrawing({
+  name: "volume-high",
+  front: [
+    path("M1.8 9.6Q1.8 7.8 3.6 7.8H6L10.6 3.6Q13 1.6 13 4.8V19.2Q13 22.4 10.6 20.4L6 16.2H3.6Q1.8 16.2 1.8 14.4Z"),
+    ...moving("arc-1", [
+      line("M16.2 9a4.4 4.4 0 0 1 0 6", 2.5),
+    ]),
+    ...moving("arc-2", [
+      line("M19.6 5.8a9.2 9.2 0 0 1 0 12.4", 2.5),
+    ]),
+  ],
+});
+
+export const VolumeXIcon = /* @__PURE__ */ defineDrawing({
+  name: "volume-x",
+  front: [
+    path("M1.8 9.6Q1.8 7.8 3.6 7.8H6L10.6 3.6Q13 1.6 13 4.8V19.2Q13 22.4 10.6 20.4L6 16.2H3.6Q1.8 16.2 1.8 14.4Z"),
+    ...moving("cross", [
+      line("M16.6 9.4l5.2 5.2M21.8 9.4l-5.2 5.2", 2.8),
+    ]),
+  ],
+});
+
+export const VolumeOffIcon = /* @__PURE__ */ defineDrawing({
+  name: "volume-off",
+  front: [
+    path("M1.8 9.6Q1.8 7.8 3.6 7.8H6L10.6 3.6Q13 1.6 13 4.8V19.2Q13 22.4 10.6 20.4L6 16.2H3.6Q1.8 16.2 1.8 14.4Z"),
+    ...moving("arc-1", [
+      line("M16.2 9a4.4 4.4 0 0 1 0 6", 2.5),
+    ]),
+    ...moving("arc-2", [
+      line("M19.6 5.8a9.2 9.2 0 0 1 0 12.4", 2.5),
+    ]),
+    ...moving("strike", [
+      line("M3.4 3.4l17.2 17.2", 2.8),
+    ]),
+  ],
+  hole: [
+    ...moving("strike", [
+      line("M4.92 1.88l17.2 17.2M1.88 4.92l17.2 17.2", 1.5),
+    ]),
+  ],
+});
+
+export const VolumePlusIcon = /* @__PURE__ */ defineDrawing({
+  name: "volume-plus",
+  front: [
+    path("M1.8 9.6Q1.8 7.8 3.6 7.8H6L10.6 3.6Q13 1.6 13 4.8V19.2Q13 22.4 10.6 20.4L6 16.2H3.6Q1.8 16.2 1.8 14.4Z"),
+  ],
+  badge: { sign: "M17.6 14.4v6.4M14.4 17.6h6.4" },
+});
+
+export const VolumeMinusIcon = /* @__PURE__ */ defineDrawing({
+  name: "volume-minus",
+  front: [
+    path("M1.8 9.6Q1.8 7.8 3.6 7.8H6L10.6 3.6Q13 1.6 13 4.8V19.2Q13 22.4 10.6 20.4L6 16.2H3.6Q1.8 16.2 1.8 14.4Z"),
+  ],
+  badge: { sign: "M14.4 17.6h6.4" },
+});

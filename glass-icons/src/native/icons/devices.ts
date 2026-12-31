@@ -62,6 +62,31 @@ export const TerminalIcon = /* @__PURE__ */ createGlassIcon(
   dances.TerminalIcon,
 );
 export const UnplugIcon = /* @__PURE__ */ createGlassIcon(drawings.UnplugIcon, dances.UnplugIcon);
+export const VolumeHighIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.VolumeHighIcon,
+  dances.VolumeHighIcon,
+);
+export const VolumeIcon = /* @__PURE__ */ createGlassIcon(drawings.VolumeIcon, dances.VolumeIcon);
+export const VolumeLowIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.VolumeLowIcon,
+  dances.VolumeLowIcon,
+);
+export const VolumeMinusIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.VolumeMinusIcon,
+  dances.VolumeMinusIcon,
+);
+export const VolumeOffIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.VolumeOffIcon,
+  dances.VolumeOffIcon,
+);
+export const VolumePlusIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.VolumePlusIcon,
+  dances.VolumePlusIcon,
+);
+export const VolumeXIcon = /* @__PURE__ */ createGlassIcon(
+  drawings.VolumeXIcon,
+  dances.VolumeXIcon,
+);
 export const WebhookIcon = /* @__PURE__ */ createGlassIcon(
   drawings.WebhookIcon,
   dances.WebhookIcon,

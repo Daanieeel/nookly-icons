@@ -176,7 +176,7 @@ import { TrashIcon } from "@nookly/pebble-icons/native";
 
 ## Icons
 
-358 icons, from `AlarmClockIcon` to `ZoomOutIcon`. They are exported from the package, and
+365 icons, from `AlarmClockIcon` to `ZoomOutIcon`. They are exported from the package, and
 by family from `@nookly/pebble-icons/icons/<family>` (`arrows`, `calendar`, `core`,
 `devices`, `documents`, `editor`, `interface`, `symbols` and `world`), so a bundler that does not
 shake trees can take only a family.
@@ -240,6 +240,8 @@ shake trees can take only a family.
 `TagIcon`, `TagOffIcon`, `TargetArrowIcon`, `TargetIcon`, `TerminalIcon`, `TextIcon`,
 `TextSizeIcon`, `TimelineIcon`, `ToggleIcon`, `TopologyIcon`, `TransformIcon`, `TrashIcon`,
 `TrashXIcon`, `TrendingDownIcon`, `TrendingUpIcon`, `TrophyIcon`, `UnlinkIcon`, `UnplugIcon`,
-`UploadIcon`, `UserCircleIcon`, `UserIcon`, `UserMinusIcon`, `UsersIcon`, `VennIcon`, `WandIcon`,
-`WarningIcon`, `WebhookIcon`, `WifiIcon`, `WifiOffIcon`, `WorldIcon`, `WrenchIcon`, `WritingIcon`,
-`XmlIcon`, `YamlIcon`, `ZoomInIcon`, `ZoomOutIcon`.
+`UploadIcon`, `UserCircleIcon`, `UserIcon`, `UserMinusIcon`, `UsersIcon`, `VennIcon`,
+`VolumeHighIcon`, `VolumeIcon`, `VolumeLowIcon`, `VolumeMinusIcon`, `VolumeOffIcon`,
+`VolumePlusIcon`, `VolumeXIcon`, `WandIcon`, `WarningIcon`, `WebhookIcon`, `WifiIcon`,
+`WifiOffIcon`, `WorldIcon`, `WrenchIcon`, `WritingIcon`, `XmlIcon`, `YamlIcon`, `ZoomInIcon`,
+`ZoomOutIcon`.

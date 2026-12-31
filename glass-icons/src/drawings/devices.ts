@@ -1,8 +1,8 @@
 /// Screens, machines and what plugs into them.
 
-import { defineDrawing } from "../drawing.ts";
+import { type Drawing, defineDrawing } from "../drawing.ts";
 import { circle, line, path, rect, moving, turned } from "../geometry.ts";
-import { BERRY, BLUE, CLOUD_BACK, CLOUD_FRONT, CLOUD_SHINE, EXCLAMATION, PINK, SLATE, TEAL, badged, drawn, struck, GRAPE, ORANGE } from "./shapes.ts";
+import { BERRY, BLUE, CLOUD_BACK, CLOUD_FRONT, CLOUD_SHINE, EXCLAMATION, MINUS, PINK, PLUS, SLATE, TEAL, badged, drawn, struck, GRAPE, ORANGE } from "./shapes.ts";
 
 const DESKTOP = drawn("desktop", TEAL, {
   back: [rect(8.4, 15, 7.2, 6.6, 1.6), rect(6, 19.4, 12, 3, 1.5)],
@@ -238,3 +238,33 @@ export const RunnerIcon = /* @__PURE__ */ defineDrawing(
     mark: [path("M10 8.6Q10 7.9 10.6 8.3L15.4 11.4Q16 12 15.4 12.6L10.6 15.7Q10 16.1 10 15.4Z")],
   }),
 );
+
+// A speaker: its box lies behind the cone.
+const SPEAKER = drawn("volume", PINK, {
+  back: [rect(1.6, 7.6, 8, 8.8, 2.6)],
+  front: [
+    path("M5.6 10.2Q5.6 9 6.6 8.2L11 3.8Q13.4 1.6 13.4 4.8V19.2Q13.4 22.4 11 20.2L6.6 15.8Q5.6 15 5.6 13.8Z"),
+  ],
+});
+const QUIET = moving("arc-1", [line("M16.2 9a4.4 4.4 0 0 1 0 6", 2.5)]);
+const LOUD = [...QUIET, ...moving("arc-2", [line("M19.6 5.8a9.2 9.2 0 0 1 0 12.4", 2.5)])];
+const LOUD_SPEAKER: Drawing = { ...SPEAKER, name: "volume-high", front: [...SPEAKER.front, ...LOUD] };
+
+export const VolumeIcon = /* @__PURE__ */ defineDrawing(SPEAKER);
+export const VolumeLowIcon = /* @__PURE__ */ defineDrawing({
+  ...SPEAKER,
+  name: "volume-low",
+  front: [...SPEAKER.front, ...QUIET],
+});
+export const VolumeHighIcon = /* @__PURE__ */ defineDrawing(LOUD_SPEAKER);
+export const VolumeXIcon = /* @__PURE__ */ defineDrawing({
+  ...SPEAKER,
+  name: "volume-x",
+  front: [
+    ...SPEAKER.front,
+    ...moving("cross", [line("M16.6 9.4l5.2 5.2M21.8 9.4l-5.2 5.2", 2.8)]),
+  ],
+});
+export const VolumeOffIcon = /* @__PURE__ */ defineDrawing(struck("volume-off", LOUD_SPEAKER));
+export const VolumePlusIcon = /* @__PURE__ */ defineDrawing(badged("volume-plus", SPEAKER, PLUS));
+export const VolumeMinusIcon = /* @__PURE__ */ defineDrawing(badged("volume-minus", SPEAKER, MINUS));

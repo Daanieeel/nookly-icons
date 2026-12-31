@@ -1157,6 +1157,60 @@
       --glass-play: glass-groove 0.8s ease-in-out;
     }
 
+    .glass-volume__front,
+    .glass-volume__back,
+    .glass-volume-low__front,
+    .glass-volume-low__back,
+    .glass-volume-high__front,
+    .glass-volume-high__back,
+    .glass-volume-x__front,
+    .glass-volume-x__back,
+    .glass-volume-plus__front,
+    .glass-volume-plus__back,
+    .glass-volume-minus__front,
+    .glass-volume-minus__back {
+      transform-origin: 8px 20px;
+      --glass-play: glass-jelly 0.6s ease-in-out;
+    }
+
+    .glass-volume-low__arc-1,
+    .glass-volume-high__arc-1 {
+      transform-origin: 13px 12px;
+      --glass-play: glass-pop 0.5s ease-in-out 0.12s;
+    }
+
+    .glass-volume-high__arc-2 {
+      transform-origin: 13px 12px;
+      --glass-play: glass-pop 0.5s ease-in-out 0.24s;
+    }
+
+    .glass-volume-x__cross {
+      transform-origin: 19.2px 12px;
+      --glass-play: glass-shake 0.6s ease-in-out;
+    }
+
+    .glass-volume-off__front,
+    .glass-volume-off__back,
+    .glass-patch__front,
+    .glass-pencil-ruler__ruler,
+    .glass-wrench__front,
+    .glass-eye-off__front {
+      transform-origin: 12px 12px;
+      --glass-play: glass-shake 0.6s ease-in-out;
+    }
+
+    .glass-volume-off__arc-1,
+    .glass-volume-off__arc-2,
+    .glass-table-off__front,
+    .glass-table-off__back,
+    .glass-ban__front,
+    .glass-circle-off__front,
+    .glass-wifi-off__signal,
+    .glass-wifi-off__arc-1,
+    .glass-wifi-off__arc-2 {
+      --glass-play: glass-shake 0.6s ease-in-out;
+    }
+
     .glass-cloud-download__mark {
       transform-origin: 12px 14.2px;
       --glass-play: glass-fall 0.6s ease-in-out 0.1s;
@@ -1260,14 +1314,6 @@
     .glass-fried-egg__front {
       transform-origin: 12px 22px;
       --glass-play: glass-jelly 0.6s ease-in-out;
-    }
-
-    .glass-patch__front,
-    .glass-pencil-ruler__ruler,
-    .glass-wrench__front,
-    .glass-eye-off__front {
-      transform-origin: 12px 12px;
-      --glass-play: glass-shake 0.6s ease-in-out;
     }
 
     .glass-file-download__mark {
@@ -1804,16 +1850,6 @@
     .glass-table__back {
       transform-origin: 12px 21.6px;
       --glass-play: glass-jelly 0.6s ease-in-out 0.1s;
-    }
-
-    .glass-table-off__front,
-    .glass-table-off__back,
-    .glass-ban__front,
-    .glass-circle-off__front,
-    .glass-wifi-off__signal,
-    .glass-wifi-off__arc-1,
-    .glass-wifi-off__arc-2 {
-      --glass-play: glass-shake 0.6s ease-in-out;
     }
 
     .glass-table-row__back {

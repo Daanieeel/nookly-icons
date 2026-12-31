@@ -140,6 +140,40 @@ export const UnplugIcon: Dance = {
   socket: { acts: [{ frames: "lunge-ne", time: 0.55 }] },
 };
 
+export const VolumeHighIcon: Dance = {
+  front: { at: [8, 20], acts: [{ frames: "jelly", time: 0.6 }] },
+  "arc-1": { at: [13, 12], acts: [{ frames: "pop", time: 0.5, delay: 0.12 }] },
+  "arc-2": { at: [13, 12], acts: [{ frames: "pop", time: 0.5, delay: 0.24 }] },
+};
+
+export const VolumeIcon: Dance = {
+  front: { at: [8, 20], acts: [{ frames: "jelly", time: 0.6 }] },
+};
+
+export const VolumeLowIcon: Dance = {
+  front: { at: [8, 20], acts: [{ frames: "jelly", time: 0.6 }] },
+  "arc-1": { at: [13, 12], acts: [{ frames: "pop", time: 0.5, delay: 0.12 }] },
+};
+
+export const VolumeMinusIcon: Dance = {
+  front: { at: [8, 20], acts: [{ frames: "jelly", time: 0.6 }] },
+};
+
+export const VolumeOffIcon: Dance = {
+  front: { at: [12, 12], acts: [{ frames: "shake", time: 0.6 }] },
+  "arc-1": { acts: [{ frames: "shake", time: 0.6 }] },
+  "arc-2": { acts: [{ frames: "shake", time: 0.6 }] },
+};
+
+export const VolumePlusIcon: Dance = {
+  front: { at: [8, 20], acts: [{ frames: "jelly", time: 0.6 }] },
+};
+
+export const VolumeXIcon: Dance = {
+  front: { at: [8, 20], acts: [{ frames: "jelly", time: 0.6 }] },
+  cross: { at: [19.2, 12], acts: [{ frames: "shake", time: 0.6 }] },
+};
+
 export const WebhookIcon: Dance = {
   "node-top": { at: [12, 5.8], acts: [{ frames: "boing", time: 0.5 }] },
   "node-right": { at: [18.8, 17.8], acts: [{ frames: "boing", time: 0.5, delay: 0.08 }] },

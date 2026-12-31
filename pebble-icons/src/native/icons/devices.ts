@@ -62,6 +62,31 @@ export const TerminalIcon = /* @__PURE__ */ createPebbleIcon(
   dances.TerminalIcon,
 );
 export const UnplugIcon = /* @__PURE__ */ createPebbleIcon(drawings.UnplugIcon, dances.UnplugIcon);
+export const VolumeHighIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.VolumeHighIcon,
+  dances.VolumeHighIcon,
+);
+export const VolumeIcon = /* @__PURE__ */ createPebbleIcon(drawings.VolumeIcon, dances.VolumeIcon);
+export const VolumeLowIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.VolumeLowIcon,
+  dances.VolumeLowIcon,
+);
+export const VolumeMinusIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.VolumeMinusIcon,
+  dances.VolumeMinusIcon,
+);
+export const VolumeOffIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.VolumeOffIcon,
+  dances.VolumeOffIcon,
+);
+export const VolumePlusIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.VolumePlusIcon,
+  dances.VolumePlusIcon,
+);
+export const VolumeXIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.VolumeXIcon,
+  dances.VolumeXIcon,
+);
 export const WebhookIcon = /* @__PURE__ */ createPebbleIcon(
   drawings.WebhookIcon,
   dances.WebhookIcon,

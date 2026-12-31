@@ -242,9 +242,11 @@ import { CalendarIcon } from "@nookly/glass-icons/native";
 `TagIcon`, `TagOffIcon`, `TargetArrowIcon`, `TargetIcon`, `TerminalIcon`, `TextIcon`,
 `TextSizeIcon`, `TimelineIcon`, `ToggleIcon`, `TopologyIcon`, `TransformIcon`, `TrashIcon`,
 `TrashXIcon`, `TrendingDownIcon`, `TrendingUpIcon`, `TrophyIcon`, `UnlinkIcon`, `UnplugIcon`,
-`UploadIcon`, `UserCircleIcon`, `UserIcon`, `UserMinusIcon`, `UsersIcon`, `VennIcon`, `WandIcon`,
-`WarningIcon`, `WebhookIcon`, `WifiIcon`, `WifiOffIcon`, `WorldIcon`, `WrenchIcon`, `WritingIcon`,
-`XmlIcon`, `YamlIcon`, `ZoomInIcon`, `ZoomOutIcon`.
+`UploadIcon`, `UserCircleIcon`, `UserIcon`, `UserMinusIcon`, `UsersIcon`, `VennIcon`,
+`VolumeHighIcon`, `VolumeIcon`, `VolumeLowIcon`, `VolumeMinusIcon`, `VolumeOffIcon`,
+`VolumePlusIcon`, `VolumeXIcon`, `WandIcon`, `WarningIcon`, `WebhookIcon`, `WifiIcon`,
+`WifiOffIcon`, `WorldIcon`, `WrenchIcon`, `WritingIcon`, `XmlIcon`, `YamlIcon`, `ZoomInIcon`,
+`ZoomOutIcon`.
 
 ## Publishing
 

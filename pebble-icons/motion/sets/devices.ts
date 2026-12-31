@@ -190,5 +190,23 @@ export const devices: Table = {
     pop("mark", { at: [12.8, 15.4], delay: 0.3 }),
   ],
   music: [groove("front", { at: [12, 20] })],
+  // The speaker squashes, then the sound comes out wave by wave.
+  volume: [jelly("front", { at: [8, 20] })],
+  "volume-low": [jelly("front", { at: [8, 20] }), pop("arc-1", { at: [13, 12], delay: 0.12 })],
+  "volume-high": [
+    jelly("front", { at: [8, 20] }),
+    ...cascade(
+      pop,
+      [
+        ["arc-1", [13, 12]],
+        ["arc-2", [13, 12]],
+      ],
+      { step: 0.12, delay: 0.12 },
+    ),
+  ],
+  "volume-x": [jelly("front", { at: [8, 20] }), shake("cross", { at: [19.2, 12] })],
+  "volume-off": [shake("front", { at: [12, 12] }), shake("arc-1"), shake("arc-2")],
+  "volume-plus": [jelly("front", { at: [8, 20] })],
+  "volume-minus": [jelly("front", { at: [8, 20] })],
   "cloud-download": [...cloud(), fall("mark", { at: [12, 14.2], delay: 0.1 })],
 };

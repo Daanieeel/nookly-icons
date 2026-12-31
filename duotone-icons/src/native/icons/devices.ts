@@ -62,6 +62,31 @@ export const TerminalIcon = /* @__PURE__ */ createDuotoneIcon(
   dances.TerminalIcon,
 );
 export const UnplugIcon = /* @__PURE__ */ createDuotoneIcon(drawings.UnplugIcon, dances.UnplugIcon);
+export const VolumeHighIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.VolumeHighIcon,
+  dances.VolumeHighIcon,
+);
+export const VolumeIcon = /* @__PURE__ */ createDuotoneIcon(drawings.VolumeIcon, dances.VolumeIcon);
+export const VolumeLowIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.VolumeLowIcon,
+  dances.VolumeLowIcon,
+);
+export const VolumeMinusIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.VolumeMinusIcon,
+  dances.VolumeMinusIcon,
+);
+export const VolumeOffIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.VolumeOffIcon,
+  dances.VolumeOffIcon,
+);
+export const VolumePlusIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.VolumePlusIcon,
+  dances.VolumePlusIcon,
+);
+export const VolumeXIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.VolumeXIcon,
+  dances.VolumeXIcon,
+);
 export const WebhookIcon = /* @__PURE__ */ createDuotoneIcon(
   drawings.WebhookIcon,
   dances.WebhookIcon,

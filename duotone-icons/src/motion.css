@@ -1145,6 +1145,53 @@
       --duotone-play: duotone-groove 0.8s ease-in-out;
     }
 
+    .duotone-volume__front,
+    .duotone-volume-low__front,
+    .duotone-volume-high__front,
+    .duotone-volume-x__front,
+    .duotone-volume-plus__front,
+    .duotone-volume-minus__front {
+      transform-origin: 8px 20px;
+      --duotone-play: duotone-jelly 0.6s ease-in-out;
+    }
+
+    .duotone-volume-low__arc-1,
+    .duotone-volume-high__arc-1 {
+      transform-origin: 13px 12px;
+      --duotone-play: duotone-pop 0.5s ease-in-out 0.12s;
+    }
+
+    .duotone-volume-high__arc-2 {
+      transform-origin: 13px 12px;
+      --duotone-play: duotone-pop 0.5s ease-in-out 0.24s;
+    }
+
+    .duotone-volume-x__cross {
+      transform-origin: 19.2px 12px;
+      --duotone-play: duotone-shake 0.6s ease-in-out;
+    }
+
+    .duotone-volume-off__front,
+    .duotone-patch__front,
+    .duotone-pencil-ruler__ruler,
+    .duotone-wrench__front,
+    .duotone-eye-off__front {
+      transform-origin: 12px 12px;
+      --duotone-play: duotone-shake 0.6s ease-in-out;
+    }
+
+    .duotone-volume-off__arc-1,
+    .duotone-volume-off__arc-2,
+    .duotone-table-off__front,
+    .duotone-table-off__back,
+    .duotone-ban__front,
+    .duotone-circle-off__front,
+    .duotone-wifi-off__signal,
+    .duotone-wifi-off__arc-1,
+    .duotone-wifi-off__arc-2 {
+      --duotone-play: duotone-shake 0.6s ease-in-out;
+    }
+
     .duotone-cloud-download__mark {
       transform-origin: 12px 14.2px;
       --duotone-play: duotone-fall 0.6s ease-in-out 0.1s;
@@ -1255,14 +1302,6 @@
     .duotone-fried-egg__front {
       transform-origin: 12px 22px;
       --duotone-play: duotone-jelly 0.6s ease-in-out;
-    }
-
-    .duotone-patch__front,
-    .duotone-pencil-ruler__ruler,
-    .duotone-wrench__front,
-    .duotone-eye-off__front {
-      transform-origin: 12px 12px;
-      --duotone-play: duotone-shake 0.6s ease-in-out;
     }
 
     .duotone-file-download__mark {
@@ -1799,16 +1838,6 @@
     .duotone-table__back {
       transform-origin: 12px 21.6px;
       --duotone-play: duotone-jelly 0.6s ease-in-out 0.1s;
-    }
-
-    .duotone-table-off__front,
-    .duotone-table-off__back,
-    .duotone-ban__front,
-    .duotone-circle-off__front,
-    .duotone-wifi-off__signal,
-    .duotone-wifi-off__arc-1,
-    .duotone-wifi-off__arc-2 {
-      --duotone-play: duotone-shake 0.6s ease-in-out;
     }
 
     .duotone-table-row__back {
