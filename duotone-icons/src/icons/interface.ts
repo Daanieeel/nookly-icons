@@ -3,7 +3,17 @@
 import * as drawings from "../drawings/interface.ts";
 import { createDuotoneIcon } from "../icon.tsx";
 
+export const BellAlertIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BellAlertIcon);
+export const BellCheckIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BellCheckIcon);
+export const BellClockIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BellClockIcon);
+export const BellDotIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BellDotIcon);
 export const BellIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BellIcon);
+export const BellMinusIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BellMinusIcon);
+export const BellOffIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BellOffIcon);
+export const BellPlusIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BellPlusIcon);
+export const BellRingIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BellRingIcon);
+export const BellSnoozeIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BellSnoozeIcon);
+export const BellXIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BellXIcon);
 export const BoltIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BoltIcon);
 export const BugIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BugIcon);
 export const BulbIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BulbIcon);

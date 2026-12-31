@@ -4,7 +4,44 @@ import * as drawings from "../../drawings/interface.ts";
 import * as dances from "../motion/interface.ts";
 import { createPebbleIcon } from "../icon.tsx";
 
+export const BellAlertIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.BellAlertIcon,
+  dances.BellAlertIcon,
+);
+export const BellCheckIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.BellCheckIcon,
+  dances.BellCheckIcon,
+);
+export const BellClockIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.BellClockIcon,
+  dances.BellClockIcon,
+);
+export const BellDotIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.BellDotIcon,
+  dances.BellDotIcon,
+);
 export const BellIcon = /* @__PURE__ */ createPebbleIcon(drawings.BellIcon, dances.BellIcon);
+export const BellMinusIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.BellMinusIcon,
+  dances.BellMinusIcon,
+);
+export const BellOffIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.BellOffIcon,
+  dances.BellOffIcon,
+);
+export const BellPlusIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.BellPlusIcon,
+  dances.BellPlusIcon,
+);
+export const BellRingIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.BellRingIcon,
+  dances.BellRingIcon,
+);
+export const BellSnoozeIcon = /* @__PURE__ */ createPebbleIcon(
+  drawings.BellSnoozeIcon,
+  dances.BellSnoozeIcon,
+);
+export const BellXIcon = /* @__PURE__ */ createPebbleIcon(drawings.BellXIcon, dances.BellXIcon);
 export const BoltIcon = /* @__PURE__ */ createPebbleIcon(drawings.BoltIcon, dances.BoltIcon);
 export const BugIcon = /* @__PURE__ */ createPebbleIcon(drawings.BugIcon, dances.BugIcon);
 export const BulbIcon = /* @__PURE__ */ createPebbleIcon(drawings.BulbIcon, dances.BulbIcon);

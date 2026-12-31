@@ -1,7 +1,7 @@
 /// The round badge that carries a sign (add, remove, warning) on an icon.
 
 import type { ReactNode } from "react";
-import { BADGE, CLEAR, type Sign } from "./drawing.ts";
+import { BADGE, CLEAR, type Sign, signFill } from "./drawing.ts";
 import { AREA, Movable } from "./parts.tsx";
 
 export type { Sign } from "./drawing.ts";
@@ -29,7 +29,7 @@ export function Badged({
         <rect {...AREA} fill="#fff" />
         <path
           d={sign}
-          fill="#000"
+          fill={signFill(sign)}
           stroke="#000"
           strokeWidth={width}
           strokeLinecap="round"

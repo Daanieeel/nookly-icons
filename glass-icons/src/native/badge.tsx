@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { Circle, Defs, G, Mask, Path, Rect } from "react-native-svg";
-import { BADGE, CLEAR, type Sign } from "../drawing.ts";
+import { BADGE, CLEAR, type Sign, signFill } from "../drawing.ts";
 import { AREA, Movable } from "./parts.tsx";
 
 export function Badged({
@@ -27,7 +27,7 @@ export function Badged({
           <Rect {...AREA} fill="#fff" />
           <Path
             d={sign}
-            fill="#000"
+            fill={signFill(sign)}
             stroke="#000"
             strokeWidth={width}
             strokeLinecap="round"

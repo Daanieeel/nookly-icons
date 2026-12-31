@@ -2,7 +2,7 @@
 
 import { defineDrawing } from "../drawing.ts";
 import { type Part, circle, line, path, rect, turned, moving } from "../geometry.ts";
-import { BERRY, BLUE, DISC, GRAPE, LIME, MINUS, ORANGE, PINK, SLATE, TEAL, YELLOW, badged, drawn, struck, STAR, TILT } from "./shapes.ts";
+import { BERRY, BLUE, DISC, GRAPE, LIME, MINUS, ORANGE, PINK, SLATE, TEAL, YELLOW, badged, drawn, struck, STAR, TILT, CHECK, CLOCK, CROSS, EXCLAMATION, PLUS, SNOOZE } from "./shapes.ts";
 
 export const CircleCheckIcon = /* @__PURE__ */ defineDrawing(
   drawn("circle-check", LIME, {
@@ -152,6 +152,40 @@ export const BellIcon = /* @__PURE__ */ defineDrawing(
       ),
     ],
   }),
+);
+
+// Ringing: the bell drawn smaller, with the sound at its shoulders.
+const SMALL = "translate(2.16 2.96) scale(.82)";
+export const BellRingIcon = /* @__PURE__ */ defineDrawing({
+  ...BellIcon,
+  name: "bell-ring",
+  back: turned(SMALL, BellIcon.back),
+  front: [
+    ...turned(SMALL, BellIcon.front),
+    ...moving("arc-left", [line("M1.6 8.2Q2 4.2 5.2 1.8", 2.4)]),
+    ...moving("arc-right", [line("M22.4 8.2Q22 4.2 18.8 1.8", 2.4)]),
+  ],
+});
+export const BellOffIcon = /* @__PURE__ */ defineDrawing(struck("bell-off", BellIcon));
+// Something unread: a dot on the shoulder, clear of the bell.
+export const BellDotIcon = /* @__PURE__ */ defineDrawing({
+  ...BellIcon,
+  name: "bell-dot",
+  hole: [line("M18.2 5.8h.01", 11.6)],
+  over: "M18.2 5.8h.01",
+  overWidth: 7.6,
+  overMove: "dot",
+});
+export const BellPlusIcon = /* @__PURE__ */ defineDrawing(badged("bell-plus", BellIcon, PLUS));
+export const BellMinusIcon = /* @__PURE__ */ defineDrawing(badged("bell-minus", BellIcon, MINUS));
+export const BellCheckIcon = /* @__PURE__ */ defineDrawing(badged("bell-check", BellIcon, CHECK));
+export const BellAlertIcon = /* @__PURE__ */ defineDrawing(
+  badged("bell-alert", BellIcon, EXCLAMATION),
+);
+export const BellXIcon = /* @__PURE__ */ defineDrawing(badged("bell-x", BellIcon, CROSS));
+export const BellClockIcon = /* @__PURE__ */ defineDrawing(badged("bell-clock", BellIcon, CLOCK));
+export const BellSnoozeIcon = /* @__PURE__ */ defineDrawing(
+  badged("bell-snooze", BellIcon, SNOOZE),
 );
 
 export const BoltIcon = /* @__PURE__ */ defineDrawing(

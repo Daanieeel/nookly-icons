@@ -2,7 +2,7 @@
 /// through the shape, so the icon takes any colour and sits on any surface.
 
 import { useId } from "react";
-import { BADGE, type Drawing, GAP, defineDrawing, movable } from "./drawing.ts";
+import { BADGE, type Drawing, GAP, defineDrawing, movable, signFill } from "./drawing.ts";
 import { type PebbleIcon, type PebbleIconProps, IconFrame } from "./frame.tsx";
 import { plan } from "./plan.ts";
 import { AREA, Movable, type Part, Parts } from "./parts.tsx";
@@ -102,7 +102,7 @@ function Picture({ drawing, ...props }: PebbleIconProps & { drawing: Drawing }) 
             <rect {...AREA} fill="#fff" />
             <path
               d={badge.sign}
-              fill="#000"
+              fill={signFill(badge.sign)}
               stroke="#000"
               strokeWidth={badge.width ?? 2.5}
               strokeLinecap="round"

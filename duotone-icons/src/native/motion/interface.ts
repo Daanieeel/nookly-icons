@@ -2,7 +2,60 @@
 
 import type { Dance } from "../dance.ts";
 
+export const BellAlertIcon: Dance = {
+  front: { at: [12, 2.4], acts: [{ frames: "ring", time: 0.85 }] },
+  back: { acts: [{ frames: "clapper", time: 0.85 }] },
+};
+
+export const BellCheckIcon: Dance = {
+  front: { at: [12, 2.4], acts: [{ frames: "ring", time: 0.85 }] },
+  back: { acts: [{ frames: "clapper", time: 0.85 }] },
+};
+
+export const BellClockIcon: Dance = {
+  front: { at: [12, 2.4], acts: [{ frames: "ring", time: 0.85 }] },
+  back: { acts: [{ frames: "clapper", time: 0.85 }] },
+};
+
+export const BellDotIcon: Dance = {
+  front: { at: [12, 2.4], acts: [{ frames: "ring", time: 0.85 }] },
+  back: { acts: [{ frames: "clapper", time: 0.85 }] },
+  dot: { at: [18.2, 5.8], acts: [{ frames: "pop", time: 0.5, delay: 0.2 }] },
+};
+
 export const BellIcon: Dance = {
+  front: { at: [12, 2.4], acts: [{ frames: "ring", time: 0.85 }] },
+  back: { acts: [{ frames: "clapper", time: 0.85 }] },
+};
+
+export const BellMinusIcon: Dance = {
+  front: { at: [12, 2.4], acts: [{ frames: "ring", time: 0.85 }] },
+  back: { acts: [{ frames: "clapper", time: 0.85 }] },
+};
+
+export const BellOffIcon: Dance = {
+  front: { at: [12, 12], acts: [{ frames: "shake", time: 0.6 }] },
+  back: { at: [12, 12], acts: [{ frames: "shake", time: 0.6 }] },
+};
+
+export const BellPlusIcon: Dance = {
+  front: { at: [12, 2.4], acts: [{ frames: "ring", time: 0.85 }] },
+  back: { acts: [{ frames: "clapper", time: 0.85 }] },
+};
+
+export const BellRingIcon: Dance = {
+  front: { at: [12, 4.9], acts: [{ frames: "ring", time: 0.85 }] },
+  back: { acts: [{ frames: "clapper", time: 0.85 }] },
+  "arc-left": { at: [6, 8], acts: [{ frames: "pop", time: 0.5, delay: 0.15 }] },
+  "arc-right": { at: [18, 8], acts: [{ frames: "pop", time: 0.5, delay: 0.3 }] },
+};
+
+export const BellSnoozeIcon: Dance = {
+  front: { at: [12, 2.4], acts: [{ frames: "ring", time: 0.85 }] },
+  back: { acts: [{ frames: "clapper", time: 0.85 }] },
+};
+
+export const BellXIcon: Dance = {
   front: { at: [12, 2.4], acts: [{ frames: "ring", time: 0.85 }] },
   back: { acts: [{ frames: "clapper", time: 0.85 }] },
 };

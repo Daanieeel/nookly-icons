@@ -4,7 +4,44 @@ import * as drawings from "../../drawings/interface.ts";
 import * as dances from "../motion/interface.ts";
 import { createDuotoneIcon } from "../icon.tsx";
 
+export const BellAlertIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.BellAlertIcon,
+  dances.BellAlertIcon,
+);
+export const BellCheckIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.BellCheckIcon,
+  dances.BellCheckIcon,
+);
+export const BellClockIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.BellClockIcon,
+  dances.BellClockIcon,
+);
+export const BellDotIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.BellDotIcon,
+  dances.BellDotIcon,
+);
 export const BellIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BellIcon, dances.BellIcon);
+export const BellMinusIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.BellMinusIcon,
+  dances.BellMinusIcon,
+);
+export const BellOffIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.BellOffIcon,
+  dances.BellOffIcon,
+);
+export const BellPlusIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.BellPlusIcon,
+  dances.BellPlusIcon,
+);
+export const BellRingIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.BellRingIcon,
+  dances.BellRingIcon,
+);
+export const BellSnoozeIcon = /* @__PURE__ */ createDuotoneIcon(
+  drawings.BellSnoozeIcon,
+  dances.BellSnoozeIcon,
+);
+export const BellXIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BellXIcon, dances.BellXIcon);
 export const BoltIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BoltIcon, dances.BoltIcon);
 export const BugIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BugIcon, dances.BugIcon);
 export const BulbIcon = /* @__PURE__ */ createDuotoneIcon(drawings.BulbIcon, dances.BulbIcon);

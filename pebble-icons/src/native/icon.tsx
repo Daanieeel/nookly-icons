@@ -4,7 +4,7 @@
 
 import { useId } from "react";
 import { Circle, Defs, G, Mask, Path, Rect } from "react-native-svg";
-import { BADGE, type Drawing, GAP, defineDrawing, movable } from "../drawing.ts";
+import { BADGE, type Drawing, GAP, defineDrawing, movable, signFill } from "../drawing.ts";
 import { plan } from "../plan.ts";
 import { DanceContext, type Dance, useDancer } from "./dance.ts";
 import { type PebbleIcon, type PebbleIconProps, IconFrame } from "./frame.tsx";
@@ -102,7 +102,7 @@ function Picture({
                 <Rect {...AREA} fill="#fff" />
                 <Path
                   d={badge.sign}
-                  fill="#000"
+                  fill={signFill(badge.sign)}
                   stroke="#000"
                   strokeWidth={badge.width ?? 2.5}
                   strokeLinecap="round"

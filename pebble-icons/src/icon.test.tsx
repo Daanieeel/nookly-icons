@@ -39,7 +39,7 @@ function svgOf(node: React.ReactElement): SVGSVGElement {
 
 describe("the set", () => {
   it("has the drawings it advertises", () => {
-    expect(ICONS).toHaveLength(365);
+    expect(ICONS).toHaveLength(375);
     expect(ICONS.map(([name]) => name)).toEqual(expect.arrayContaining(["HomeIcon", "TagIcon"]));
   });
 
@@ -106,6 +106,15 @@ describe("an icon", () => {
     for (const part of ["behind", "mark"]) {
       expect(svg.querySelector(`mask[id*="-${part}"]`)).not.toBeNull();
     }
+  });
+
+  it("fills a sign only when it is closed, so an open one keeps its corners", () => {
+    const fillOf = (sign: string) => {
+      const Icon = createPebbleIcon({ name: "signed", front: [], badge: { sign } });
+      return svgOf(<Icon />).querySelector("mask path")?.getAttribute("fill");
+    };
+    expect(fillOf("M14.6 17.8l2 2 3.8-4")).toBe("none");
+    expect(fillOf("M14.4 20.8l.7-2.8 4-4 2.1 2.1-4 4Z")).toBe("#000");
   });
 
   it("keeps clear of its badge", () => {

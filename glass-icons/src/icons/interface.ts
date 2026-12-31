@@ -3,7 +3,17 @@
 import * as drawings from "../drawings/interface.ts";
 import { createGlassIcon } from "../glass-icon.tsx";
 
+export const BellAlertIcon = /* @__PURE__ */ createGlassIcon(drawings.BellAlertIcon);
+export const BellCheckIcon = /* @__PURE__ */ createGlassIcon(drawings.BellCheckIcon);
+export const BellClockIcon = /* @__PURE__ */ createGlassIcon(drawings.BellClockIcon);
+export const BellDotIcon = /* @__PURE__ */ createGlassIcon(drawings.BellDotIcon);
 export const BellIcon = /* @__PURE__ */ createGlassIcon(drawings.BellIcon);
+export const BellMinusIcon = /* @__PURE__ */ createGlassIcon(drawings.BellMinusIcon);
+export const BellOffIcon = /* @__PURE__ */ createGlassIcon(drawings.BellOffIcon);
+export const BellPlusIcon = /* @__PURE__ */ createGlassIcon(drawings.BellPlusIcon);
+export const BellRingIcon = /* @__PURE__ */ createGlassIcon(drawings.BellRingIcon);
+export const BellSnoozeIcon = /* @__PURE__ */ createGlassIcon(drawings.BellSnoozeIcon);
+export const BellXIcon = /* @__PURE__ */ createGlassIcon(drawings.BellXIcon);
 export const BoltIcon = /* @__PURE__ */ createGlassIcon(drawings.BoltIcon);
 export const BugIcon = /* @__PURE__ */ createGlassIcon(drawings.BugIcon);
 export const BulbIcon = /* @__PURE__ */ createGlassIcon(drawings.BulbIcon);

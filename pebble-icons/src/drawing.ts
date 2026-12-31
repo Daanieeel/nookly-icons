@@ -10,6 +10,10 @@ export interface Sign {
   width?: number;
 }
 
+/// What fills a sign. Only a closed one is a shape; filling an open one would close its corners
+/// over, so a tick would turn into a wedge.
+export const signFill = (sign: string) => (/z$/i.test(sign) ? "#000" : "none");
+
 /// An icon's drawing on the 24 grid.
 export interface Drawing {
   name: string;

@@ -16,6 +16,10 @@ export interface Sign {
   width?: number;
 }
 
+/// What fills a sign. Only a closed one is a shape; filling an open one would close its corners
+/// over, so a tick would turn into a wedge.
+export const signFill = (sign: string) => (/z$/i.test(sign) ? "#000" : "none");
+
 /// The round badge in the lower right corner. The picture keeps clear of a wider circle, which
 /// leaves a gap.
 export const BADGE = { cx: 17.6, cy: 17.6, r: 6.2 };

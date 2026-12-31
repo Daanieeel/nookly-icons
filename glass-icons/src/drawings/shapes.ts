@@ -82,6 +82,9 @@ export function struck(name: string, { over: _over, mark: _mark, ...drawing }: D
 export const CLOCK: Sign = { sign: "M17.6 15v2.8l2 1.3" };
 export const PLUS: Sign = { sign: "M17.6 14.4v6.4M14.4 17.6h6.4" };
 export const MINUS: Sign = { sign: "M14.4 17.6h6.4" };
+export const CHECK: Sign = { sign: "M14.6 17.8l2 2 3.8-4" };
+export const CROSS: Sign = { sign: "M15.4 15.4l4.4 4.4M19.8 15.4l-4.4 4.4" };
+export const SNOOZE: Sign = { sign: "M15.6 15.4h4l-4 4.4h4", width: 1.8 };
 export const EXCLAMATION: Sign = { sign: "M17.6 14.2v3M17.6 21h.01" };
 /// A pencil is a solid shape, so its outline stays thin.
 export const EDIT: Sign = { sign: "M14.4 20.8l.7-2.8 4-4 2.1 2.1-4 4Z", width: 1.1 };

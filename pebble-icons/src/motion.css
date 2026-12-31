@@ -1175,7 +1175,9 @@
     .pebble-patch__front,
     .pebble-pencil-ruler__ruler,
     .pebble-wrench__front,
-    .pebble-eye-off__front {
+    .pebble-eye-off__front,
+    .pebble-bell-off__front,
+    .pebble-bell-off__back {
       transform-origin: 12px 12px;
       --pebble-play: pebble-shake 0.6s ease-in-out;
     }
@@ -2066,13 +2068,50 @@
       --pebble-play: pebble-flag 0.75s ease-in-out;
     }
 
-    .pebble-bell__front {
+    .pebble-bell__front,
+    .pebble-bell-dot__front,
+    .pebble-bell-plus__front,
+    .pebble-bell-minus__front,
+    .pebble-bell-check__front,
+    .pebble-bell-alert__front,
+    .pebble-bell-x__front,
+    .pebble-bell-clock__front,
+    .pebble-bell-snooze__front {
       transform-origin: 12px 2.4px;
       --pebble-play: pebble-ring 0.85s ease-in-out;
     }
 
-    .pebble-bell__back {
+    .pebble-bell__back,
+    .pebble-bell-ring__back,
+    .pebble-bell-dot__back,
+    .pebble-bell-plus__back,
+    .pebble-bell-minus__back,
+    .pebble-bell-check__back,
+    .pebble-bell-alert__back,
+    .pebble-bell-x__back,
+    .pebble-bell-clock__back,
+    .pebble-bell-snooze__back {
       --pebble-play: pebble-clapper 0.85s ease-in-out;
+    }
+
+    .pebble-bell-ring__front {
+      transform-origin: 12px 4.9px;
+      --pebble-play: pebble-ring 0.85s ease-in-out;
+    }
+
+    .pebble-bell-ring__arc-left {
+      transform-origin: 6px 8px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.15s;
+    }
+
+    .pebble-bell-ring__arc-right {
+      transform-origin: 18px 8px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.3s;
+    }
+
+    .pebble-bell-dot__dot {
+      transform-origin: 18.2px 5.8px;
+      --pebble-play: pebble-pop 0.5s ease-in-out 0.2s;
     }
 
     .pebble-bolt__front {
